@@ -1,6 +1,5 @@
 package com.blackmoss.thaumaturgeadditions.data;
 
-import com.blackmoss.lazycat.api.recipe.RecipeContext;
 import com.blackmoss.lazycat.api.recipe.thaumaturge.ThaumaturgeUtils;
 import com.blackmoss.lazycat.recipe.LazyCatRecipeProvider;
 import com.blackmoss.lazycat.recipe.minecraft.ShapelessBuilder;
@@ -51,14 +50,14 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
     }
 
     @Override
-    protected void addRecipes(RecipeContext context) {
+    protected void addRecipes() {
         context.output().accept(
                 ThaumaturgeAdditions.identifier("void_traveller_boots_dyed"),
                 new ArmorDyeRecipe(CraftingBookCategory.EQUIPMENT),
                 null);
 
-        rainbowScribingTools(context);
-        backpackUpgrades(context);
+        rainbowScribingTools();
+        backpackUpgrades();
 
         // 虚空缸中之脑
         new ArcaneShapelessBuilder(context,
@@ -143,7 +142,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
     }
 
     // 彩虹笔与墨
-    private void rainbowScribingTools(RecipeContext context) {
+    private void rainbowScribingTools() {
         new InfusionBuilder(context,
                 TAItems.RAINBOW_SCRIBING_TOOLS,
                 TTItems.SCRIBING_TOOLS)
@@ -179,46 +178,45 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
     }
 
     // 背包升级
-    private void backpackUpgrades(RecipeContext context) {
-        backpackUpgrade(context, "sophisticatedbackpacks_arcane_workbench_upgrade",
+    private void backpackUpgrades() {
+        backpackUpgrade("sophisticatedbackpacks_arcane_workbench_upgrade",
                 TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE,
                 "sophisticatedbackpacks", "sophisticatedbackpacks:crafting_upgrade",
                 "sophisticatedbackpacks_arcane_workbench_upgrade", false, false);
-        backpackUpgrade(context, "sophisticatedbackpacks_arcane_workbench_upgrade_and",
+        backpackUpgrade("sophisticatedbackpacks_arcane_workbench_upgrade_and",
                 TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE,
                 "sophisticatedbackpacks", "sophisticatedbackpacks:crafting_upgrade",
                 "arcane_workbench_upgrade", true, false);
 
-        backpackUpgrade(context, "travelersbackpack_arcane_workbench_upgrade",
+        backpackUpgrade("travelersbackpack_arcane_workbench_upgrade",
                 TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE,
                 "travelersbackpack", "travelersbackpack:crafting_upgrade",
                 "travelersbackpack_arcane_workbench_upgrade", false, false);
-        backpackUpgrade(context, "travelersbackpack_arcane_workbench_upgrade_and",
+        backpackUpgrade("travelersbackpack_arcane_workbench_upgrade_and",
                 TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE,
                 "travelersbackpack", "travelersbackpack:crafting_upgrade",
                 "arcane_workbench_upgrade", true, false);
 
-        backpackUpgrade(context, "sophisticatedbackpacks_arcane_charger_upgrade",
+        backpackUpgrade("sophisticatedbackpacks_arcane_charger_upgrade",
                 TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE,
                 "sophisticatedbackpacks", "sophisticatedbackpacks:upgrade_base",
                 "sophisticatedbackpacks_arcane_workbench_upgrade", false, true);
-        backpackUpgrade(context, "sophisticatedbackpacks_arcane_charger_upgrade_and",
+        backpackUpgrade("sophisticatedbackpacks_arcane_charger_upgrade_and",
                 TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE,
                 "sophisticatedbackpacks", "sophisticatedbackpacks:upgrade_base",
                 "arcane_workbench_upgrade", true, true);
 
-        backpackUpgrade(context, "travelersbackpack_arcane_charger_upgrade",
+        backpackUpgrade("travelersbackpack_arcane_charger_upgrade",
                 TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE,
                 "travelersbackpack", "travelersbackpack:blank_upgrade",
                 "travelersbackpack_arcane_workbench_upgrade", false, true);
-        backpackUpgrade(context, "travelersbackpack_arcane_charger_upgrade_and",
+        backpackUpgrade("travelersbackpack_arcane_charger_upgrade_and",
                 TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE,
                 "travelersbackpack", "travelersbackpack:blank_upgrade",
                 "arcane_workbench_upgrade", true, true);
     }
 
     private void backpackUpgrade(
-            RecipeContext context,
             String path,
             Object result,
             String modId,
