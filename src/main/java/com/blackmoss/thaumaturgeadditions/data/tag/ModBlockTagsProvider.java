@@ -15,9 +15,9 @@ import java.util.concurrent.CompletableFuture;
 public final class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(
             PackOutput output,
-            CompletableFuture<HolderLookup.Provider> lookupProvider,
+            CompletableFuture<HolderLookup.Provider> registries,
             ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, ThaumaturgeAdditions.MODID, existingFileHelper);
+        super(output, registries, ThaumaturgeAdditions.MODID, existingFileHelper);
     }
 
     @Override

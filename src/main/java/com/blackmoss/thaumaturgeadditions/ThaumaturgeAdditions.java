@@ -66,19 +66,18 @@ public class ThaumaturgeAdditions {
 
         event.createProvider(ModResearchProvider::new);
 
-        event.createProvider((output, lookupProvider) ->
-                new ModRecipeProvider(output, lookupProvider, ThaumaturgeAdditions.MODID));
+        event.createProvider(ModRecipeProvider::new);
         event.createBlockAndItemTags(
-                (output, lookupProvider)
-                        -> new ModBlockTagsProvider(output, lookupProvider, event.getExistingFileHelper()),
-                (output, lookupProvider, blockTags)
-                        -> new ModItemTagsProvider(output, lookupProvider, blockTags, event.getExistingFileHelper()));
+                (output, provider)
+                        -> new ModBlockTagsProvider(output, provider, event.getExistingFileHelper()),
+                (output, provider, blockTags)
+                        -> new ModItemTagsProvider(output, provider, blockTags, event.getExistingFileHelper()));
 
-        event.createProvider((output, lookupProvider) -> new LootTableProvider(
+        event.createProvider((output, provider) -> new LootTableProvider(
                 output,
                 Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(
                         ModBlockLootSubProvider::new, LootContextParamSets.BLOCK)),
-                lookupProvider));
+                provider));
     }
 }

@@ -32,10 +32,10 @@ import java.util.concurrent.ExecutionException;
 public final class ModRecipeProvider extends LazyCatRecipeProvider {
     private final HolderLookup.Provider registries;
 
-    public ModRecipeProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider, String modid) {
-        super(packOutput, lookupProvider, modid);
+    public ModRecipeProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
+        super(packOutput, registries, ThaumaturgeAdditions.MODID);
         try {
-            this.registries = lookupProvider.get();
+            this.registries = registries.get();
         } catch (InterruptedException | ExecutionException e) {
             throw new RuntimeException(e);
         }
