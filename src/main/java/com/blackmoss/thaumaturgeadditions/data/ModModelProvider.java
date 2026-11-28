@@ -34,18 +34,17 @@ public class ModModelProvider extends LazyCatModelProvider {
         super(output, ThaumaturgeAdditions.MODID);
     }
 
-    private static void voidJar(ModelContext modelContext) {
+    private void voidJar() {
         Identifier jarVoid = TTIds.rl("block/jar_void");
-        modelContext.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.VOID_BRAIN_JAR.get(), BlockModelGenerators.plainVariant(jarVoid)));
-        modelContext.itemModels().itemModelOutput.accept(TAItems.VOID_BRAIN_JAR.get(),
+        context.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.VOID_BRAIN_JAR.get(), BlockModelGenerators.plainVariant(jarVoid)));
+        context.itemModels().itemModelOutput.accept(TAItems.VOID_BRAIN_JAR.get(),
                 new CompositeModel.Unbaked(
                         List.of(new CuboidItemModelWrapper.Unbaked(jarVoid, Optional.empty(), List.of()),
                                 new SpecialModelWrapper.Unbaked(jarVoid, Optional.empty(), new JarBrainItemSpecialRenderer.Unbaked())),
                         Optional.empty()));
     }
 
-    private static void voidTravellerBoots(ModelContext modelContext) {
-        var itemModels = modelContext.itemModels();
+    private void voidTravellerBoots() {
         Identifier identifier = ThaumaturgeAdditions.identifier("item/void_traveller_boots");
         Material clothTex = new Material(ThaumaturgeAdditions.identifier("item/void_traveller_boots_overlay"));
         Material metalTex = new Material(identifier);
@@ -53,14 +52,13 @@ public class ModModelProvider extends LazyCatModelProvider {
         itemModels.itemModelOutput.accept(TAItems.VOID_TRAVELLER_BOOTS.asItem(), ItemModelUtils.tintedModel(identifier, new Dye(-9815936)));
     }
 
-    private static void everburningUrn(ModelContext modelContext) {
+    private void everburningUrn() {
         Identifier urnModel = ThaumaturgeAdditions.identifier("block/everburning_urn");
-        modelContext.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.EVERBURNING_URN.get(), BlockModelGenerators.plainVariant(urnModel)));
-        modelContext.itemModels().itemModelOutput.accept(TAItems.EVERBURNING_URN.get(), ItemModelUtils.plainModel(urnModel));
+        context.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.EVERBURNING_URN.get(), BlockModelGenerators.plainVariant(urnModel)));
+        context.itemModels().itemModelOutput.accept(TAItems.EVERBURNING_URN.get(), ItemModelUtils.plainModel(urnModel));
     }
 
-    private static void rainbowScribingTools(ModelContext modelContext) {
-        var itemModels = modelContext.itemModels();
+    private void rainbowScribingTools() {
         Identifier modelId = ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools");
         Material base = new Material(ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools"));
         Material overlay = new Material(ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools_overlay"));
@@ -69,27 +67,27 @@ public class ModModelProvider extends LazyCatModelProvider {
                 ItemModelUtils.tintedModel(modelId, new Constant(0xFFFFFF), new RainbowTintSource()));
     }
 
-    private static void hungryTrappedChest(ModelContext modelContext) {
+    private void hungryTrappedChest() {
         Identifier empty = TTIds.rl("block/empty");
         MultiVariant variant = new MultiVariant(WeightedList.of(new Variant(empty)));
-        modelContext.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.HUNGRY_TRAPPED_CHEST.get(), variant));
-        modelContext.itemModels().itemModelOutput.accept(TAItems.HUNGRY_TRAPPED_CHEST.get(), new SpecialModelWrapper.Unbaked(
+        context.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.HUNGRY_TRAPPED_CHEST.get(), variant));
+        context.itemModels().itemModelOutput.accept(TAItems.HUNGRY_TRAPPED_CHEST.get(), new SpecialModelWrapper.Unbaked(
                 Identifier.withDefaultNamespace("item/chest"),
                 Optional.empty(),
                 new ChestSpecialRenderer.Unbaked(ThaumaturgeAdditions.identifier("hungry_trapped"))));
     }
 
     @Override
-    protected void addModels(ModelContext modelContext) {
+    protected void addModels() {
         itemFlat(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE.get());
         itemFlat(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE.get());
         itemFlat(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE.get());
         itemFlat(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE.get());
 
-        voidJar(modelContext);
-        voidTravellerBoots(modelContext);
-        everburningUrn(modelContext);
-        rainbowScribingTools(modelContext);
-        hungryTrappedChest(modelContext);
+        voidJar();
+        voidTravellerBoots();
+        everburningUrn();
+        rainbowScribingTools();
+        hungryTrappedChest();
     }
 }

@@ -16,12 +16,12 @@ import java.util.concurrent.CompletableFuture;
 public final class ModItemTagsProvider extends ItemTagsProvider {
     public ModItemTagsProvider(
             PackOutput output,
-            CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, ThaumaturgeAdditions.MODID);
+            CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, ThaumaturgeAdditions.MODID);
     }
 
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider provider) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(TTItemTags.SCRIBING_TOOLS)
                 .add(TAItems.RAINBOW_SCRIBING_TOOLS.get());
 

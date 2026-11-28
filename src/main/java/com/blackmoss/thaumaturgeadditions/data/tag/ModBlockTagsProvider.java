@@ -14,12 +14,12 @@ import java.util.concurrent.CompletableFuture;
 public final class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(
             PackOutput output,
-            CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, ThaumaturgeAdditions.MODID);
+            CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, ThaumaturgeAdditions.MODID);
     }
 
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider provider) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(TABlocks.EVERBURNING_URN.get());
         tag(BlockTags.MINEABLE_WITH_AXE)

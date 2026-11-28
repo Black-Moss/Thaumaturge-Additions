@@ -24,7 +24,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
     }
 
     @Override
-    protected void addResearch(ResearchContext context) {
+    protected void addResearch() {
         arcaneWorkbenchUpgrade(context,
                 "arcane_workbench_upgrade",
                 true, true,
