@@ -1,12 +1,9 @@
 {
-  "category": "thaumaturge:basics",
-  "column": 4,
+  "category": "thaumaturgeadditions:thaumaturgeadditions",
+  "column": 2,
   "complexity": 3,
   "icons": [
     "thaumaturgeadditions:rainbow_scribing_tools"
-  ],
-  "meta": [
-    "round"
   ],
   "name": "research.thaumaturgeadditions.rainbow_scribing_tools.title",
   "note_aspects": [

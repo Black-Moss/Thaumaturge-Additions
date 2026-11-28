@@ -44,13 +44,15 @@ public class EnUsProvider extends LazyCatLanguageProvider {
     }
 
     private void research() {
+        addResearchCategory(ThaumaturgeAdditions.MODID, "Thaumaturge Additions");
+
         addResearch("void_traveller_boots", "Void Traveller's Boots",
                 "I've worn these boots for a while now, and I'm really tired of having to re-craft them every time they break. Since the Void Metal can repair itself, why not combine the two?",
                 "These boots are powered by the Void, and will make your travels even more efficient." +
                         "<BR>They grant the same boons as a normal pair of Traveller's Boots, but twice as potent! They also repair themselves and hold far more Vis - yet they leave the wearer even more vulnerable to Warp..." +
                         "<BR>By the way, these boots can be dyed!");
 
-        addResearch("focus_salis_mundus", "Focus Effect: Salis Mundus",
+        addResearch("salis_mundus_focus", "Focus Effect: Salis Mundus",
                 "Although Salis Mundus is cheap, it's also a lot of salt. Every time I need to build something, I'll always be short on it." +
                         "<BR>It's just a formality to apply some magic to it, why not just smelt it?",
                 "A focus version of the magical dust. Triggers transmutations on certain blocks without consuming Salis Mundus." +
@@ -67,11 +69,17 @@ public class EnUsProvider extends LazyCatLanguageProvider {
                 "Honestly, I'm sick of diving for squid. That ink is practically staining my research table black... Why does writing have to use black dye? Can't it be a \"Gorgeous Black\"?",
                 "No matter what dye you put in this little bottle, it always writes in black — truly a \"Gorgeous Black\".");
 
-        addResearch("arcane_workbench_upgrade", "Arcane Workbench Upgrade",
+        add("research.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.title", "Sophisticated Backpack Arcane Workbench Upgrade");
+        add("research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.title", "Traveler's Backpack Arcane Workbench Upgrade");
+
+        addResearch("arcane_workbench_upgrade", "",
                 "Since you can already craft inside a backpack, who wouldn't want to craft with vis inside a backpack too?",
                 "This backpack upgrade consumes the aura of the chunk to craft arcane recipes anytime, anywhere, just like an Arcane Workbench!");
 
-        addResearchAddenda("arcane_workbench_upgrade", "Don't forget to install a charger in the backpack!");
+        add("research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.title", "Sophisticated Backpack Arcane Charger Upgrade");
+        add("research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.title", "Traveler's Backpack Arcane Charger Upgrade");
+
+        addResearch("arcane_charger_upgrade", "", "Don't forget to install a charger in the backpack!");
 
         addResearch("hungry_trapped_chest", "Trapped Hungry Chest",
                 "I must say, reading a hopper's contents with a comparator takes up a dreadful amount of space, and a hopper cannot gather dropped items from every direction the way a Hungry Chest does. It seems only sensible to combine the two.",

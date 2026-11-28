@@ -1,11 +1,11 @@
 {
-  "category": "thaumaturge:auromancy",
-  "column": -1,
+  "category": "thaumaturgeadditions:thaumaturgeadditions",
+  "column": -2,
   "complexity": 2,
   "icons": [
     "focus:thaumaturgeadditions:salis_mundus"
   ],
-  "name": "research.thaumaturgeadditions.focus_salis_mundus.title",
+  "name": "research.thaumaturgeadditions.salis_mundus_focus.title",
   "note_aspects": [
     {
       "amount": 4,
@@ -23,7 +23,7 @@
   "parents": [
     "thaumaturge:focus_elemental"
   ],
-  "row": 3,
+  "row": 2,
   "stages": [
     {
       "obtain": [
@@ -41,10 +41,10 @@
           "category": "thaumaturge:auromancy"
         }
       ],
-      "text": "research.thaumaturgeadditions.focus_salis_mundus.stage_0"
+      "text": "research.thaumaturgeadditions.salis_mundus_focus.stage_0"
     },
     {
-      "text": "research.thaumaturgeadditions.focus_salis_mundus.stage_1"
+      "text": "research.thaumaturgeadditions.salis_mundus_focus.stage_1"
     }
   ]
 }

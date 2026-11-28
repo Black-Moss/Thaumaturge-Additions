@@ -22,9 +22,6 @@ public final class SophisticatedBackpacksCompat {
     public static final UUID WORKBENCH_IDENTITY =
             UUID.nameUUIDFromBytes("thaumaturgeadditions:sophisticatedbackpacks_arcane_workbench".getBytes(StandardCharsets.UTF_8));
 
-    private SophisticatedBackpacksCompat() {
-    }
-
     public static boolean isLoaded() {
         return ModList.get().isLoaded(SOPHISTICATED_BACKPACK_MOD_ID);
     }
