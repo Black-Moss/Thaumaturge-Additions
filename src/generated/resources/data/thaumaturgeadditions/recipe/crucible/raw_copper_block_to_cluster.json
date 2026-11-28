@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 40,
+      "aspect": "thaumaturge:metallum"
+    },
+    {
+      "amount": 40,
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "catalyst": "#c:storage_blocks/raw_copper",
+  "research": {
+    "entry": "thaumaturgeadditions:compression_purification"
+  },
+  "result": {
+    "id": "thaumaturge:cluster_copper"
+  }
+}

@@ -1,10 +1,12 @@
 package com.blackmoss.thaumaturgeadditions.data;
 
+import com.blackmoss.lazycat.api.LazyIdentifier;
 import com.blackmoss.lazycat.api.recipe.thaumaturge.ThaumaturgeUtils;
 import com.blackmoss.lazycat.recipe.LazyCatRecipeProvider;
 import com.blackmoss.lazycat.recipe.minecraft.ShapelessBuilder;
 import com.blackmoss.lazycat.recipe.thaumaturge.ArcaneShapedBuilder;
 import com.blackmoss.lazycat.recipe.thaumaturge.ArcaneShapelessBuilder;
+import com.blackmoss.lazycat.recipe.thaumaturge.CrucibleBuilder;
 import com.blackmoss.lazycat.recipe.thaumaturge.InfusionBuilder;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
@@ -49,6 +51,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
         voidTravellerBoots();
         rainbowScribingTools();
         backpackUpgrades();
+        block2Cluster();
 
         // 虚空缸中之脑
         new ArcaneShapelessBuilder(context, TAItems.VOID_BRAIN_JAR, 50)
@@ -174,7 +177,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                                 this.tag(ItemTags.DYES),
                                 new ItemStackTemplate(TAItems.VOID_TRAVELLER_BOOTS.get())))
                 .group("cloth_robes")
-                .save(ThaumaturgeAdditions.identifier("void_traveller_boots_dyed"));
+                .save("thaumaturgeadditions:void_traveller_boots_dyed");
     }
 
     // 背包升级
@@ -253,6 +256,47 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('T', TTItemTags.INGOTS_THAUMIUM)
                 .gate(ttGate(tb + "_arcane_charger_upgrade"))
                 .save();
+    }
+
+    private void block2Cluster() {
+        new CrucibleBuilder(context, TTItems.CLUSTER_IRON, Tags.Items.STORAGE_BLOCKS_RAW_IRON)
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_iron_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_GOLD, Tags.Items.STORAGE_BLOCKS_RAW_GOLD)
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_gold_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_COPPER, Tags.Items.STORAGE_BLOCKS_RAW_COPPER)
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_copper_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_TIN, "#c:storage_blocks/raw_tin")
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_tin"))
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_tin_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_SILVER, "#c:storage_blocks/raw_silver")
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_silver"))
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_silver_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_LEAD, "#c:storage_blocks/raw_lead")
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_lead"))
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_lead_block_to_cluster");
     }
 
     private Ingredient crystal(ResourceKey<IAspect> aspect) {

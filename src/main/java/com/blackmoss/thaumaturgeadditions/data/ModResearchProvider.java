@@ -85,7 +85,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
         // 核心效果：世界盐
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "salis_mundus_focus")
                 .parent(TTIds.rl("focus_elemental"))
-                .position(-2, 2)
+                .position(2, 0)
                 .icon(ResearchIcon.ofFocus(ThaumaturgeAdditions.identifier("salis_mundus")))
 
                 .stage()
@@ -101,6 +101,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(2)
                 .save();
 
+        // 饕餮陷阱箱
         context.entry(TTResearchCategories.ARTIFICE, "hungry_trapped_chest")
                 .parent(TTIds.rl("hungry_chest"))
                 .position(3, 3)
@@ -121,10 +122,11 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(1)
                 .save();
 
+        // 彩虹笔与墨
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "rainbow_scribing_tools")
                 .parent(TTIds.rl("research"))
                 .parent(TTIds.rl("base_infusion"))
-                .position(2, 0)
+                .position(0, 0)
                 .icon(TAItems.RAINBOW_SCRIBING_TOOLS)
 
                 .stage()
@@ -158,6 +160,30 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .noteAspect(TTAspects.FABRICO, 4)
                 .complexity(3)
                 .save();
+
+        // 压缩炼金
+        context.entry(TTResearchCategories.ALCHEMY, "compression_purification")
+                .parent(TTIds.rl("metal_purification"))
+                .position(2, 6)
+                .icon(Items.IRON_BLOCK)
+
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.ALCHEMY)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:crucible/raw_iron_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_gold_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster")
+                .end()
+                .noteAspect(TTAspects.METALLUM, 18)
+                .noteAspect(TTAspects.PERDITIO, 12)
+                .noteAspect(TTAspects.ALKIMIA, 9)
+                .complexity(3)
+                .save();
     }
 
     private void backpackUpgrades() {
@@ -166,12 +192,10 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
 
         // SB 工作台
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, sb + "_arcane_workbench_upgrade")
-                .position(3, -3)
+                .position(2, -2)
                 .ifModLoaded(sb)
                 .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE)
-                .stage()
-                .text("")
-                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
+                .stage().requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
                 .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
                 .obtain(sb + ":crafting_upgrade")
                 .end()
@@ -184,7 +208,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, sb + "_arcane_charger_upgrade")
                 .parent("thaumaturgeadditions:%s_arcane_workbench_upgrade".formatted(sb))
                 .parent(TTIds.rl("workbench_charger"))
-                .position(5, -3)
+                .position(4, -2)
                 .ifModLoaded(sb)
                 .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE)
                 .stage()
@@ -199,7 +223,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
 
         // TB 工作台
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, tb + "_arcane_workbench_upgrade")
-                .position(3, -1)
+                .position(2, 0)
                 .ifModLoaded(tb)
                 .icon(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE)
                 .stage()
@@ -216,7 +240,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, tb + "_arcane_charger_upgrade")
                 .parent("thaumaturgeadditions:%s_arcane_workbench_upgrade".formatted(tb))
                 .parent(TTIds.rl("workbench_charger"))
-                .position(5, -1)
+                .position(4, 0)
                 .ifModLoaded(tb)
                 .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE)
                 .stage()

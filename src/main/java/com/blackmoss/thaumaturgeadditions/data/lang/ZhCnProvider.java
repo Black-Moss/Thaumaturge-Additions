@@ -38,7 +38,7 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
 
         add("screen.thaumaturgeadditions.arcane_workbench_upgrade", "奥术工作台");
         add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.tooltip", "消耗所在区块的灵气随时随地合成奥术配方，就像奥术工作台一样！");
-        add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "装在背包里：让奥术工作台升级从周围 3x3 区块吸取灵气。");
+        add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "让奥术工作台升级可以从周围 3x3 区块吸取灵气。");
     }
 
     private void research() {
@@ -77,11 +77,13 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
 
         addResearch("sophisticatedbackpacks_arcane_charger_upgrade",
                 "精妙背包 奥术充能板升级",
-                "可不能忘记在背包里面装一个充能器！");
+                "可不能忘记在背包里面装一个充能器！",
+                "这个升级可以让奥术工作台升级从周围 3x3 区块吸取灵气。");
 
         addResearch("travelersbackpack_arcane_charger_upgrade",
                 "旅行者背包 奥术充能板升级",
-                "可不能忘记在背包里面装一个充能器！");
+                "可不能忘记在背包里面装一个充能器！",
+                "这个升级可以让奥术工作台升级从周围 3x3 区块吸取灵气。");
 
         addResearch("hungry_trapped_chest", "饕餮陷阱箱",
                 "不得不说通过比较器来检测漏斗容量的方式实在是很占地方，并且漏斗也不能像饕餮箱子一样可以全方面拾取，我认为有必要把他们合二为一。",
@@ -91,6 +93,11 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
                         "<BR>16个末影珍珠->15级。" +
                         "<BR>以此类推……" +
                         "<LINE>当两个饕餮陷阱箱并排在一起时，可以同步传递其信号。");
+
+        addResearch("compression_purification",
+                "压缩提纯",
+                "普通的方式炼矿还是太慢了，试试压缩一下吧",
+                "我研发出一种可以一次性把一堆粗矿炼成矿簇的方式。");
     }
 
     private void configuration() {

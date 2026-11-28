@@ -37,10 +37,8 @@ public class EnUsProvider extends LazyCatLanguageProvider {
         add("spell.thaumaturgeadditions.salis_mundus.desc", "Cast on a block to transmute it according to that block's transmutation recipe, without spending Salis Mundus.");
 
         add("screen.thaumaturgeadditions.arcane_workbench_upgrade", "Arcane Workbench");
-        add("item.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.tooltip", "Consume the aura of the chunk to craft the arcane recipes anytime, anywhere, just like an Arcane Workbench!");
         add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.tooltip", "Consume the aura of the chunk to craft the arcane recipes anytime, anywhere, just like an Arcane Workbench!");
-        add("item.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.tooltip", "In the backpack: lets the Arcane Workbench upgrade draw vis from the surrounding 3x3 chunks.");
-        add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "In the backpack: lets the Arcane Workbench upgrade draw vis from the surrounding 3x3 chunks.");
+        add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "Lets the Arcane Workbench Upgrade can draw vis from the surrounding 3x3 chunks.");
     }
 
     private void research() {
@@ -76,10 +74,15 @@ public class EnUsProvider extends LazyCatLanguageProvider {
                 "Since you can already craft inside a backpack, who wouldn't want to craft with vis inside a backpack too?",
                 "This backpack upgrade consumes the aura of the chunk to craft arcane recipes anytime, anywhere, just like an Arcane Workbench!");
 
-        add("research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.title", "Sophisticated Backpack Arcane Charger Upgrade");
-        add("research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.title", "Traveler's Backpack Arcane Charger Upgrade");
+        addResearch("sophisticatedbackpacks_arcane_charger_upgrade",
+                "Sophisticated Backpack Arcane Charger Upgrade",
+                "Don't forget to install a charger in the backpack!",
+                "Lets the Arcane Workbench Upgrade can draw vis from the surrounding 3x3 chunks.");
 
-        addResearch("arcane_charger_upgrade", "", "Don't forget to install a charger in the backpack!");
+        addResearch("travelersbackpack_arcane_charger_upgrade",
+                "Traveler's Backpack Arcane Charger Upgrade",
+                "Don't forget to install a charger in the backpack!",
+                "Lets the Arcane Workbench Upgrade can draw vis from the surrounding 3x3 chunks.");
 
         addResearch("hungry_trapped_chest", "Trapped Hungry Chest",
                 "I must say, reading a hopper's contents with a comparator takes up a dreadful amount of space, and a hopper cannot gather dropped items from every direction the way a Hungry Chest does. It seems only sensible to combine the two.",
@@ -89,6 +92,11 @@ public class EnUsProvider extends LazyCatLanguageProvider {
                         "<BR>16 Ender Pearls -> signal strength 15." +
                         "<BR>And so on..." +
                         "<LINE>Place two Trapped Hungry Chests side by side and the signal is shared between both halves.");
+
+        addResearch("compression_purification",
+                "Compression Purification",
+                "The ordinary way of refining ore is still too slow. Try compressing it",
+                "I have developed a way to refine a pile of coarse ore into clusters at once.");
     }
 
     private void configuration() {
