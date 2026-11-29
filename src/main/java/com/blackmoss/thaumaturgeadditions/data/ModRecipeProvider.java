@@ -304,6 +304,14 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_lead"))
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_lead_block_to_cluster");
+
+        new CrucibleBuilder(context, TTItems.CLUSTER_CINNABAR, "#c:storage_blocks/raw_cinnabar")
+                .aspect(TTAspects.METALLUM, 40)
+                .aspect(TTAspects.ORDO, 40)
+                .count(9)
+                .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_cinnabar"))
+                .gate(taGate("compression_purification"))
+                .save("thaumaturgeadditions:crucible/raw_cinnabar_block_to_cluster");
     }
 
     private Ingredient crystal(ResourceKey<IAspect> aspect) {
