@@ -258,6 +258,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .save();
     }
 
+    // 方块转矿簇
     private void block2Cluster() {
         new CrucibleBuilder(context, TTItems.CLUSTER_IRON, Tags.Items.STORAGE_BLOCKS_RAW_IRON)
                 .aspect(TTAspects.METALLUM, 40)
