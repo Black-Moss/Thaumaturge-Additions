@@ -51,11 +51,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
 
     @Override
     protected void addRecipes() {
-        context.output().accept(
-                ThaumaturgeAdditions.identifier("void_traveller_boots_dyed"),
-                new ArmorDyeRecipe(CraftingBookCategory.EQUIPMENT),
-                null);
-
+        voidTravellerBoots();
         rainbowScribingTools();
         backpackUpgrades();
 
@@ -68,6 +64,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .gate(ttGate("warded_jars"))
                 .save();
 
+        // 虚空缸中之脑
         new InfusionBuilder(context,
                 TAItems.VOID_BRAIN_JAR,
                 TTItems.JAR_VOID)
@@ -118,8 +115,9 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('H', Items.TRIPWIRE_HOOK)
                 .gate(taGate("hungry_trapped_chest"))
                 .save("hungry_trapped_chest_shapd");
+    }
 
-        // 虚空旅行者之靴
+    private void voidTravellerBoots() {
         new InfusionBuilder(context,
                 TAItems.VOID_TRAVELLER_BOOTS,
                 TTItems.VOID_BOOTS)
@@ -139,6 +137,11 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .instability(6)
                 .gate(taGate("void_traveller_boots"))
                 .save();
+
+        context.output().accept(
+                ThaumaturgeAdditions.identifier("void_traveller_boots_dyed"),
+                new ArmorDyeRecipe(CraftingBookCategory.EQUIPMENT),
+                null);
     }
 
     // 彩虹笔与墨
@@ -179,86 +182,80 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
 
     // 背包升级
     private void backpackUpgrades() {
-        backpackUpgrade("sophisticatedbackpacks_arcane_workbench_upgrade",
-                TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE,
-                "sophisticatedbackpacks", "sophisticatedbackpacks:crafting_upgrade",
-                "sophisticatedbackpacks_arcane_workbench_upgrade", false, false);
-        backpackUpgrade("sophisticatedbackpacks_arcane_workbench_upgrade_and",
-                TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE,
-                "sophisticatedbackpacks", "sophisticatedbackpacks:crafting_upgrade",
-                "arcane_workbench_upgrade", true, false);
+        String sb = "sophisticatedbackpacks";
+        String tb = "travelersbackpack";
 
-        backpackUpgrade("travelersbackpack_arcane_workbench_upgrade",
-                TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE,
-                "travelersbackpack", "travelersbackpack:crafting_upgrade",
-                "travelersbackpack_arcane_workbench_upgrade", false, false);
-        backpackUpgrade("travelersbackpack_arcane_workbench_upgrade_and",
-                TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE,
-                "travelersbackpack", "travelersbackpack:crafting_upgrade",
-                "arcane_workbench_upgrade", true, false);
+        // SB 工作台
+        new ArcaneShapedBuilder(context, TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE, 100)
+                .ifModLoaded(sb)
+                .aspect(TTAspects.AER)
+                .aspect(TTAspects.TERRA)
+                .aspect(TTAspects.IGNIS)
+                .aspect(TTAspects.AQUA)
+                .aspect(TTAspects.ORDO)
+                .aspect(TTAspects.PERDITIO)
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern(" S ")
+                .define('S', TTItems.SALIS_MUNDUS)
+                .define('C', sb + ":crafting_upgrade")
+                .gate(ttGate(sb + "_arcane_workbench_upgrade"))
+                .save();
 
-        backpackUpgrade("sophisticatedbackpacks_arcane_charger_upgrade",
-                TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE,
-                "sophisticatedbackpacks", "sophisticatedbackpacks:upgrade_base",
-                "sophisticatedbackpacks_arcane_workbench_upgrade", false, true);
-        backpackUpgrade("sophisticatedbackpacks_arcane_charger_upgrade_and",
-                TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE,
-                "sophisticatedbackpacks", "sophisticatedbackpacks:upgrade_base",
-                "arcane_workbench_upgrade", true, true);
+        // SB 充能版
+        new ArcaneShapedBuilder(context, TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE, 200)
+                .ifModLoaded(sb)
+                .aspect(TTAspects.AER, 5)
+                .aspect(TTAspects.TERRA, 5)
+                .aspect(TTAspects.IGNIS, 5)
+                .aspect(TTAspects.AQUA, 5)
+                .aspect(TTAspects.ORDO, 5)
+                .aspect(TTAspects.PERDITIO, 5)
+                .pattern(" C ")
+                .pattern("RBR")
+                .pattern(" T ")
+                .define('C', TTItems.ARCANE_WORKBENCH_CHARGER)
+                .define('R', TTItems.VIS_RESONATOR)
+                .define('B', sb + ":upgrade_base")
+                .define('T', TTItemTags.INGOTS_THAUMIUM)
+                .gate(ttGate(sb + "_arcane_charger_upgrade"))
+                .save();
 
-        backpackUpgrade("travelersbackpack_arcane_charger_upgrade",
-                TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE,
-                "travelersbackpack", "travelersbackpack:blank_upgrade",
-                "travelersbackpack_arcane_workbench_upgrade", false, true);
-        backpackUpgrade("travelersbackpack_arcane_charger_upgrade_and",
-                TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE,
-                "travelersbackpack", "travelersbackpack:blank_upgrade",
-                "arcane_workbench_upgrade", true, true);
-    }
+        // TB 工作台
+        new ArcaneShapedBuilder(context, TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE, 100)
+                .ifModLoaded(tb)
+                .aspect(TTAspects.AER)
+                .aspect(TTAspects.TERRA)
+                .aspect(TTAspects.IGNIS)
+                .aspect(TTAspects.AQUA)
+                .aspect(TTAspects.ORDO)
+                .aspect(TTAspects.PERDITIO)
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern(" S ")
+                .define('S', TTItems.SALIS_MUNDUS)
+                .define('C', tb + ":crafting_upgrade")
+                .gate(ttGate(tb + "_arcane_workbench_upgrade"))
+                .save();
 
-    private void backpackUpgrade(
-            String path,
-            Object result,
-            String modId,
-            String baseItem,
-            String research,
-            boolean both,
-            boolean charger) {
-        ArcaneShapedBuilder builder = new ArcaneShapedBuilder(context, result, charger ? 200 : 100);
-        if (charger) {
-            builder.aspect(TTAspects.AER, 5)
-                    .aspect(TTAspects.TERRA, 5)
-                    .aspect(TTAspects.IGNIS, 5)
-                    .aspect(TTAspects.AQUA, 5)
-                    .aspect(TTAspects.ORDO, 5)
-                    .aspect(TTAspects.PERDITIO, 5)
-                    .pattern(" C ")
-                    .pattern("RBR")
-                    .pattern(" T ")
-                    .define('B', baseItem)
-                    .define('C', TTItems.ARCANE_WORKBENCH_CHARGER)
-                    .define('R', TTItems.VIS_RESONATOR)
-                    .define('T', TTItemTags.INGOTS_THAUMIUM);
-        } else {
-            builder.aspect(TTAspects.AER)
-                    .aspect(TTAspects.TERRA)
-                    .aspect(TTAspects.IGNIS)
-                    .aspect(TTAspects.AQUA)
-                    .aspect(TTAspects.ORDO)
-                    .aspect(TTAspects.PERDITIO)
-                    .pattern(" S ")
-                    .pattern("SCS")
-                    .pattern(" S ")
-                    .define('S', TTItems.SALIS_MUNDUS)
-                    .define('C', baseItem);
-        }
-        String other = "sophisticatedbackpacks".equals(modId) ? "travelersbackpack" : "sophisticatedbackpacks";
-        if (both) {
-            builder.ifModLoaded(modId, other);
-        } else {
-            builder.ifModLoaded(modId).unlessModLoaded(other);
-        }
-        builder.gate(taGate(research)).save(path);
+        // TB 充能版
+        new ArcaneShapedBuilder(context, TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE, 200)
+                .ifModLoaded(tb)
+                .aspect(TTAspects.AER, 5)
+                .aspect(TTAspects.TERRA, 5)
+                .aspect(TTAspects.IGNIS, 5)
+                .aspect(TTAspects.AQUA, 5)
+                .aspect(TTAspects.ORDO, 5)
+                .aspect(TTAspects.PERDITIO, 5)
+                .pattern(" C ")
+                .pattern("RBR")
+                .pattern(" T ")
+                .define('C', TTItems.ARCANE_WORKBENCH_CHARGER)
+                .define('R', TTItems.VIS_RESONATOR)
+                .define('B', tb + ":blank_upgrade")
+                .define('T', TTItemTags.INGOTS_THAUMIUM)
+                .gate(ttGate(tb + "_arcane_charger_upgrade"))
+                .save();
     }
 
     private Ingredient crystal(ResourceKey<IAspect> aspect) {

@@ -1,0 +1,32 @@
+{
+  "background": "thaumaturge:textures/block/alchemical_construct.png",
+  "formula": [
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aqua"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "icon": "thaumaturgeadditions:textures/research/cat_thaumaturgeadditions.png",
+  "index": 8,
+  "required_research": "thaumaturge:first_steps"
+}

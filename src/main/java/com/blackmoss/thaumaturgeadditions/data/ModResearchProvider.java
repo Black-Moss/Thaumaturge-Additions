@@ -1,19 +1,16 @@
 package com.blackmoss.thaumaturgeadditions.data;
 
 import com.blackmoss.lazycat.thaumaturge.research.LazyCatResearchProvider;
-import com.blackmoss.lazycat.thaumaturge.research.ResearchEntryBuilder;
-import com.blackmoss.lazycat.thaumaturge.research.ResearchStageBuilder;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
+import com.blackmoss.thaumaturgeadditions.registry.TAResearchCategories;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
-import com.leclowndu93150.thaumaturge.api.research.ResearchEntryMeta;
 import com.leclowndu93150.thaumaturge.api.research.ResearchIcon;
 import com.leclowndu93150.thaumaturge.api.research.TTResearchCategories;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 
@@ -24,18 +21,21 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
 
     @Override
     protected void addResearch() {
-        arcaneWorkbenchUpgrade("arcane_workbench_upgrade",
-                true, true,
-                true);
+        backpackUpgrades();
 
-        arcaneWorkbenchUpgrade("sophisticatedbackpacks_arcane_workbench_upgrade",
-                true, false,
-                false);
+        context.category(ThaumaturgeAdditions.MODID)
+                .background("thaumaturge:textures/block/alchemical_construct.png")
+                .index(8)
+                .formula(TTAspects.AER)
+                .formula(TTAspects.TERRA)
+                .formula(TTAspects.IGNIS)
+                .formula(TTAspects.AQUA)
+                .formula(TTAspects.ORDO)
+                .formula(TTAspects.PERDITIO)
+                .requiredResearch(TTIds.rl("first_steps"))
+                .save();
 
-        arcaneWorkbenchUpgrade("travelersbackpack_arcane_workbench_upgrade",
-                false, true,
-                false);
-
+        // 永燃之瓮
         context.entry(TTResearchCategories.ALCHEMY, "everburning_urn")
                 .parent(TTIds.rl("everfull_urn"))
                 .position(-2, 4)
@@ -47,7 +47,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .end()
 
                 .stage()
-                .recipes(ThaumaturgeAdditions.identifier("infusion/everburning_urn"))
+                .recipes("thaumaturgeadditions:infusion/everburning_urn")
                 .end()
 
                 .noteAspect(TTAspects.IGNIS, 5)
@@ -56,6 +56,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(2)
                 .save();
 
+        // 虚空旅行者之靴
         context.entry(TTResearchCategories.ELDRITCH, "void_traveller_boots")
                 .parent(TTIds.rl("void_robe_armor"))
                 .parent(TTIds.rl("boots_traveller"))
@@ -69,8 +70,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .end()
 
                 .stage()
-                .recipes(
-                        "thaumaturgeadditions:infusion/void_traveller_boots",
+                .recipes("thaumaturgeadditions:infusion/void_traveller_boots",
                         "thaumaturgeadditions:void_traveller_boots_dyed")
                 .end()
 
@@ -82,9 +82,10 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(3)
                 .save();
 
-        context.entry(TTResearchCategories.AUROMANCY, "focus_salis_mundus")
+        // 核心效果：世界盐
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "salis_mundus_focus")
                 .parent(TTIds.rl("focus_elemental"))
-                .position(-1, 3)
+                .position(-2, 2)
                 .icon(ResearchIcon.ofFocus(ThaumaturgeAdditions.identifier("salis_mundus")))
 
                 .stage()
@@ -120,12 +121,11 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(1)
                 .save();
 
-        context.entry(TTResearchCategories.BASICS, "rainbow_scribing_tools")
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "rainbow_scribing_tools")
                 .parent(TTIds.rl("research"))
                 .parent(TTIds.rl("base_infusion"))
-                .position(4, 0)
+                .position(2, 0)
                 .icon(TAItems.RAINBOW_SCRIBING_TOOLS)
-                .meta(ResearchEntryMeta.ROUND)
 
                 .stage()
                 .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.INFUSION)
@@ -160,82 +160,73 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .save();
     }
 
-    private void arcaneWorkbenchUpgrade(
-            String id,
-            boolean sophisticated,
-            boolean travelers,
-            boolean both) {
-        ResearchEntryBuilder builder = new ResearchEntryBuilder(context,
-                TTResearchCategories.BASICS, "arcane_workbench_upgrade")
-                .parent(TTIds.rl("first_steps"))
-                .position(-1, 1);
-        if (both) {
-            builder.ifModLoaded("sophisticatedbackpacks", "travelersbackpack");
-        } else if (sophisticated) {
-            builder.ifModLoaded("sophisticatedbackpacks").unlessModLoaded("travelersbackpack");
-        } else {
-            builder.ifModLoaded("travelersbackpack").unlessModLoaded("sophisticatedbackpacks");
-        }
-        if (sophisticated) {
-            builder.icon(ResearchIcon.ofItem(
-                    ThaumaturgeAdditions.identifier("sophisticatedbackpacks_arcane_workbench_upgrade")));
-        }
-        if (travelers) {
-            builder.icon(ResearchIcon.ofItem(
-                    ThaumaturgeAdditions.identifier("travelersbackpack_arcane_workbench_upgrade")));
-        }
+    private void backpackUpgrades() {
+        String sb = "sophisticatedbackpacks";
+        String tb = "travelersbackpack";
 
-        ResearchStageBuilder stage = builder.stage()
-                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS);
-        if (both) {
-            stage.requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS);
-        }
-        if (sophisticated) {
-            stage.obtain(ResourceLocation.parse("sophisticatedbackpacks:crafting_upgrade"));
-        }
-        if (travelers) {
-            stage.obtain(ResourceLocation.parse("travelersbackpack:crafting_upgrade"));
-        }
-        stage.end();
-
-        builder.stage()
-                .recipes(upgradeRecipe(id))
+        // SB 工作台
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, sb + "_arcane_workbench_upgrade")
+                .position(3, -3)
+                .ifModLoaded(sb)
+                .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE)
+                .stage()
+                .text("")
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(sb + ":crafting_upgrade")
                 .end()
-                .addendum()
-                .requiredResearch(TTIds.rl("workbench_charger"))
-                .recipes(chargerRecipe(sophisticated, travelers))
-                .end();
+                .stage()
+                .recipes("thaumaturgeadditions:arcane_workbench/%s_arcane_workbench_upgrade".formatted(sb))
+                .end()
+                .save();
 
-        builder.noteAspect(TTAspects.INSTRUMENTUM)
-                .noteAspect(TTAspects.HUMANUS)
-                .noteAspect(TTAspects.FABRICO)
-                .noteAspect(TTAspects.MOTUS)
-                .complexity(2)
-                .save(id);
-    }
+        // SB 充能版
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, sb + "_arcane_charger_upgrade")
+                .parent("thaumaturgeadditions:%s_arcane_workbench_upgrade".formatted(sb))
+                .parent(TTIds.rl("workbench_charger"))
+                .position(5, -3)
+                .ifModLoaded(sb)
+                .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE)
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(TTItems.ARCANE_WORKBENCH_CHARGER)
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:arcane_workbench/%s_arcane_charger_upgrade".formatted(sb))
+                .end()
+                .save();
 
-    private Object[] upgradeRecipe(String id) {
-        if ("arcane_workbench_upgrade".equals(id)) {
-            return new Object[]{
-                    "thaumaturgeadditions:arcane_workbench/sophisticatedbackpacks_arcane_workbench_upgrade_and",
-                    "thaumaturgeadditions:arcane_workbench/travelersbackpack_arcane_workbench_upgrade_and"
-            };
-        }
-        return new Object[]{
-                "thaumaturgeadditions:arcane_workbench/" + id
-        };
-    }
+        // TB 工作台
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, tb + "_arcane_workbench_upgrade")
+                .position(3, -1)
+                .ifModLoaded(tb)
+                .icon(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE)
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(tb + ":crafting_upgrade")
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:arcane_workbench/%s_arcane_workbench_upgrade".formatted(tb))
+                .end()
+                .save();
 
-    private Object[] chargerRecipe(boolean sophisticated, boolean travelers) {
-        if (sophisticated && travelers) {
-            return new Object[]{
-                    "thaumaturgeadditions:arcane_workbench/sophisticatedbackpacks_arcane_charger_upgrade_and",
-                    "thaumaturgeadditions:arcane_workbench/travelersbackpack_arcane_charger_upgrade_and"
-            };
-        }
-        String mod = sophisticated ? "sophisticatedbackpacks" : "travelersbackpack";
-        return new Object[]{
-                "thaumaturgeadditions:arcane_workbench/" + mod + "_arcane_charger_upgrade"
-        };
+        // TB 充能版
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, tb + "_arcane_charger_upgrade")
+                .parent("thaumaturgeadditions:%s_arcane_workbench_upgrade".formatted(tb))
+                .parent(TTIds.rl("workbench_charger"))
+                .position(5, -1)
+                .ifModLoaded(tb)
+                .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE)
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(TTItems.ARCANE_WORKBENCH_CHARGER)
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:arcane_workbench/%s_arcane_charger_upgrade".formatted(tb))
+                .end()
+                .save();
     }
 }

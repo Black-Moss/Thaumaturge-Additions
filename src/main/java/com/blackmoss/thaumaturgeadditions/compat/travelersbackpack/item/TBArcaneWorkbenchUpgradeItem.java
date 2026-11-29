@@ -39,4 +39,5 @@ public class TBArcaneWorkbenchUpgradeItem extends UpgradeItem {
             return Optional.of(new TBArcaneWorkbenchUpgrade(upgradeManager, dataHolderSlot, contents.getItems()));
         };
     }
+
 }

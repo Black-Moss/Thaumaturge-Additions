@@ -26,7 +26,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider provider) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(TTItemTags.SCRIBING_TOOLS)
                 .add(TAItems.RAINBOW_SCRIBING_TOOLS.get());
 
