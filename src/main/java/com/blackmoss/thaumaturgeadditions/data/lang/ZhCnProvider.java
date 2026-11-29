@@ -106,6 +106,12 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
                         "<BR>以此类推……" +
                         "<LINE>当两个饕餮陷阱箱并排在一起时，可以同步传递其信号。");
         addResearchMeme("hungry_trapped_chest", "吃吃饱");
+
+        addResearch("compression_purification",
+                "压缩提纯",
+                "普通的方式炼矿还是太慢了，试试压缩一下吧",
+                "我研发出一种可以一次性把一堆粗矿炼成矿簇的方式。");
+        addResearchMeme("compression_purification", "太太太！");
     }
 
     private void configuration() {

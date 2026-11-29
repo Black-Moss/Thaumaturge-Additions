@@ -101,6 +101,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(2)
                 .save();
 
+        // 饕餮陷阱箱
         context.entry(TTResearchCategories.ARTIFICE, "hungry_trapped_chest")
                 .parent(TTIds.rl("hungry_chest"))
                 .position(3, 3)
@@ -121,6 +122,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .complexity(1)
                 .save();
 
+        // 彩虹笔与墨
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "rainbow_scribing_tools")
                 .parent(TTIds.rl("research"))
                 .parent(TTIds.rl("base_infusion"))
@@ -158,8 +160,34 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .noteAspect(TTAspects.FABRICO, 4)
                 .complexity(3)
                 .save();
+
+        // 压缩炼金
+        context.entry(TTResearchCategories.ALCHEMY, "compression_purification")
+                .parent(TTIds.rl("metal_purification"))
+                .position(2, 6)
+                .icon(Items.IRON_BLOCK)
+
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.ALCHEMY)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:crucible/raw_iron_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_gold_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster")
+                .end()
+                .noteAspect(TTAspects.METALLUM, 18)
+                .noteAspect(TTAspects.PERDITIO, 12)
+                .noteAspect(TTAspects.ALKIMIA, 9)
+                .complexity(3)
+                .save();
+
     }
 
+    // 背包升级
     private void backpackUpgrades() {
         String sb = "sophisticatedbackpacks";
         String tb = "travelersbackpack";

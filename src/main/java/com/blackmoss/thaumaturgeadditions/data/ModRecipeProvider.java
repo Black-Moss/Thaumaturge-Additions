@@ -263,24 +263,28 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
         new CrucibleBuilder(context, TTItems.CLUSTER_IRON, Tags.Items.STORAGE_BLOCKS_RAW_IRON)
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_iron_block_to_cluster");
 
         new CrucibleBuilder(context, TTItems.CLUSTER_GOLD, Tags.Items.STORAGE_BLOCKS_RAW_GOLD)
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_gold_block_to_cluster");
 
         new CrucibleBuilder(context, TTItems.CLUSTER_COPPER, Tags.Items.STORAGE_BLOCKS_RAW_COPPER)
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_copper_block_to_cluster");
 
         new CrucibleBuilder(context, TTItems.CLUSTER_TIN, "#c:storage_blocks/raw_tin")
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_tin"))
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_tin_block_to_cluster");
@@ -288,6 +292,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
         new CrucibleBuilder(context, TTItems.CLUSTER_SILVER, "#c:storage_blocks/raw_silver")
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_silver"))
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_silver_block_to_cluster");
@@ -295,6 +300,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
         new CrucibleBuilder(context, TTItems.CLUSTER_LEAD, "#c:storage_blocks/raw_lead")
                 .aspect(TTAspects.METALLUM, 40)
                 .aspect(TTAspects.ORDO, 40)
+                .count(9)
                 .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_lead"))
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_lead_block_to_cluster");

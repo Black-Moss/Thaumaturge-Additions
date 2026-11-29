@@ -44,7 +44,6 @@
       "recipes": [
         "thaumaturgeadditions:crucible/raw_iron_block_to_cluster",
         "thaumaturgeadditions:crucible/raw_gold_block_to_cluster",
-        "thaumaturgeadditions:crucible/raw_cinnabar_block_to_cluster",
         "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
         "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
         "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",

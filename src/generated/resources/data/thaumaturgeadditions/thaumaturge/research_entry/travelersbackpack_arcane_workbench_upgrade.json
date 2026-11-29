@@ -6,12 +6,12 @@
     }
   ],
   "category": "thaumaturgeadditions:thaumaturgeadditions",
-  "column": 2,
+  "column": 3,
   "icons": [
     "thaumaturgeadditions:travelersbackpack_arcane_workbench_upgrade"
   ],
   "name": "research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.title",
-  "row": 0,
+  "row": -1,
   "stages": [
     {
       "obtain": [
