@@ -41,9 +41,6 @@ public final class HungryChestCapability {
         }
     };
 
-    private HungryChestCapability() {
-    }
-
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, _, _) -> {

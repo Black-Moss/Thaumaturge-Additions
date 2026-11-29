@@ -50,6 +50,7 @@ public class TBArcaneWorkbenchUpgradeItem extends UpgradeItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltipDisplay, tooltip, flag);
-        tooltip.accept(Component.translatable("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.tooltip").withStyle(ChatFormatting.BLUE));
+        tooltip.accept(Component.translatable("item.travelersbackpack.arcane_workbench_upgrade_tooltip")
+                .withStyle(ChatFormatting.BLUE));
     }
 }

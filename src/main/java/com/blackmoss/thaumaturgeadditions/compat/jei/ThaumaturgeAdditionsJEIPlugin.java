@@ -16,9 +16,6 @@ import org.jspecify.annotations.NonNull;
 public final class ThaumaturgeAdditionsJEIPlugin implements IModPlugin {
     private static final Identifier PLUGIN_UID = ThaumaturgeAdditions.identifier("jei_plugin");
 
-    public ThaumaturgeAdditionsJEIPlugin() {
-    }
-
     @Override
     public @NonNull Identifier getPluginUid() {
         return PLUGIN_UID;

@@ -6,9 +6,6 @@ import com.tiviacz.travelersbackpack.client.screens.widgets.UpgradeWidgetRegistr
 import com.tiviacz.travelersbackpack.inventory.upgrades.Point;
 
 public final class TBArcaneChargerWidgetRegistry {
-    private TBArcaneChargerWidgetRegistry() {
-    }
-
     public static void register() {
         UpgradeWidgetRegistry.register(TBArcaneChargerUpgrade.class,
                 (screen, upgrade, x, y) -> new UpgradeWidgetBase<>(screen, upgrade,

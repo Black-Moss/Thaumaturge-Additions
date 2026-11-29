@@ -29,7 +29,4 @@ public final class TAMaterials {
             TTItemTags.INGOTS_VOID_METAL,
             ASSET_VOID_TRAVELLER
     );
-
-    private TAMaterials() {
-    }
 }

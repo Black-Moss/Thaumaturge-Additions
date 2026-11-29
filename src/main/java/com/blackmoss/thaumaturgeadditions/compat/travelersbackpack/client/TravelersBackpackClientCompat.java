@@ -9,9 +9,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(modid = ThaumaturgeAdditions.MODID, value = Dist.CLIENT)
 public final class TravelersBackpackClientCompat {
-    private TravelersBackpackClientCompat() {
-    }
-
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         if (!TravelersBackpackCompat.isLoaded()) {

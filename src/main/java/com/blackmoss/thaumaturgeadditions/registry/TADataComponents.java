@@ -9,13 +9,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TADataComponents {
+    @SuppressWarnings("NullableProblems")
     public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ThaumaturgeAdditions.MODID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BACKPACK_WORKBENCH_AURA =
             DATA_COMPONENT_TYPES.registerComponentType("backpack_workbench_aura",
                     builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
-
-    private TADataComponents() {
-    }
 }

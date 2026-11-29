@@ -4,9 +4,6 @@ import com.blackmoss.thaumaturgeadditions.compat.sophisticatedbackpacks.common.g
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeGuiManager;
 
 public final class SBArcaneWorkbenchTabRegistration {
-    private SBArcaneWorkbenchTabRegistration() {
-    }
-
     public static void register() {
         UpgradeGuiManager.registerTab(SBArcaneWorkbenchUpgradeContainer.TYPE, SBArcaneWorkbenchUpgradeTab::new);
     }

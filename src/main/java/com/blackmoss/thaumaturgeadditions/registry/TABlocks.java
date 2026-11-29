@@ -33,7 +33,4 @@ public final class TABlocks {
                     .strength(2.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion());
-
-    private TABlocks() {
-    }
 }
