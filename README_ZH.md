@@ -1,5 +1,11 @@
-![CurseForge 下载](https://img.shields.io/curseforge/dt/1748112?style=for-the-badge&logo=curseforge&logoColor=%23F16436)
-![GitHub 最后提交](https://img.shields.io/github/last-commit/Black-Moss/Thaumaturge-Additions?style=for-the-badge&logo=github&logoColor=%23181717)
+<div align="center">
+<a href="https://www.curseforge.com/minecraft/mc-mods/thaumaturge-aditions">
+  <img src="https://img.shields.io/curseforge/dt/1748112?style=for-the-badge&logo=curseforge&color=%23F16436"/>
+</a>
+<a href="https://github.com/Black-Moss/Thaumaturge-Aditions">
+  <img src="https://img.shields.io/github/last-commit/Black-Moss/Thaumaturge-Additions?style=for-the-badge&logo=github&color=%23181717"/>
+</a>
+</div>
 
 [English Guide](README.md)
 
