@@ -175,7 +175,8 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                         "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
                         "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
                         "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",
-                        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster")
+                        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_cinnabar_block_to_cluster")
                 .end()
                 .noteAspect(TTAspects.METALLUM, 18)
                 .noteAspect(TTAspects.PERDITIO, 12)
