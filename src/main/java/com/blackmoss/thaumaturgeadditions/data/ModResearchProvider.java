@@ -158,6 +158,30 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .noteAspect(TTAspects.FABRICO, 4)
                 .complexity(3)
                 .save();
+
+        // 压缩炼金
+        context.entry(TTResearchCategories.ALCHEMY, "compression_purification")
+                .parent(TTIds.rl("metal_purification"))
+                .position(2, 6)
+                .icon(Items.IRON_BLOCK)
+
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.ALCHEMY)
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .end()
+                .stage()
+                .recipes("thaumaturgeadditions:crucible/raw_iron_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_gold_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",
+                        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster")
+                .end()
+                .noteAspect(TTAspects.METALLUM, 18)
+                .noteAspect(TTAspects.PERDITIO, 12)
+                .noteAspect(TTAspects.ALKIMIA, 9)
+                .complexity(3)
+                .save();
     }
 
     private void backpackUpgrades() {

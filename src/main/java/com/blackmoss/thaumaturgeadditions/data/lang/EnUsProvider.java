@@ -105,6 +105,12 @@ public class EnUsProvider extends LazyCatLanguageProvider {
                         "<BR>And so on..." +
                         "<LINE>Place two Trapped Hungry Chests side by side and the signal is shared between both halves.");
         addResearchMeme("hungry_trapped_chest", "Yummy!");
+
+        addResearch("compression_purification",
+                "Compression Purification",
+                "The ordinary way of refining ore is still too slow. Try compressing it",
+                "I have developed a way to refine a pile of coarse ore into clusters at once.");
+        addResearchMeme("compression_purification", "Tight, tight, tight! Yeah!");
     }
 
     private void configuration() {
