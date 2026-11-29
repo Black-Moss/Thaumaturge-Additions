@@ -170,7 +170,6 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .ifModLoaded(sb)
                 .icon(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE)
                 .stage()
-                .text("")
                 .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.BASICS)
                 .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
                 .obtain(sb + ":crafting_upgrade")
