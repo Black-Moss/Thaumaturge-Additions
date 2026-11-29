@@ -16,7 +16,7 @@
   "item.thaumaturgeadditions.void_traveller_boots": "Void Traveller's Boots",
   "item.travelersbackpack.arcane_charger_upgrade_tooltip": "Let Arcane Workbench Upgrade draw vis from the surrounding 3x3 chunks.",
   "item.travelersbackpack.arcane_workbench_upgrade_tooltip": "Consume the aura of the chunk to craft the arcane recipes anytime, anywhere, just like an Arcane Workbench!",
-  "itemGroup.thaumaturgeadditions.thaumaturgeadditions": "Thaumaturge Additions",
+  "item_group.thaumaturgeadditions.thaumaturgeadditions": "Thaumaturge Additions",
   "research.thaumaturgeadditions.compression_purification.meme": "Tight, tight, tight! Yeah!",
   "research.thaumaturgeadditions.compression_purification.stage_0": "The ordinary way of refining ore is still too slow. Try compressing it",
   "research.thaumaturgeadditions.compression_purification.stage_1": "I have developed a way to refine a pile of coarse ore into clusters at once.",

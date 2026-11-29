@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.registry;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.leclowndu93150.thaumaturge.registry.TTCreativeTabs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -14,7 +15,8 @@ public final class TACreativeModeTabs {
     static {
         THAUMATURGE_ADDITIONS = CREATIVE_MODE_TABS.register(ThaumaturgeAdditions.MODID,
                 () -> CreativeModeTab.builder()
-                        .title(Component.translatable("itemGroup.thaumaturgeadditions.thaumaturgeadditions"))
+                        .title(Component.translatable("item_group.thaumaturgeadditions.thaumaturgeadditions"))
+                        .withTabsBefore(TTCreativeTabs.THAUMATURGE.getId())
                         .icon(() -> TAItems.VOID_TRAVELLER_BOOTS.get().getDefaultInstance()).displayItems((itemDisplayParameters, output) -> {
                             output.accept(TAItems.VOID_TRAVELLER_BOOTS.get());
                             output.accept(TAItems.VOID_BRAIN_JAR.get());

@@ -13,7 +13,7 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.thaumaturgeadditions.thaumaturgeadditions", "神秘附加");
+        add("item_group.thaumaturgeadditions.thaumaturgeadditions", "神秘附加");
         research();
         configuration();
 

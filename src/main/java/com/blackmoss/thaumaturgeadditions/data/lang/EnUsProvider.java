@@ -13,7 +13,7 @@ public class EnUsProvider extends LazyCatLanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.thaumaturgeadditions.thaumaturgeadditions", "Thaumaturge Additions");
+        add("item_group.thaumaturgeadditions.thaumaturgeadditions", "Thaumaturge Additions");
         research();
         configuration();
 
