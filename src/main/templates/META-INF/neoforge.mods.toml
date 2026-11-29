@@ -48,6 +48,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${ mod_id }]]
+modId = "thaumaturgememe"
+type = "optional"
+versionRange = "[${thaumaturge_meme_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
 modId = "jei"
 type = "optional"
 versionRange = "[${jei_version},)"

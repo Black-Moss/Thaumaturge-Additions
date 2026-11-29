@@ -112,6 +112,9 @@ dependencies {
     // Thaumaturge
     implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
 
+    // Thaumaturge Meme
+    implementation "curse.maven:thaumaturge-meme-1836882:${thaumaturge_meme_id}"
+
     // JEI
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
@@ -148,6 +151,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_authors                   : mod_authors,
             mod_description               : mod_description,
             thaumaturge_version           : thaumaturge_version,
+            thaumaturge_meme_version      : thaumaturge_meme_version,
             lazycat_version               : lazycat_version,
             jei_version                   : jei_version,
             travelersbackpack_version     : travelersbackpack_version,
