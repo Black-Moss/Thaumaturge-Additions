@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/raw_silver"
+      }
+    }
+  ],
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 40,
+      "aspect": "thaumaturge:metallum"
+    },
+    {
+      "amount": 40,
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "catalyst": {
+    "tag": "c:storage_blocks/raw_silver"
+  },
+  "research": {
+    "entry": "thaumaturgeadditions:compression_purification"
+  },
+  "result": {
+    "count": 9,
+    "id": "thaumaturge:cluster_silver"
+  }
+}

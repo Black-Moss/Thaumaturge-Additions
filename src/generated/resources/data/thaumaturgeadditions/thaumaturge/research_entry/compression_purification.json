@@ -1,0 +1,55 @@
+{
+  "category": "thaumaturge:alchemy",
+  "column": 2,
+  "complexity": 3,
+  "icons": [
+    "minecraft:iron_block"
+  ],
+  "name": "research.thaumaturgeadditions.compression_purification.title",
+  "note_aspects": [
+    {
+      "amount": 18,
+      "aspect": "thaumaturge:metallum"
+    },
+    {
+      "amount": 12,
+      "aspect": "thaumaturge:perditio"
+    },
+    {
+      "amount": 9,
+      "aspect": "thaumaturge:alkimia"
+    }
+  ],
+  "parents": [
+    "thaumaturge:metal_purification"
+  ],
+  "row": 6,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "thaumaturge:alchemy"
+        },
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "thaumaturgeadditions:thaumaturgeadditions"
+        }
+      ],
+      "text": "research.thaumaturgeadditions.compression_purification.stage_0"
+    },
+    {
+      "recipes": [
+        "thaumaturgeadditions:crucible/raw_iron_block_to_cluster",
+        "thaumaturgeadditions:crucible/raw_gold_block_to_cluster",
+        "thaumaturgeadditions:crucible/raw_copper_block_to_cluster",
+        "thaumaturgeadditions:crucible/raw_tin_block_to_cluster",
+        "thaumaturgeadditions:crucible/raw_silver_block_to_cluster",
+        "thaumaturgeadditions:crucible/raw_lead_block_to_cluster"
+      ],
+      "text": "research.thaumaturgeadditions.compression_purification.stage_1"
+    }
+  ]
+}
