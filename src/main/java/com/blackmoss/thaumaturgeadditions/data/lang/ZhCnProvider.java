@@ -116,5 +116,30 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
 
     private void configuration() {
         addConfiguration("everburning_urn_auto_fill", "永燃之瓮自动填充");
+
+        addConfiguration("void_traveller_boots_modifier", "虚空旅行者之靴属性");
+        addConfiguration("safe_fall_distance_bonus", "安全坠落距离");
+        addConfiguration("safe_fall_distance_bonus.tooltip",
+                "额外的安全坠落距离，原版为 3");
+
+        addConfiguration("step_height_bonus", "自动上坡高度");
+        addConfiguration("step_height_bonus.tooltip",
+                "额外的自动上坡高度，0.4 就足够上一个完整方块");
+
+        addConfiguration("jump_strength_bonus", "跳跃强度");
+        addConfiguration("jump_strength_bonus.tooltip",
+                "额外的跳跃强度，原版为 0.42");
+
+        addConfiguration("ground_acceleration", "地面加速度");
+        addConfiguration("ground_acceleration.tooltip",
+                "额外的地面前进加速度，0.05 大约是原版地面速度的两倍");
+
+        addConfiguration("water_acceleration", "游泳加速度");
+        addConfiguration("water_acceleration.tooltip",
+                "额外的游泳前进加速度");
+
+        addConfiguration("air_control_bonus", "空中操控");
+        addConfiguration("air_control_bonus.tooltip",
+                "额外的空中操控");
     }
 }

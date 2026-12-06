@@ -1,91 +1,101 @@
 package com.blackmoss.thaumaturgeadditions.item;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfig;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
-import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.equipment.VoidGearItem;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 
+@EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
-    public static final float SAFE_FALL_DISTANCE_BONUS = 6.0F;
-    public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
-            ThaumaturgeAdditions.identifier("void_traveller_safe_fall"), SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
-    private static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
-            ThaumaturgeAdditions.identifier("void_traveller_step"), 0.8F, AttributeModifier.Operation.ADD_VALUE);
-    private static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
-            ThaumaturgeAdditions.identifier("void_traveller_jump"), 0.55F, AttributeModifier.Operation.ADD_VALUE);
+    private static final Identifier SAFE_FALL_ID = ThaumaturgeAdditions.identifier("void_traveller_safe_fall");
+    private static final Identifier STEP_ID = ThaumaturgeAdditions.identifier("void_traveller_step");
+    private static final Identifier JUMP_ID = ThaumaturgeAdditions.identifier("void_traveller_jump");
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
+    private static final double WATER_ACCELERATION_DIVISOR = 4.0;
+
+    public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
+            SAFE_FALL_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
+    public static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
+            STEP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS, AttributeModifier.Operation.ADD_VALUE);
+    public static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
+            JUMP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS, AttributeModifier.Operation.ADD_VALUE);
 
     public VoidTravellerBootsItem(Item.Properties properties) {
         super(properties.component(TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(350, ChargeDisplay.ON_CHANGE)));
     }
 
-    public static void clientMovementTick(Player player, ItemStack stack) {
-        if (RechargeAccess.getCharge(stack) <= 0 || player.getAbilities().flying || player.zza <= 0.0F) {
+    @SubscribeEvent
+    public static void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
+        if (!(event.getItemStack().getItem() instanceof VoidTravellerBootsItem)) {
+            return;
+        }
+        replaceModifier(event, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID,
+                ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS,
+                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_SAFE_FALL_DISTANCE_BONUS);
+        replaceModifier(event, Attributes.STEP_HEIGHT, STEP_ID,
+                ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS,
+                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_STEP_HEIGHT_BONUS);
+        replaceModifier(event, Attributes.JUMP_STRENGTH, JUMP_ID,
+                ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS,
+                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_JUMP_STRENGTH_BONUS);
+    }
+
+    private static void replaceModifier(
+            ItemAttributeModifierEvent event,
+            Holder<Attribute> attribute,
+            Identifier id,
+            double defaultValue,
+            ModConfigSpec.DoubleValue configured) {
+        double amount = ThaumaturgeAdditionsServerConfig.getOrDefault(configured, defaultValue);
+        if (amount == defaultValue) {
+            return;
+        }
+        if (amount <= 0.0) {
+            event.removeModifier(attribute, id);
+            return;
+        }
+        event.replaceModifier(attribute, new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
+    }
+
+    public static void clientMovementTick(Player player) {
+        if (player.getAbilities().flying || player.isPassenger()) {
             return;
         }
         if (player.onGround()) {
-            float bonus = 0.10F;
-            if (player.isInWater()) {
-                bonus /= 4.0F;
+            if (player.zza > 0.0F) {
+                double ground = ThaumaturgeAdditionsServerConfig.getOrDefault(
+                        ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_GROUND_ACCELERATION,
+                        ThaumaturgeAdditionsServerConfig.DEFAULT_GROUND_ACCELERATION);
+                player.moveRelative((float) (player.isInWater() ? ground / WATER_ACCELERATION_DIVISOR : ground), FORWARD);
             }
-            player.moveRelative(bonus, FORWARD);
         } else if (player.isInWater()) {
-            player.moveRelative(0.05F, FORWARD);
-        }
-    }
-
-    @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
-        super.inventoryTick(stack, level, entity, slot);
-        if (slot != EquipmentSlot.FEET || !(entity instanceof ServerPlayer player)) {
-            return;
-        }
-        if (player.tickCount % 20 == 0) {
-            int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
-            if (energy > 0) {
-                energy--;
-            } else if (RechargeAccess.consumeCharge(stack, player, 1)) {
-                energy = 120;
+            if (player.zza > 0.0F) {
+                player.moveRelative((float) ThaumaturgeAdditionsServerConfig.getOrDefault(
+                        ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_WATER_ACCELERATION,
+                        ThaumaturgeAdditionsServerConfig.DEFAULT_WATER_ACCELERATION), FORWARD);
             }
-            stack.set(TTDataComponents.ENERGY.get(), energy);
-        }
-        boolean active = RechargeAccess.getCharge(stack) > 0
-                && !player.getAbilities().flying
-                && (player.getLastClientInput().forward()
-                || player.getLastClientInput().backward()
-                || player.getLastClientInput().left()
-                || player.getLastClientInput().right())
-                && !player.isShiftKeyDown();
-        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
-        AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
-        if (stepHeight != null) {
-            if (active && !stepHeight.hasModifier(STEP_MODIFIER.id())) {
-                stepHeight.addTransientModifier(STEP_MODIFIER);
-            } else if (!active && stepHeight.hasModifier(STEP_MODIFIER.id())) {
-                stepHeight.removeModifier(STEP_MODIFIER.id());
-            }
-        }
-        if (jumpHeight != null) {
-            if (active && !jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
-                jumpHeight.addTransientModifier(JUMP_MODIFIER);
-            } else if (!active && jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
-                jumpHeight.removeModifier(JUMP_MODIFIER.id());
-            }
+        } else if (player.xxa != 0.0F || player.zza != 0.0F) {
+            player.moveRelative((float) ThaumaturgeAdditionsServerConfig.getOrDefault(
+                            ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_AIR_CONTROL_BONUS,
+                            ThaumaturgeAdditionsServerConfig.DEFAULT_AIR_CONTROL_BONUS),
+                    new Vec3(player.xxa, 0.0, player.zza));
         }
     }
 

@@ -61,5 +61,18 @@
   "screen.thaumaturgeadditions.arcane_workbench_upgrade": "奥术工作台",
   "spell.thaumaturgeadditions.salis_mundus.desc": "对着方块施放，按该方块的转化配方替换它，且不额外消耗世界盐。",
   "spell.thaumaturgeadditions.salis_mundus.name": "世界盐",
-  "thaumaturgeadditions.configuration.everburning_urn_auto_fill": "永燃之瓮自动填充"
+  "thaumaturgeadditions.configuration.air_control_bonus": "空中操控",
+  "thaumaturgeadditions.configuration.air_control_bonus.tooltip": "额外的空中操控",
+  "thaumaturgeadditions.configuration.everburning_urn_auto_fill": "永燃之瓮自动填充",
+  "thaumaturgeadditions.configuration.ground_acceleration": "地面加速度",
+  "thaumaturgeadditions.configuration.ground_acceleration.tooltip": "额外的地面前进加速度，0.05 大约是原版地面速度的两倍",
+  "thaumaturgeadditions.configuration.jump_strength_bonus": "跳跃强度",
+  "thaumaturgeadditions.configuration.jump_strength_bonus.tooltip": "额外的跳跃强度，原版为 0.42",
+  "thaumaturgeadditions.configuration.safe_fall_distance_bonus": "安全坠落距离",
+  "thaumaturgeadditions.configuration.safe_fall_distance_bonus.tooltip": "额外的安全坠落距离，原版为 3",
+  "thaumaturgeadditions.configuration.step_height_bonus": "自动上坡高度",
+  "thaumaturgeadditions.configuration.step_height_bonus.tooltip": "额外的自动上坡高度，0.4 就足够上一个完整方块",
+  "thaumaturgeadditions.configuration.void_traveller_boots_modifier": "虚空旅行者之靴属性",
+  "thaumaturgeadditions.configuration.water_acceleration": "游泳加速度",
+  "thaumaturgeadditions.configuration.water_acceleration.tooltip": "额外的游泳前进加速度"
 }

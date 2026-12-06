@@ -116,5 +116,30 @@ public class EnUsProvider extends LazyCatLanguageProvider {
 
     private void configuration() {
         addConfiguration("everburning_urn_auto_fill", "Everburning Urn Auto Fill");
+
+        addConfiguration("void_traveller_boots_modifier", "Void Traveller Boots Modifier");
+        addConfiguration("safe_fall_distance_bonus", "Safe Fall Distance");
+        addConfiguration("safe_fall_distance_bonus.tooltip",
+                "Extra safe fall distance, vanilla is 3");
+
+        addConfiguration("step_height_bonus", "Step Height");
+        addConfiguration("step_height_bonus.tooltip",
+                "Extra step height, 0.4 is enough to walk up a full block");
+
+        addConfiguration("jump_strength_bonus", "Jump Strength");
+        addConfiguration("jump_strength_bonus.tooltip",
+                "Extra jump strength, vanilla is 0.42");
+
+        addConfiguration("ground_acceleration", "Ground Acceleration");
+        addConfiguration("ground_acceleration.tooltip",
+                "Extra forward acceleration on ground, 0.05 roughly doubles vanilla ground speed");
+
+        addConfiguration("water_acceleration", "Water Acceleration");
+        addConfiguration("water_acceleration.tooltip",
+                "Extra forward acceleration while swimming");
+
+        addConfiguration("air_control_bonus", "Air Control");
+        addConfiguration("air_control_bonus.tooltip",
+                "Extra air control while airborne");
     }
 }

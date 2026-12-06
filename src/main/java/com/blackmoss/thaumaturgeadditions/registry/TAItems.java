@@ -26,7 +26,9 @@ public final class TAItems {
                     .durability(350)
                     .rarity(Rarity.EPIC)
                     .attributes(TAMaterials.ARMOR_VOID_TRAVELLER.createAttributes(ArmorType.BOOTS)
-                            .withModifierAdded(Attributes.SAFE_FALL_DISTANCE, VoidTravellerBootsItem.SAFE_FALL_MODIFIER, EquipmentSlotGroup.FEET)));
+                            .withModifierAdded(Attributes.SAFE_FALL_DISTANCE, VoidTravellerBootsItem.SAFE_FALL_MODIFIER, EquipmentSlotGroup.FEET)
+                            .withModifierAdded(Attributes.STEP_HEIGHT, VoidTravellerBootsItem.STEP_MODIFIER, EquipmentSlotGroup.FEET)
+                            .withModifierAdded(Attributes.JUMP_STRENGTH, VoidTravellerBootsItem.JUMP_MODIFIER, EquipmentSlotGroup.FEET)));
 
     public static final DeferredItem<Item> RAINBOW_SCRIBING_TOOLS = ITEMS.registerItem(
             "rainbow_scribing_tools", Item::new, props -> props
