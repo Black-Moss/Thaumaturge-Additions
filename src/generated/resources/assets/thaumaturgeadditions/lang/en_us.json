@@ -61,5 +61,18 @@
   "screen.thaumaturgeadditions.arcane_workbench_upgrade": "Arcane Workbench",
   "spell.thaumaturgeadditions.salis_mundus.desc": "Cast on a block to transmute it according to that block's transmutation recipe, without spending Salis Mundus.",
   "spell.thaumaturgeadditions.salis_mundus.name": "Salis Mundus",
-  "thaumaturgeadditions.configuration.everburning_urn_auto_fill": "Everburning Urn Auto Fill"
+  "thaumaturgeadditions.configuration.air_control_bonus": "Air Control",
+  "thaumaturgeadditions.configuration.air_control_bonus.tooltip": "Extra air control while airborne",
+  "thaumaturgeadditions.configuration.everburning_urn_auto_fill": "Everburning Urn Auto Fill",
+  "thaumaturgeadditions.configuration.ground_acceleration": "Ground Acceleration",
+  "thaumaturgeadditions.configuration.ground_acceleration.tooltip": "Extra forward acceleration on ground, 0.05 roughly doubles vanilla ground speed",
+  "thaumaturgeadditions.configuration.jump_strength_bonus": "Jump Strength",
+  "thaumaturgeadditions.configuration.jump_strength_bonus.tooltip": "Extra jump strength, vanilla is 0.42",
+  "thaumaturgeadditions.configuration.safe_fall_distance_bonus": "Safe Fall Distance",
+  "thaumaturgeadditions.configuration.safe_fall_distance_bonus.tooltip": "Extra safe fall distance, vanilla is 3",
+  "thaumaturgeadditions.configuration.step_height_bonus": "Step Height",
+  "thaumaturgeadditions.configuration.step_height_bonus.tooltip": "Extra step height, 0.4 is enough to walk up a full block",
+  "thaumaturgeadditions.configuration.void_traveller_boots_modifier": "Void Traveller Boots Modifier",
+  "thaumaturgeadditions.configuration.water_acceleration": "Water Acceleration",
+  "thaumaturgeadditions.configuration.water_acceleration.tooltip": "Extra forward acceleration while swimming"
 }
