@@ -58,7 +58,7 @@ public final class ThaumaturgeAdditionsClient {
         }
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
         if (boots.getItem() instanceof VoidTravellerBootsItem) {
-            VoidTravellerBootsItem.clientMovementTick(player);
+            VoidTravellerBootsItem.clientMovementTick(player, boots);
         }
     }
 }

@@ -5,10 +5,15 @@ import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfi
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
+import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.equipment.VoidGearItem;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -21,6 +26,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
@@ -29,6 +35,8 @@ public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscount
     private static final Identifier JUMP_ID = ThaumaturgeAdditions.identifier("void_traveller_jump");
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
     private static final double WATER_ACCELERATION_DIVISOR = 4.0;
+    private static final int TICKS_PER_SECOND = 20;
+    private static final int SECONDS_PER_CHARGE = 60;
 
     public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
             SAFE_FALL_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
@@ -44,6 +52,12 @@ public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscount
     @SubscribeEvent
     public static void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
         if (!(event.getItemStack().getItem() instanceof VoidTravellerBootsItem)) {
+            return;
+        }
+        if (RechargeAccess.getCharge(event.getItemStack()) <= 0) {
+            event.removeModifier(Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID);
+            event.removeModifier(Attributes.STEP_HEIGHT, STEP_ID);
+            event.removeModifier(Attributes.JUMP_STRENGTH, JUMP_ID);
             return;
         }
         replaceModifier(event, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID,
@@ -74,8 +88,28 @@ public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscount
         event.replaceModifier(attribute, new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
     }
 
-    public static void clientMovementTick(Player player) {
-        if (player.getAbilities().flying || player.isPassenger()) {
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
+        super.inventoryTick(stack, level, owner, slot);
+        if (slot != EquipmentSlot.FEET || !(owner instanceof ServerPlayer player)) {
+            return;
+        }
+        if (player.tickCount % TICKS_PER_SECOND == 0) {
+            upkeepEnergy(stack, player);
+        }
+    }
+
+    private static void upkeepEnergy(ItemStack stack, ServerPlayer player) {
+        int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
+        if (energy > 0) {
+            stack.set(TTDataComponents.ENERGY.get(), energy - 1);
+        } else if (RechargeAccess.consumeCharge(stack, player, 1)) {
+            stack.set(TTDataComponents.ENERGY.get(), SECONDS_PER_CHARGE);
+        }
+    }
+
+    public static void clientMovementTick(Player player, ItemStack boots) {
+        if (player.getAbilities().flying || player.isPassenger() || RechargeAccess.getCharge(boots) <= 0) {
             return;
         }
         if (player.onGround()) {
