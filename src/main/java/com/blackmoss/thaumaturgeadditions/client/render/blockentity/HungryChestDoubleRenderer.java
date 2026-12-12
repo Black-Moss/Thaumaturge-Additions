@@ -14,8 +14,8 @@ import org.jspecify.annotations.NonNull;
 public final class HungryChestDoubleRenderer extends ChestRenderer<BlockEntityHungryChest> {
     private static final MultiblockChestResources<SpriteId> SPRITES = new MultiblockChestResources<>(
             Sheets.CHEST_MAPPER.apply(TTIds.rl("hungry")),
-            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.identifier("hungry_left")),
-            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.identifier("hungry_right")));
+            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.id("hungry_left")),
+            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.id("hungry_right")));
 
     public HungryChestDoubleRenderer(BlockEntityRendererProvider.Context context) {
         super(context);

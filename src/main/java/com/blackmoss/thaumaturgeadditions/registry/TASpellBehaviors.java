@@ -28,14 +28,14 @@ public final class TASpellBehaviors {
     public static void bootstrapParts(BootstrapContext<SpellPart> ctx) {
         ctx.register(TASpellParts.SALIS_MUNDUS, new SpellPart(
                 new SalisMundusEffect(50),
-                ThaumaturgeAdditions.identifier("textures/foci/salis_mundus.png"),
+                ThaumaturgeAdditions.id("textures/foci/salis_mundus.png"),
                 0xC65FCB,
                 3,
                 0.0F,
                 1.0F,
                 new AspectInput.Fixed(TTAspects.PRAECANTATIO),
                 List.of(),
-                Optional.of(new ResearchGate(ThaumaturgeAdditions.identifier("focus_salis_mundus"), Optional.empty(), false)),
+                Optional.of(new ResearchGate(ThaumaturgeAdditions.id("focus_salis_mundus"), Optional.empty(), false)),
                 1,
                 false,
                 Optional.of(TTSounds.DUST),

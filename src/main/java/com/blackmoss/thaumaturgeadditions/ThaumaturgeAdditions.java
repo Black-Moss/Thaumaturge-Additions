@@ -49,7 +49,7 @@ public class ThaumaturgeAdditions {
         modContainer.registerConfig(ModConfig.Type.SERVER, ThaumaturgeAdditionsServerConfig.SPEC);
     }
 
-    public static Identifier identifier(String path) {
+    public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }
 

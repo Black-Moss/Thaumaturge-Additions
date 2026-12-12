@@ -44,23 +44,23 @@ public class ModModelProvider extends LazyCatModelProvider {
     }
 
     private void voidTravellerBoots() {
-        Identifier identifier = ThaumaturgeAdditions.identifier("item/void_traveller_boots");
-        Material clothTex = new Material(ThaumaturgeAdditions.identifier("item/void_traveller_boots_overlay"));
+        Identifier identifier = ThaumaturgeAdditions.id("item/void_traveller_boots");
+        Material clothTex = new Material(ThaumaturgeAdditions.id("item/void_traveller_boots_overlay"));
         Material metalTex = new Material(identifier);
         ModelTemplates.TWO_LAYERED_ITEM.create(identifier, TextureMapping.layered(clothTex, metalTex), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(TAItems.VOID_TRAVELLER_BOOTS.asItem(), ItemModelUtils.tintedModel(identifier, new Dye(-9815936)));
     }
 
     private void everburningUrn() {
-        Identifier urnModel = ThaumaturgeAdditions.identifier("block/everburning_urn");
+        Identifier urnModel = ThaumaturgeAdditions.id("block/everburning_urn");
         context.blockModels().blockStateOutput.accept(MultiVariantGenerator.dispatch(TABlocks.EVERBURNING_URN.get(), BlockModelGenerators.plainVariant(urnModel)));
         context.itemModels().itemModelOutput.accept(TAItems.EVERBURNING_URN.get(), ItemModelUtils.plainModel(urnModel));
     }
 
     private void rainbowScribingTools() {
-        Identifier modelId = ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools");
-        Material base = new Material(ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools"));
-        Material overlay = new Material(ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools_overlay"));
+        Identifier modelId = ThaumaturgeAdditions.id("item/rainbow_scribing_tools");
+        Material base = new Material(ThaumaturgeAdditions.id("item/rainbow_scribing_tools"));
+        Material overlay = new Material(ThaumaturgeAdditions.id("item/rainbow_scribing_tools_overlay"));
         ModelTemplates.TWO_LAYERED_ITEM.create(modelId, TextureMapping.layered(base, overlay), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(TAItems.RAINBOW_SCRIBING_TOOLS.get(),
                 ItemModelUtils.tintedModel(modelId, new Constant(0xFFFFFF), new RainbowTintSource()));
@@ -73,7 +73,7 @@ public class ModModelProvider extends LazyCatModelProvider {
         context.itemModels().itemModelOutput.accept(TAItems.HUNGRY_TRAPPED_CHEST.get(), new SpecialModelWrapper.Unbaked(
                 Identifier.withDefaultNamespace("item/chest"),
                 Optional.empty(),
-                new ChestSpecialRenderer.Unbaked(ThaumaturgeAdditions.identifier("hungry_trapped"))));
+                new ChestSpecialRenderer.Unbaked(ThaumaturgeAdditions.id("hungry_trapped"))));
     }
 
     @Override

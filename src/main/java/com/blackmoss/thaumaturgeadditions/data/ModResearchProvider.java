@@ -86,7 +86,7 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
         context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "salis_mundus_focus")
                 .parent(TTIds.rl("focus_elemental"))
                 .position(-2, 2)
-                .icon(ResearchIcon.ofFocus(ThaumaturgeAdditions.identifier("salis_mundus")))
+                .icon(ResearchIcon.ofFocus(ThaumaturgeAdditions.id("salis_mundus")))
 
                 .stage()
                 .requiredKnowledge(KnowledgeType.THEORY, TTResearchCategories.AUROMANCY)

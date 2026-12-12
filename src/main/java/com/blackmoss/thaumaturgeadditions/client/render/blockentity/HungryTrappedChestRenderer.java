@@ -12,9 +12,9 @@ import org.jspecify.annotations.NonNull;
 
 public final class HungryTrappedChestRenderer extends ChestRenderer<HungryTrappedChestBlockEntity> {
     private static final MultiblockChestResources<SpriteId> SPRITES = new MultiblockChestResources<>(
-            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.identifier("hungry_trapped")),
-            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.identifier("hungry_trapped_left")),
-            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.identifier("hungry_trapped_right")));
+            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.id("hungry_trapped")),
+            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.id("hungry_trapped_left")),
+            Sheets.CHEST_MAPPER.apply(ThaumaturgeAdditions.id("hungry_trapped_right")));
 
     public HungryTrappedChestRenderer(BlockEntityRendererProvider.Context context) {
         super(context);

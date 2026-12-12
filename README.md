@@ -2,7 +2,7 @@
 <a href="https://www.curseforge.com/minecraft/mc-mods/thaumaturge-additions">
   <img src="https://img.shields.io/curseforge/dt/1748112?style=for-the-badge&logo=curseforge"/>
 </a>
-<a href="https://github.com/Black-Moss/Thaumaturge-Aditions">
+<a href="https://github.com/Black-Moss/Thaumaturge-Additions">
   <img src="https://img.shields.io/github/last-commit/Black-Moss/Thaumaturge-Additions?style=for-the-badge&logo=github"/>
 </a>
 </div>

@@ -30,9 +30,9 @@ import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
-    private static final Identifier SAFE_FALL_ID = ThaumaturgeAdditions.identifier("void_traveller_safe_fall");
-    private static final Identifier STEP_ID = ThaumaturgeAdditions.identifier("void_traveller_step");
-    private static final Identifier JUMP_ID = ThaumaturgeAdditions.identifier("void_traveller_jump");
+    private static final Identifier SAFE_FALL_ID = ThaumaturgeAdditions.id("void_traveller_safe_fall");
+    private static final Identifier STEP_ID = ThaumaturgeAdditions.id("void_traveller_step");
+    private static final Identifier JUMP_ID = ThaumaturgeAdditions.id("void_traveller_jump");
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
     private static final double WATER_ACCELERATION_DIVISOR = 4.0;
     private static final int TICKS_PER_SECOND = 20;

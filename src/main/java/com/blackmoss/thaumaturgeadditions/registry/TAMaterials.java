@@ -13,7 +13,7 @@ import java.util.Map;
 
 public final class TAMaterials {
     public static final ResourceKey<EquipmentAsset> ASSET_VOID_TRAVELLER =
-            ResourceKey.create(EquipmentAssets.ROOT_ID, ThaumaturgeAdditions.identifier("void_traveller"));
+            ResourceKey.create(EquipmentAssets.ROOT_ID, ThaumaturgeAdditions.id("void_traveller"));
 
     public static final ArmorMaterial ARMOR_VOID_TRAVELLER = new ArmorMaterial(
             25,

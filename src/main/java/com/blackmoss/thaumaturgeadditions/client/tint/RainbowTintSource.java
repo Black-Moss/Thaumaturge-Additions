@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 import java.awt.*;
 
 public record RainbowTintSource() implements ItemTintSource {
-    public static final Identifier ID = ThaumaturgeAdditions.identifier("rainbow");
+    public static final Identifier ID = ThaumaturgeAdditions.id("rainbow");
     public static final MapCodec<RainbowTintSource> MAP_CODEC = MapCodec.unit(RainbowTintSource::new);
 
     private static final long CYCLE_MS = 3333L;

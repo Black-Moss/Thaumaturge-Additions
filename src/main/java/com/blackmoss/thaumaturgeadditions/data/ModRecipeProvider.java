@@ -43,7 +43,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
     }
 
     private static ResearchGate taGate(String path) {
-        return new ResearchGate(ThaumaturgeAdditions.identifier(path), Optional.empty(), false);
+        return new ResearchGate(ThaumaturgeAdditions.id(path), Optional.empty(), false);
     }
 
     @Override
@@ -143,7 +143,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .requires(TAItems.RAINBOW_SCRIBING_TOOLS)
                 .requires(Tags.Items.DYES)
                 .category(RecipeCategory.TOOLS)
-                .save(ThaumaturgeAdditions.identifier("rainbow_scribing_tools_alt"));
+                .save(ThaumaturgeAdditions.id("rainbow_scribing_tools_alt"));
     }
 
     // 虚空旅行者之靴
@@ -199,7 +199,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .pattern(" S ")
                 .define('S', TTItems.SALIS_MUNDUS)
                 .define('C', sb + ":crafting_upgrade")
-                .gate(ttGate(sb + "_arcane_workbench_upgrade"))
+                .gate(taGate(sb + "_arcane_workbench_upgrade"))
                 .save();
 
         // SB 充能版
@@ -218,7 +218,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('R', TTItems.VIS_RESONATOR)
                 .define('B', sb + ":upgrade_base")
                 .define('T', TTItemTags.INGOTS_THAUMIUM)
-                .gate(ttGate(sb + "_arcane_charger_upgrade"))
+                .gate(taGate(sb + "_arcane_charger_upgrade"))
                 .save();
 
         // TB 工作台
@@ -235,7 +235,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .pattern(" S ")
                 .define('S', TTItems.SALIS_MUNDUS)
                 .define('C', tb + ":crafting_upgrade")
-                .gate(ttGate(tb + "_arcane_workbench_upgrade"))
+                .gate(taGate(tb + "_arcane_workbench_upgrade"))
                 .save();
 
         // TB 充能版
@@ -254,7 +254,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('R', TTItems.VIS_RESONATOR)
                 .define('B', tb + ":blank_upgrade")
                 .define('T', TTItemTags.INGOTS_THAUMIUM)
-                .gate(ttGate(tb + "_arcane_charger_upgrade"))
+                .gate(taGate(tb + "_arcane_charger_upgrade"))
                 .save();
     }
 
