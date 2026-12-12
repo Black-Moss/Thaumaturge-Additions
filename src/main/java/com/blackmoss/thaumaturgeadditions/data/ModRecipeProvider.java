@@ -202,7 +202,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .pattern(" S ")
                 .define('S', TTItems.SALIS_MUNDUS)
                 .define('C', sb + ":crafting_upgrade")
-                .gate(ttGate(sb + "_arcane_workbench_upgrade"))
+                .gate(taGate(sb + "_arcane_workbench_upgrade"))
                 .save();
 
         // SB 充能版
@@ -221,7 +221,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('R', TTItems.VIS_RESONATOR)
                 .define('B', sb + ":upgrade_base")
                 .define('T', TTItemTags.INGOTS_THAUMIUM)
-                .gate(ttGate(sb + "_arcane_charger_upgrade"))
+                .gate(taGate(sb + "_arcane_charger_upgrade"))
                 .save();
 
         // TB 工作台
@@ -238,7 +238,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .pattern(" S ")
                 .define('S', TTItems.SALIS_MUNDUS)
                 .define('C', tb + ":crafting_upgrade")
-                .gate(ttGate(tb + "_arcane_workbench_upgrade"))
+                .gate(taGate(tb + "_arcane_workbench_upgrade"))
                 .save();
 
         // TB 充能版
@@ -257,7 +257,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('R', TTItems.VIS_RESONATOR)
                 .define('B', tb + ":blank_upgrade")
                 .define('T', TTItemTags.INGOTS_THAUMIUM)
-                .gate(ttGate(tb + "_arcane_charger_upgrade"))
+                .gate(taGate(tb + "_arcane_charger_upgrade"))
                 .save();
     }
 
