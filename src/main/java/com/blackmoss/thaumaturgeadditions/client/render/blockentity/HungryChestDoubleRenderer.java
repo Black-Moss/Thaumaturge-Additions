@@ -13,8 +13,8 @@ import org.jspecify.annotations.NonNull;
 
 public final class HungryChestDoubleRenderer extends ChestRenderer<BlockEntityHungryChest> {
     private static final Material SINGLE = chestMaterial(TTIds.rl("entity/chest/hungry"));
-    private static final Material LEFT = chestMaterial(ThaumaturgeAdditions.identifier("entity/chest/hungry_left"));
-    private static final Material RIGHT = chestMaterial(ThaumaturgeAdditions.identifier("entity/chest/hungry_right"));
+    private static final Material LEFT = chestMaterial(ThaumaturgeAdditions.id("entity/chest/hungry_left"));
+    private static final Material RIGHT = chestMaterial(ThaumaturgeAdditions.id("entity/chest/hungry_right"));
 
     public HungryChestDoubleRenderer(BlockEntityRendererProvider.Context context) {
         super(context);

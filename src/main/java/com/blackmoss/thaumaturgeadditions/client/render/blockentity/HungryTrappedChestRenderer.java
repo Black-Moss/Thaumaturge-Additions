@@ -20,7 +20,7 @@ public final class HungryTrappedChestRenderer extends ChestRenderer<HungryTrappe
 
     private static Material chestMaterial(String name) {
         return new Material(Sheets.CHEST_SHEET,
-                ThaumaturgeAdditions.identifier("entity/chest/" + name));
+                ThaumaturgeAdditions.id("entity/chest/" + name));
     }
 
     @Override

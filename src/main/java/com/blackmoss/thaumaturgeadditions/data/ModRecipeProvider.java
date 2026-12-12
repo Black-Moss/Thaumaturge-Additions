@@ -44,7 +44,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
     }
 
     private static ResearchGate taGate(String path) {
-        return new ResearchGate(ThaumaturgeAdditions.identifier(path), Optional.empty(), false);
+        return new ResearchGate(ThaumaturgeAdditions.id(path), Optional.empty(), false);
     }
 
     private static ResearchGate ttGate(String path) {
@@ -142,7 +142,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .save();
 
         context.output().accept(
-                ThaumaturgeAdditions.identifier("void_traveller_boots_dyed"),
+                ThaumaturgeAdditions.id("void_traveller_boots_dyed"),
                 new ArmorDyeRecipe(CraftingBookCategory.EQUIPMENT),
                 null);
     }
@@ -180,7 +180,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .requires(TAItems.RAINBOW_SCRIBING_TOOLS)
                 .requires(Tags.Items.DYES)
                 .category(RecipeCategory.TOOLS)
-                .save(ThaumaturgeAdditions.identifier("rainbow_scribing_tools_alt"));
+                .save(ThaumaturgeAdditions.id("rainbow_scribing_tools_alt"));
     }
 
     // 背包升级

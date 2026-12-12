@@ -22,8 +22,8 @@ public final class TAMaterials {
             SoundEvents.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL),
             List.of(
-                    new ArmorMaterial.Layer(ThaumaturgeAdditions.identifier("void_traveller"), "_over", true),
-                    new ArmorMaterial.Layer(ThaumaturgeAdditions.identifier("void_traveller"), "", false)),
+                    new ArmorMaterial.Layer(ThaumaturgeAdditions.id("void_traveller"), "_over", true),
+                    new ArmorMaterial.Layer(ThaumaturgeAdditions.id("void_traveller"), "", false)),
             2.0F,
             0.0F);
 

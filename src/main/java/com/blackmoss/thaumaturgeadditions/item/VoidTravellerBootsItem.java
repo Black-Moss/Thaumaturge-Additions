@@ -40,9 +40,9 @@ import java.util.function.Consumer;
 @EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 @SuppressWarnings("removal")
 public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
-    private static final ResourceLocation SAFE_FALL_ID = ThaumaturgeAdditions.identifier("void_traveller_safe_fall");
-    private static final ResourceLocation STEP_ID = ThaumaturgeAdditions.identifier("void_traveller_step");
-    private static final ResourceLocation JUMP_ID = ThaumaturgeAdditions.identifier("void_traveller_jump");
+    private static final ResourceLocation SAFE_FALL_ID = ThaumaturgeAdditions.id("void_traveller_safe_fall");
+    private static final ResourceLocation STEP_ID = ThaumaturgeAdditions.id("void_traveller_step");
+    private static final ResourceLocation JUMP_ID = ThaumaturgeAdditions.id("void_traveller_jump");
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
     private static final double WATER_ACCELERATION_DIVISOR = 4.0;
     private static final int TICKS_PER_SECOND = 20;

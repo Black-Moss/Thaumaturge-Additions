@@ -20,10 +20,10 @@ public final class ModModelProvider extends LazyCatModelProvider {
 
         itemTwoLayered(TAItems.RAINBOW_SCRIBING_TOOLS.get(),
                 getItemModelId(TAItems.RAINBOW_SCRIBING_TOOLS.get()),
-                ThaumaturgeAdditions.identifier("item/rainbow_scribing_tools_overlay"));
+                ThaumaturgeAdditions.id("item/rainbow_scribing_tools_overlay"));
         itemTwoLayered(TAItems.VOID_TRAVELLER_BOOTS.get(),
                 getItemModelId(TAItems.VOID_TRAVELLER_BOOTS.get()),
-                ThaumaturgeAdditions.identifier("item/void_traveller_boots_overlay"));
+                ThaumaturgeAdditions.id("item/void_traveller_boots_overlay"));
 
         blockBlockState(TABlocks.EVERBURNING_URN.get());
         blockItemModel(TABlocks.EVERBURNING_URN.get());

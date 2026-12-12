@@ -48,7 +48,7 @@ public class ThaumaturgeAdditions {
         modContainer.registerConfig(ModConfig.Type.SERVER, ThaumaturgeAdditionsServerConfig.SPEC);
     }
 
-    public static ResourceLocation identifier(String path) {
+    public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 

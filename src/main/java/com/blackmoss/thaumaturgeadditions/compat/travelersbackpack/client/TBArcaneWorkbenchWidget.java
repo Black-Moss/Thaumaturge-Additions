@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public class TBArcaneWorkbenchWidget extends UpgradeWidgetBase<TBArcaneWorkbenchUpgrade> {
-    private static final ResourceLocation PANEL_TEXTURE = ThaumaturgeAdditions.identifier("textures/gui/arcane_workbench_upgrade.png");
+    private static final ResourceLocation PANEL_TEXTURE = ThaumaturgeAdditions.id("textures/gui/arcane_workbench_upgrade.png");
     private static final ResourceLocation WAND_SLOT_TEXTURE = TTIds.rl("textures/gui/workbench_wand_slot.png");
     private static final int PANEL_TEXTURE_SIZE = 256;
     private static final int WAND_FRAME_WIDTH = 38;

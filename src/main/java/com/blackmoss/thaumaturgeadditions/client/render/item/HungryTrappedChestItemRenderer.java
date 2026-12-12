@@ -19,7 +19,7 @@ import org.jspecify.annotations.NonNull;
 
 public final class HungryTrappedChestItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final Material MATERIAL = new Material(Sheets.CHEST_SHEET,
-            ThaumaturgeAdditions.identifier("entity/chest/hungry_trapped"));
+            ThaumaturgeAdditions.id("entity/chest/hungry_trapped"));
 
     private final ModelPart lid;
     private final ModelPart bottom;
