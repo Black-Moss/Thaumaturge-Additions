@@ -6,12 +6,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.+'
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
 version = '1.0'
@@ -40,6 +39,10 @@ minecraft {
 
 repositories {
     maven {
+        url = "https://dvs1.progwml6.com/files/maven/"
+    }
+
+    maven {
         name = 'JEI Maven'
         url = 'https://maven.blamejared.com/'
     }
@@ -57,43 +60,36 @@ repositories {
     maven {
         url = 'https://maven.cleanroommc.com'
     }
-
-    maven {
-        url = "https://maven.tehnut.info"
-    }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
 
     // MixinBooter
-//    def mixin = 'zone.rong:mixinbooter:12.3'
-//
-//    implementation (mixin) {
-//        transitive = false
-//    }
-//    annotationProcessor mixin
+    def mixin = 'zone.rong:mixinbooter:12.3'
+
+    implementation(mixin) {
+        transitive = false
+    }
+    annotationProcessor mixin
 //    modUtils.enableMixins(mixin)
 
     // BubblesEX
-//    implementation fg.deobf("curse.maven:bubblesex-1192071:${bubblesex_id}")
-//    implementation fg.deobf("curse.maven:bubblesex-1192071:7821189")
+    implementation fg.deobf("curse.maven:bubblesex-1192071:${bubblesex_id}")
 
     // Thaumcraft
-//    implementation files("Thaumcraft-${thaumcraft_version}.jar")
+//    implementation fg.deobf('curse.maven:thaumcraft-223628:2629023')
+//    implementation fg.deobf(files("Thaumcraft-${thaumcraft_version}.jar"))
 
     // JEI
-//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-//    compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
-//    compileOnly "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
-//    runtimeOnly "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+//    compileOnly "mezz.jei:jei_${minecraft_version}:${jei_version}:api"
+//    runtimeOnly "mezz.jei:jei_${minecraft_version}:${jei_version}"
 
     // Hwyla
-//    compileOnly "mcp.mobius.waila:Hwyla:${hwyla_version}:api"
-//    runtimeOnly "mcp.mobius.waila:Hwyla:${hwyla_version}"
+    implementation fg.deobf("maven.modrinth:hwyla:${hwyla_version}")
 
     // Traveler's Backpack
-//    implementation "maven.modrinth:rlloIFEV:3JLbcslr"
+    implementation fg.deobf("maven.modrinth:rlloIFEV:3JLbcslr")
 
 //    // Sophisticated Core
 //    implementation "maven.modrinth:sophisticated-core:${sophisticatedcore_id}"
@@ -106,11 +102,11 @@ jar {
     manifest {
         attributes([
                 "Specification-Title"     : mod_id,
-                "Specification-Vendor"    : mod_id + "sareus",
+                "Specification-Vendor"    : mod_authors,
                 "Specification-Version"   : "1",
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : "${version}",
-                "Implementation-Vendor"   : mod_id + "sareus",
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : mod_authors,
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
@@ -129,12 +125,6 @@ publishing {
             url "file:///${project.projectDir}/mcmodsrepo"
         }
     }
-}
-
-sourceSets.each {
-    def dir = layout.buildDirectory.file("sourcesSets/$it.name").get().asFile
-    it.output.resourcesDir = dir
-    it.java.outputDir = dir
 }
 
 tasks.named('jar', Jar).configure {
