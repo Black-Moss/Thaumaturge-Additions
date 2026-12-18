@@ -1,21 +1,41 @@
-plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
-    id 'idea'
+buildscript {
+    repositories {
+        maven {
+            url = 'https://maven.minecraftforge.net/'
+        }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
 }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
-}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'maven-publish'
 
-version = mod_version
+version = '1.0'
 group = mod_group_id
+archivesBaseName = 'modid'
 
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
 
-    exclude("src/generated/**/.cache")
+    runs {
+        client {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
+
+            property 'forge.logging.console.level', 'debug'
+        }
+
+        server {
+            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
+
+            property 'forge.logging.console.level', 'debug'
+        }
+    }
 }
 
 repositories {
@@ -32,154 +52,91 @@ repositories {
     maven {
         name = 'Curse Maven'
         url = 'https://cursemaven.com'
-        content {
-            includeGroup 'curse.maven'
-        }
     }
 
     maven {
-        name = "Illusive Soulworks"
-        url = "https://maven.theillusivec4.top/"
+        url = 'https://maven.cleanroommc.com'
     }
 
     maven {
-        name = "blakesmodsReleases"
-        url = "https://maven.blakesmods.com/releases"
+        url = "https://maven.tehnut.info"
     }
-}
-
-base {
-    archivesName = mod_id
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-
-neoForge {
-    version = project.neo_version
-
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
-}
-
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    // Lazy Cat
-    implementation "curse.maven:lazy-cat-1806291:${lazycat_id}"
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
 
-    // Lithostitched
-    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-26.1"
+    // MixinBooter
+//    def mixin = 'zone.rong:mixinbooter:12.3'
+//
+//    implementation (mixin) {
+//        transitive = false
+//    }
+//    annotationProcessor mixin
+//    modUtils.enableMixins(mixin)
 
-    // Thaumaturge
-    implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
+    // BubblesEX
+//    implementation fg.deobf("curse.maven:bubblesex-1192071:${bubblesex_id}")
+//    implementation fg.deobf("curse.maven:bubblesex-1192071:7821189")
+
+    // Thaumcraft
+//    implementation files("Thaumcraft-${thaumcraft_version}.jar")
 
     // JEI
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+//    compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+//    compileOnly "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+//    runtimeOnly "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
 
-    // Curios
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
-    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
-
-    // Jade
-    implementation "maven.modrinth:jade:${jade_version}"
+    // Hwyla
+//    compileOnly "mcp.mobius.waila:Hwyla:${hwyla_version}:api"
+//    runtimeOnly "mcp.mobius.waila:Hwyla:${hwyla_version}"
 
     // Traveler's Backpack
-    implementation "maven.modrinth:rlloIFEV:${travelersbackpack_id}"
+//    implementation "maven.modrinth:rlloIFEV:3JLbcslr"
 
-    // Sophisticated Core
-    implementation "maven.modrinth:sophisticated-core:${sophisticatedcore_id}"
-
-    // Sophisticated Backpacks
-    implementation "maven.modrinth:sophisticated-backpacks:${sophisticatedbackpacks_id}"
+//    // Sophisticated Core
+//    implementation "maven.modrinth:sophisticated-core:${sophisticatedcore_id}"
+//
+//    // Sophisticated Backpacks
+//    implementation "maven.modrinth:sophisticated-backpacks:${sophisticatedbackpacks_id}"
 }
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version             : minecraft_version,
-            minecraft_version_range       : minecraft_version_range,
-            neo_version                   : neo_version,
-            mod_id                        : mod_id,
-            mod_name                      : mod_name,
-            mod_license                   : mod_license,
-            mod_version                   : mod_version,
-            mod_authors                   : mod_authors,
-            mod_description               : mod_description,
-            lazycat_version               : lazycat_version,
-            thaumaturge_version           : thaumaturge_version,
-            jei_version                   : jei_version,
-            travelersbackpack_version     : travelersbackpack_version,
-            sophisticatedcore_version     : sophisticatedcore_version,
-            sophisticatedbackpacks_version: sophisticatedbackpacks_version
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : mod_id,
+                "Specification-Vendor"    : mod_id + "sareus",
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : "${version}",
+                "Implementation-Vendor"   : mod_id + "sareus",
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+
+jar.finalizedBy('reobfJar')
 
 publishing {
     publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
+        mavenJava(MavenPublication) {
+            artifact jar
         }
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url "file:///${project.projectDir}/mcmodsrepo"
         }
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
+sourceSets.each {
+    def dir = layout.buildDirectory.file("sourcesSets/$it.name").get().asFile
+    it.output.resourcesDir = dir
+    it.java.outputDir = dir
 }
 
 tasks.named('jar', Jar).configure {
-    archiveFileName = "${mod_id}-${mod_version}-NeoForge-${minecraft_version}.jar"
+    archiveFileName = "${mod_id}-${mod_version}-Forge-${minecraft_version}.jar"
 }

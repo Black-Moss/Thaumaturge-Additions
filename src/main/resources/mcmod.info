@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "thaumaturgeadditions",
+    "name": "Thaumaturge Additions",
+    "description": "Add more content for Thaumaturge/Thaumcraft.",
+    "version": "${mod_version}",
+    "mcversion": "${mcversion}",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/thaumaturge-additions",
+    "authorList": [
+      "Black_Moss",
+      "IReyI"
+    ],
+    "credits": "Back to the TC6!",
+    "logoFile": "logo.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
