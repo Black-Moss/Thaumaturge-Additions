@@ -17,6 +17,14 @@ version = '1.0'
 group = mod_group_id
 archivesBaseName = 'modid'
 
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+legacy {
+    fixClasspath = true
+    extractMappings = true
+    attachMappings = true
+}
+
 minecraft {
     mappings channel: 'snapshot', version: '20171003-1.12'
 
@@ -65,31 +73,26 @@ repositories {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
 
+    implementation fileTree(dir: 'libs', include: '*.jar')
+
     // MixinBooter
-    def mixin = 'zone.rong:mixinbooter:12.3'
-
-    implementation(mixin) {
-        transitive = false
-    }
-    annotationProcessor mixin
+//    def mixin = 'zone.rong:mixinbooter:12.3'
+//
+//    implementation(mixin) {
+//        transitive = false
+//    }
+//    annotationProcessor mixin
 //    modUtils.enableMixins(mixin)
-
-    // BubblesEX
-    implementation fg.deobf("curse.maven:bubblesex-1192071:${bubblesex_id}")
-
-    // Thaumcraft
-//    implementation fg.deobf('curse.maven:thaumcraft-223628:2629023')
-//    implementation fg.deobf(files("Thaumcraft-${thaumcraft_version}.jar"))
 
     // JEI
 //    compileOnly "mezz.jei:jei_${minecraft_version}:${jei_version}:api"
 //    runtimeOnly "mezz.jei:jei_${minecraft_version}:${jei_version}"
 
     // Hwyla
-    implementation fg.deobf("maven.modrinth:hwyla:${hwyla_version}")
+//    implementation fg.deobf("maven.modrinth:hwyla:${hwyla_version}")
 
     // Traveler's Backpack
-    implementation fg.deobf("maven.modrinth:rlloIFEV:3JLbcslr")
+//    implementation fg.deobf("maven.modrinth:rlloIFEV:3JLbcslr")
 
 //    // Sophisticated Core
 //    implementation "maven.modrinth:sophisticated-core:${sophisticatedcore_id}"
