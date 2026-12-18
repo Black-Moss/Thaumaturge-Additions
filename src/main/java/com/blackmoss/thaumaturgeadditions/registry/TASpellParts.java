@@ -1,10 +1,10 @@
-package com.blackmoss.thaumaturgeadditions.registry;
-
-import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
-import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
-import net.minecraft.resources.ResourceKey;
-
-public final class TASpellParts {
-    public static final ResourceKey<SpellPart> SALIS_MUNDUS =
-            ResourceKey.create(SpellPart.REGISTRY_KEY, ThaumaturgeAdditions.id("salis_mundus"));
-}
+//package com.blackmoss.thaumaturgeadditions.registry;
+//
+//import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+//import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+//import net.minecraft.resources.ResourceKey;
+//
+//public final class TASpellParts {
+//    public static final ResourceKey<SpellPart> SALIS_MUNDUS =
+//            ResourceKey.create(SpellPart.REGISTRY_KEY, ThaumaturgeAdditions.id("salis_mundus"));
+//}

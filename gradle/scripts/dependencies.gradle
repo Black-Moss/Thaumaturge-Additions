@@ -1,0 +1,47 @@
+apply from: 'gradle/scripts/helpers.gradle'
+
+repositories {
+    flatDir {
+        dirs('libs')
+    }
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+    maven {
+        name = 'CleanroomCurseMaven'
+        url = 'https://curse.cleanroommc.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    compileOnly "com.cleanroommc:lwjglx:1.0.0"
+    implementation 'org.scala-lang:scala-library:2.11.1'
+
+    modImplementation 'libs:Baubles:1.12-1.5.2'
+    modImplementation 'libs:Thaumcraft:1.12.2-6.1.BETA26'
+
+    runtimeOnly 'curse.maven:thaumic-jei-285492:5646810'
+
+    modDevImplementation 'mezz:jei:4.35.0:dev'
+}
+
+if (propertyBool('enable_shadow')) {
+    tasks.named("shadowJar").configure {
+    }
+}

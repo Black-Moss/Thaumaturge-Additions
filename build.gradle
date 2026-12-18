@@ -1,180 +1,309 @@
+import groovy.json.JsonOutput
+import org.jetbrains.gradle.ext.Gradle
+
 plugins {
+    id 'java'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.149'
-    id 'idea'
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.4.1'
+    id 'xyz.wagyourtail.unimined' version '1.4.43-kappa'
+    id 'net.kyori.blossom' version '2.2.0'
+    id 'com.diffplug.spotless' version '8.11.0' apply false
+    id 'com.gradleup.shadow' version '9.6.1' apply false
 }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
+apply from: 'gradle/scripts/helpers.gradle'
+
+if (propertyBool('enable_shadow')) {
+    apply plugin: 'com.gradleup.shadow'
 }
 
-version = mod_version
-group = mod_group_id
+assertProperty 'mod_version'
+assertProperty 'root_package'
+assertProperty 'mod_id'
+assertProperty 'mod_name'
 
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
+assertSubProperties 'use_access_transformer', 'access_transformer_locations'
+assertSubProperties 'use_mixins', 'mixin_configs'
+assertSubProperties 'is_coremod', 'coremod_includes_mod', 'coremod_plugin_class_name'
 
-    exclude("src/generated/**/.cache")
-}
+setDefaultProperty 'generate_sources_jar', true, false
+setDefaultProperty 'generate_javadocs_jar', true, false
+setDefaultProperty 'enable_shadow', false, false
+setDefaultProperty 'minecraft_username', true, 'Dev'
+setDefaultProperty 'extra_jvm_args', false, ''
 
-repositories {
-    maven {
-        name = 'JEI Maven'
-        url = 'https://maven.blamejared.com/'
-    }
-
-    maven {
-        name = "Modrinth Maven"
-        url = "https://api.modrinth.com/maven"
-    }
-
-    maven {
-        name = 'Curse Maven'
-        url = 'https://cursemaven.com'
-        content {
-            includeGroup 'curse.maven'
-        }
-    }
-
-    maven {
-        name = "Illusive Soulworks"
-        url = "https://maven.theillusivec4.top/"
-    }
-
-    maven {
-        name = "blakesmodsReleases"
-        url = "https://maven.blakesmods.com/releases"
-    }
-}
+version = propertyString('mod_version')
+group = propertyString('root_package')
 
 base {
-    archivesName = mod_id
+    archivesName = propertyString('mod_id')
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-neoForge {
-    version = project.neo_version
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
     }
-
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
+    if (propertyBool('generate_sources_jar')) {
+        withSourcesJar()
     }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
+    if (propertyBool('generate_javadocs_jar')) {
+        withJavadocJar()
     }
 }
 
 configurations {
-    runtimeClasspath.extendsFrom localRuntime
+    contain
+    implementation.extendsFrom(contain)
+    modCompileOnly
+    compileOnly.extendsFrom(modCompileOnly)
+    modRuntimeOnly
+    runtimeOnly.extendsFrom(modRuntimeOnly)
+    if (propertyBool('enable_shadow')) {
+        shaded
+        implementation.extendsFrom(shaded)
+    }
+}
+
+boolean useMixins = propertyBool('use_mixins')
+def mixinConfigs = propertyStringList('mixin_configs', ',')
+String mixinConfigValue = mixinConfigs.join(',')
+
+String remapTaskName = propertyBool('enable_shadow') ? "remapShadowJar" : "remapJar"
+
+//noinspection GroovyAssignabilityCheck
+unimined.minecraft {
+    version "1.12.2"
+
+    mappings {
+        mcp("stable", "39-1.12")
+    }
+
+    cleanroom {
+        if (propertyBool('use_access_transformer')) {
+            accessTransformer "${rootProject.projectDir}/src/main/resources/${propertyString('access_transformer_locations')}"
+        }
+        loader "0.6.13-alpha"
+        runs.all {
+            args += ['--username', minecraft_username]
+            if (useMixins) {
+                systemProperty('crl.dev.mixin', mixinConfigValue)
+            }
+            def extraArgs = propertyString('extra_jvm_args')
+            if (extraArgs != null && !extraArgs.trim().isEmpty()) {
+                jvmArgs += extraArgs.split { "\\s+" }.toList()
+            }
+            if (propertyBool('enable_foundation_debug')) {
+                systemProperty("foundation.dump", "true")
+                systemProperty("foundation.verbose", "true")
+            }
+            if (propertyBool('is_coremod')) {
+                systemProperty("fml.coreMods.load", propertyString('coremod_plugin_class_name'))
+            }
+            return
+        }
+    }
+
+    defaultRemapJar = false
+
+    if (sourceSet == sourceSets.main) {
+        String jarTaskName = propertyBool('enable_shadow') ? "shadowJar" : "jar"
+
+        remap(tasks.named(jarTaskName).get()) {
+            if (useMixins) {
+                mixinRemap {
+                    enableBaseMixin()
+                    enableMixinExtra()
+                }
+            }
+        }
+    }
+
+    mods {
+        remap(configurations.modCompileOnly)
+        remap(configurations.modRuntimeOnly)
+    }
+}
+
+tasks.matching { it.name == 'genIntellijRuns' }.configureEach {
+    enabled = false
 }
 
 dependencies {
-    // Lazy Cat
-    implementation "curse.maven:lazy-cat-1806291:${lazycat_id}"
-
-    // Lithostitched
-    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-21.1"
-
-    // Thaumaturge
-    implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
-
-    // Thaumaturge Meme
-    implementation "curse.maven:thaumaturge-meme-1836882:${thaumaturge_meme_id}"
-
-    // JEI
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-
-    // Curios
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
-    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
-
-    // Jade
-    implementation "maven.modrinth:jade:${jade_version}"
-
-    // Traveler's Backpack
-    implementation "maven.modrinth:rlloIFEV:${travelersbackpack_id}"
-
-    // Sophisticated Core
-    implementation "maven.modrinth:sophisticated-core:${sophisticatedcore_id}"
-
-    // Sophisticated Backpacks
-    implementation "maven.modrinth:sophisticated-backpacks:${sophisticatedbackpacks_id}"
+    if (propertyBool('enable_junit_testing')) {
+        testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
 }
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version             : minecraft_version,
-            minecraft_version_range       : minecraft_version_range,
-            neo_version                   : neo_version,
-            loader_version_range          : loader_version_range,
-            mod_id                        : mod_id,
-            mod_name                      : mod_name,
-            mod_license                   : mod_license,
-            mod_version                   : mod_version,
-            mod_authors                   : mod_authors,
-            mod_description               : mod_description,
-            thaumaturge_version           : thaumaturge_version,
-            thaumaturge_meme_version      : thaumaturge_meme_version,
-            lazycat_version               : lazycat_version,
-            jei_version                   : jei_version,
-            travelersbackpack_version     : travelersbackpack_version,
-            sophisticatedcore_version     : sophisticatedcore_version,
-            sophisticatedbackpacks_version: sophisticatedbackpacks_version
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
-}
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+apply from: 'gradle/scripts/dependencies.gradle'
 
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
+processResources {
+    rename '(.+_at.cfg)', 'META-INF/$1'
+}
+
+sourceSets {
+    main {
+        blossom {
+            javaSources {
+                property('mod_id', mod_id)
+                property('mod_name', mod_name)
+                property('mod_version', mod_version)
+            }
+            resources {
+                property('mod_id', mod_id)
+                property('mod_name', mod_name)
+                property('mod_version', mod_version)
+                property('mod_description', mod_description)
+                property('mod_authors', propertyStringList('mod_authors', ',').collect {it.strip()}.join('", "'))
+                property('mod_credits', mod_credits)
+                property('mod_license', mod_license)
+                property('mod_url', mod_url)
+                property('mod_issue_tracker_url', mod_issue_tracker_url)
+                property('mod_update_json', mod_update_json)
+                property('mod_logo_path', mod_logo_path)
+                property('mod_icon_item', mod_icon_item)
+                property('mod_icon_path', mod_icon_path)
+                property('mod_background_path', mod_background_path)
+            }
         }
     }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
+}
+
+compileJava {
+    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    archiveClassifier = 'dev'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    if (configurations.contain.size() > 0) {
+        into('/') {
+            from configurations.contain
+        }
+    }
+    doFirst {
+        manifest {
+            def attribute_map = [:]
+            attribute_map['ModType'] = "CRL"
+            if (useMixins) {
+                attribute_map['MixinConfigs'] = mixinConfigValue
+            }
+            if (configurations.contain.size() > 0) {
+                attribute_map['ContainedDeps'] = configurations.contain.collect { it.name }.join(' ')
+                attribute_map['NonModDeps'] = true
+            }
+            if (propertyBool('is_coremod')) {
+                attribute_map['FMLCorePlugin'] = propertyString('coremod_plugin_class_name')
+                if (propertyBool('coremod_includes_mod')) {
+                    attribute_map['FMLCorePluginContainsFMLMod'] = true
+                }
+            }
+            if (propertyBool('use_access_transformer')) {
+                attribute_map['FMLAT'] = propertyString('access_transformer_locations')
+            }
+            attributes(attribute_map)
+        }
+    }
+    finalizedBy(tasks.named(remapTaskName).get())
+}
+
+if (propertyBool('enable_shadow')) {
+    shadowJar {
+        archiveClassifier = 'dev'
+        configurations = [ project.configurations.shaded ]
+    }
+    tasks.named("jar").configure {
+        finalizedBy shadowJar
+        archiveClassifier = "plain"
+    }
+}
+
+idea {
+    module {
+        inheritOutputDirs = true
+    }
+    project {
+        settings {
+            runConfigurations {
+                "0. Gen Sources"(Gradle) {
+                    taskNames = ["genSources"]
+                }
+                "1. Run Client"(Gradle) {
+                    taskNames = ["runClient"]
+                }
+                "2. Run Server"(Gradle) {
+                    taskNames = ["runServer"]
+                }
+                "3. Build Mod"(Gradle) {
+                    taskNames = ["build"]
+                }
+            }
+            compiler.javac {
+                afterEvaluate {
+                    javacAdditionalOptions = "-encoding utf8"
+                    moduleJavacAdditionalOptions = [
+                            (project.name + ".main"): tasks.compileJava.options.compilerArgs.collect { '"' + it + '"' }.join(' ')
+                    ]
+                }
+            }
+        }
+    }
+}
+
+plugins.withId('com.diffplug.spotless') {
+    project.idea.project.settings.runConfigurations.create('4. Apply Spotless', Gradle) {
+        taskNames = ['spotlessApply']
+    }
+}
+
+compileTestJava {
+    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_25
+}
+
+test {
+    useJUnitPlatform()
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    })
+    if (propertyBool('show_testing_output')) {
+        testLogging {
+            showStandardStreams = true
+        }
+    }
+}
+
+tasks.register('generateMixinJson') {
+    group = 'build setup'
+    description = 'Generates missing Mixin configuration JSON files.'
+    onlyIf {
+        useMixins
+    }
+    doLast {
+        def missingConfigs = mixinConfigs.findAll { configName ->
+            !file("src/main/resources/${configName}").exists()
+        }
+        if (missingConfigs.isEmpty()) {
+            logger.lifecycle('No missing Mixin JSON files.')
+            return
+        }
+        missingConfigs.each { configName ->
+            def configFile = file("src/main/resources/${configName}")
+            configFile.parentFile.mkdirs()
+            def config = [
+                    'package': '',
+                    'refmap': propertyString('mixin_refmap'),
+                    'required': true,
+                    'target': '@env(DEFAULT)',
+                    'minVersion': '0.8.7',
+                    'compatibilityLevel': 'JAVA_25',
+                    'mixins': [],
+                    'server': [],
+                    'client': [],
+                    'setSourceFile': true
+            ]
+            configFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(config)) + '\n', 'UTF-8')
+            logger.lifecycle("Generated Mixin JSON: ${configFile}")
         }
     }
 }
@@ -183,13 +312,5 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
-}
-
-tasks.named('jar', Jar).configure {
-    archiveFileName = "${mod_id}-${mod_version}-NeoForge-${minecraft_version}.jar"
-}
+apply from: 'gradle/scripts/publishing.gradle'
+apply from: 'gradle/scripts/extra.gradle'
