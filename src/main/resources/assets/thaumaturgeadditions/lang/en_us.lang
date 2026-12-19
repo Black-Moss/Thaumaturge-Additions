@@ -3,6 +3,7 @@ item.thaumaturgeadditions.rainbow_scribing_tools.name=Rainbow Scribing Tools
 tile.thaumaturgeadditions.void_brain_jar.name=Void Brain in a Jar
 tile.thaumaturgeadditions.hungry_trapped_chest.name=Trapped Hungry Chest
 gui.thaumaturgeadditions.large_hungry_trapped_chest.title=Large Hungry Trapped Chest
+gui.thaumaturgeadditions.large_hungry_chest.title=Large Hungry Chest
 
 
 tc.research.void_traveller_boots.title=Void Traveller's Boots

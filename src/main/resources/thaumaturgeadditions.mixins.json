@@ -5,7 +5,11 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8.7",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "BlockHungryChestMixin",
+    "BlockMixin",
+    "TileHungryChestMixin"
+  ],
   "server": [],
   "client": [],
   "setSourceFile": true

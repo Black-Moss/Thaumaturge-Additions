@@ -3,6 +3,7 @@ package com.blackmoss.thaumaturgeadditions.proxy;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.block.HungryTrappedChestBlockEntity;
 import com.blackmoss.thaumaturgeadditions.block.VoidBrainJarBlockEntity;
+import com.blackmoss.thaumaturgeadditions.client.render.blockentity.HungryChestDoubleRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.HungryTrappedChestRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.VoidBrainJarRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.item.HungryTrappedChestItemRenderer;
@@ -16,6 +17,7 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import thaumcraft.common.tiles.devices.TileHungryChest;
 
 public class ClientProxy extends CommonProxy {
     @Override
@@ -43,6 +45,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        ClientRegistry.bindTileEntitySpecialRenderer(TileHungryChest.class, new HungryChestDoubleRenderer());
         Item boots = TAItems.VOID_TRAVELLER_BOOTS;
         Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack, tintIndex) -> {
             if (tintIndex == 1) {
