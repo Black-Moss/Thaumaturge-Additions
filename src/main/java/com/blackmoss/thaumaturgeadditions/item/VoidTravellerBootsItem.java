@@ -1,15 +1,31 @@
 package com.blackmoss.thaumaturgeadditions.item;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.api.item.IDyeableItem;
+import net.minecraft.block.BlockCauldron;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumActionResult;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.Constants.NBT;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import thaumcraft.api.ThaumcraftMaterials;
 import thaumcraft.api.items.IRechargable;
 import thaumcraft.api.items.IVisDiscountGear;
@@ -18,7 +34,7 @@ import thaumcraft.api.items.RechargeHelper;
 import java.util.HashMap;
 import java.util.Map;
 
-public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, IVisDiscountGear {
+public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, IVisDiscountGear, IDyeableItem {
     public static final int MaxCharge = 350;
     public static final int VisDiscount = 5;
     public static final float DefaultStepHeight = 0.6F;
@@ -130,7 +146,7 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
 
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot, String type) {
-        if ("overlay".equals(type)) {
+        if (type == null) {
             return ThaumaturgeAdditions.id("textures/models/armor/void_traveller_layer_1_over.png");
         }
         return ThaumaturgeAdditions.id("textures/models/armor/void_traveller_layer_1.png");
@@ -143,10 +159,89 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
 
     @Override
     public int getColor(ItemStack stack) {
-        if (stack == null || !stack.hasTagCompound() || stack.getTagCompound() == null) {
+        return getDyedColor(stack);
+    }
+
+    @Override
+    public void setColor(ItemStack stack, int color) {
+        setDyedColor(stack, color);
+    }
+
+    @Override
+    public void removeColor(ItemStack stack) {
+        setDyedColor(stack, getDefaultDyedColorForMeta(stack.getMetadata()));
+    }
+
+    @Override
+    public int getDyedColor(ItemStack stack) {
+        if (stack == null) {
             return DefaultColor;
         }
-        NBTTagCompound display = stack.getTagCompound().getCompoundTag("display");
-        return display.hasKey("color", 3) ? display.getInteger("color") : DefaultColor;
+        if (!stack.hasTagCompound()) {
+            stack.setTagCompound(new NBTTagCompound());
+        }
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag != null && !tag.hasKey("color", NBT.TAG_INT)) {
+            tag.setInteger("color", DefaultColor);
+        }
+        return tag != null ? tag.getInteger("color") : DefaultColor;
+    }
+
+    @Override
+    public void setDyedColor(ItemStack stack, int color) {
+        if (stack == null) {
+            return;
+        }
+        if (!stack.hasTagCompound()) {
+            stack.setTagCompound(new NBTTagCompound());
+        }
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag != null) {
+            tag.setInteger("color", color);
+        }
+    }
+
+    @Override
+    public int getDefaultDyedColorForMeta(int meta) {
+        return DefaultColor;
+    }
+
+    @Override
+    public EnumActionResult onItemUseFirst(EntityPlayer player, World world, BlockPos pos, EnumFacing side,
+                                           float hitX, float hitY, float hitZ, EnumHand hand) {
+        if (player == null || world == null || pos == null) {
+            return EnumActionResult.PASS;
+        }
+        ItemStack stack = player.getHeldItem(hand);
+        if (stack == null || stack.isEmpty()) {
+            return EnumActionResult.PASS;
+        }
+        IBlockState state = world.getBlockState(pos);
+        if (state.getBlock() == Blocks.CAULDRON && state.getValue(BlockCauldron.LEVEL) > 0
+                && getDyedColor(stack) != DefaultColor) {
+            setDyedColor(stack, DefaultColor);
+            world.setBlockState(pos, state.withProperty(BlockCauldron.LEVEL, state.getValue(BlockCauldron.LEVEL) - 1));
+            world.playSound(null, pos, SoundEvents.ITEM_BUCKET_EMPTY, SoundCategory.BLOCKS, 0.5F, 1.0F);
+            return EnumActionResult.SUCCESS;
+        }
+        return super.onItemUseFirst(player, world, pos, side, hitX, hitY, hitZ, hand);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, World world, java.util.List<String> tooltip, ITooltipFlag flag) {
+        if (stack == null) {
+            return;
+        }
+        int color = getDyedColor(stack);
+        if (color != DefaultColor) {
+            if (flag.isAdvanced()) {
+                tooltip.add(new TextComponentTranslation("thaumaturgeadditions.item.color",
+                        TextFormatting.GRAY + String.format("#%06X", color)).getFormattedText());
+            } else {
+                tooltip.add(TextFormatting.ITALIC
+                        + new TextComponentTranslation("thaumaturgeadditions.item.dyed").getFormattedText());
+            }
+        }
     }
 }

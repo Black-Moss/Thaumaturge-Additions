@@ -3,6 +3,7 @@ package com.blackmoss.thaumaturgeadditions;
 import com.blackmoss.thaumaturgeadditions.proxy.IProxy;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -27,6 +28,11 @@ public class ThaumaturgeAdditions {
         proxy.preInit(event);
     }
 
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        proxy.init(event);
+    }
+
 //    public ThaumaturgeAdditions(IEventBus modEventBus, ModContainer modContainer) {
 //        TACreativeModeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 //        TABlocks.BLOCKS.register(modEventBus);
@@ -42,33 +48,4 @@ public class ThaumaturgeAdditions {
     public static String id(String path) {
         return "%s:%s".formatted(MODID, path);
     }
-//
-//    @SubscribeEvent
-//    public static void onGatherData(GatherDataEvent event) {
-//        RegistrySetBuilder registries = new RegistrySetBuilder()
-//                .add(IAspect.REGISTRY_KEY, AspectBootstrap::bootstrap)
-//                .add(SpellPart.REGISTRY_KEY, TASpellBehaviors::bootstrapParts);
-//        event.createDatapackRegistryObjects(registries);
-//
-//        event.createProvider(EnUsProvider::new);
-//        event.createProvider(ZhCnProvider::new);
-//
-//        event.createProvider(ModModelProvider::new);
-//
-//        event.createProvider(ModResearchProvider::new);
-//
-//        event.createProvider(ModRecipeProvider::new);
-//        event.createBlockAndItemTags(
-//                (output, provider)
-//                        -> new ModBlockTagsProvider(output, provider, event.getExistingFileHelper()),
-//                (output, provider, blockTags)
-//                        -> new ModItemTagsProvider(output, provider, blockTags, event.getExistingFileHelper()));
-//
-//        event.createProvider((output, provider) -> new LootTableProvider(
-//                output,
-//                Set.of(),
-//                List.of(new LootTableProvider.SubProviderEntry(
-//                        ModBlockLootSubProvider::new, LootContextParamSets.BLOCK)),
-//                provider));
-//    }
 }

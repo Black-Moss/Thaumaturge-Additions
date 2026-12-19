@@ -6,3 +6,5 @@ tc.research.void_traveller_boots.stage_0=我脚上的这双旅行者之靴已经
 tc.research.void_traveller_boots.stage_1=这双富含虚空力量的靴子能让旅途变得更上一层楼，物理上的。<BR>属性较普通的旅行者之靴直接翻了一倍！而且还会自我修复，可储存的灵气也更多了，不过扭曲还是不可避免的…<BR>顺带一提，这款靴子支持染色！
 
 thaumaturgeadditions.configuration.void_traveller_boots_modifier=虚空旅行者之靴属性
+thaumaturgeadditions.item.dyed=已染色
+thaumaturgeadditions.item.color=颜色：%s
