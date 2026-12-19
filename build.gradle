@@ -30,6 +30,7 @@ assertSubProperties 'is_coremod', 'coremod_includes_mod', 'coremod_plugin_class_
 setDefaultProperty 'generate_sources_jar', true, false
 setDefaultProperty 'generate_javadocs_jar', true, false
 setDefaultProperty 'enable_shadow', false, false
+boolean enable_shadow = propertyBool('enable_shadow')
 setDefaultProperty 'minecraft_username', true, 'Dev'
 setDefaultProperty 'extra_jvm_args', false, ''
 
@@ -59,7 +60,7 @@ configurations {
     compileOnly.extendsFrom(modCompileOnly)
     modRuntimeOnly
     runtimeOnly.extendsFrom(modRuntimeOnly)
-    if (propertyBool('enable_shadow')) {
+    if (enable_shadow) {
         shaded
         implementation.extendsFrom(shaded)
     }
@@ -69,7 +70,7 @@ boolean useMixins = propertyBool('use_mixins')
 def mixinConfigs = propertyStringList('mixin_configs', ',')
 String mixinConfigValue = mixinConfigs.join(',')
 
-String remapTaskName = propertyBool('enable_shadow') ? "remapShadowJar" : "remapJar"
+String remapTaskName = enable_shadow ? "remapShadowJar" : "remapJar"
 
 //noinspection GroovyAssignabilityCheck
 unimined.minecraft {
@@ -217,6 +218,10 @@ if (propertyBool('enable_shadow')) {
         finalizedBy shadowJar
         archiveClassifier = "plain"
     }
+}
+
+tasks.named(remapTaskName).configure {
+    archiveFileName = "${mod_id}-${mod_version}-Cleanroom-${minecraft_version}.jar"
 }
 
 idea {
