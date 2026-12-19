@@ -12,7 +12,7 @@ import thaumcraft.common.lib.SoundsTC;
 
 import java.util.List;
 
-public final class VoidBrainJarBlockEntity extends TileEntity implements ITickable {
+public class VoidBrainJarBlockEntity extends TileEntity implements ITickable {
     public static final int MAX_XP = 2000;
 
     private static final double ATTRACT_RANGE = 25.0D;

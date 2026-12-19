@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public final class VoidBrainJarBlock extends BlockContainer {
+public class VoidBrainJarBlock extends BlockContainer {
     private static final AxisAlignedBB SHAPE = new AxisAlignedBB(
             0.1875D, 0.0D,
             0.1875D, 0.8125D,
