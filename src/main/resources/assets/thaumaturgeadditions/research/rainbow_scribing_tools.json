@@ -47,7 +47,7 @@
         {
           "text": "research.thaumaturgeadditions.rainbow_scribing_tools.stage_1",
           "recipes": [
-            "thaumaturgeadditions:rainbow_scribing_tools",
+            "thaumaturgeadditions:infusion/rainbow_scribing_tools",
             "thaumaturgeadditions:rainbow_scribing_tools_alt"
           ]
         }

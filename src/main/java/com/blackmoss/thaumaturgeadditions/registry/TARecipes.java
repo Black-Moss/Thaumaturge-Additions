@@ -32,7 +32,7 @@ public final class TARecipes {
     }
 
     public static void register() {
-        ResourceLocation arcaneId = ThaumaturgeAdditions.rl("void_brain_jar_arcane");
+        ResourceLocation arcaneId = ThaumaturgeAdditions.rl("arcane_workbench/void_brain_jar");
         ThaumcraftApi.addArcaneCraftingRecipe(arcaneId,
                 new ShapelessArcaneRecipe(arcaneId,
                         "WARDEDJARS",
@@ -40,7 +40,7 @@ public final class TARecipes {
                         new AspectList().add(Aspect.ENTROPY, 1),
                         new ItemStack(TABlocks.VOID_BRAIN_JAR), new Object[]{new ItemStack(BlocksTC.jarBrain)}));
 
-        ResourceLocation hungryTrappedChestShapelessId = ThaumaturgeAdditions.rl("hungry_trapped_chest_shapeless");
+        ResourceLocation hungryTrappedChestShapelessId = ThaumaturgeAdditions.rl("arcane_workbench/hungry_trapped_chest_shapless");
         ThaumcraftApi.addArcaneCraftingRecipe(hungryTrappedChestShapelessId,
                 new ShapelessArcaneRecipe(hungryTrappedChestShapelessId,
                         "HUNGRYTRAPPEDCHEST",
@@ -49,7 +49,7 @@ public final class TARecipes {
                         new ItemStack(TABlocks.HUNGRY_TRAPPED_CHEST),
                         new Object[]{new ItemStack(BlocksTC.hungryChest), new ItemStack(Blocks.TRIPWIRE_HOOK)}));
 
-        ResourceLocation hungryTrappedChestShapedId = ThaumaturgeAdditions.rl("hungry_trapped_chest_shaped");
+        ResourceLocation hungryTrappedChestShapedId = ThaumaturgeAdditions.rl("arcane_workbench/hungry_trapped_chest_shaped");
         ThaumcraftApi.addArcaneCraftingRecipe(hungryTrappedChestShapedId,
                 new ShapedArcaneRecipe(hungryTrappedChestShapedId,
                         "HUNGRYTRAPPEDCHEST",
@@ -63,7 +63,7 @@ public final class TARecipes {
                         'T', "trapdoorWood",
                         'H', new ItemStack(Blocks.TRIPWIRE_HOOK)));
 
-        ThaumcraftApi.addInfusionCraftingRecipe(ThaumaturgeAdditions.rl("void_brain_jar_infusion"),
+        ThaumcraftApi.addInfusionCraftingRecipe(ThaumaturgeAdditions.rl("infusion/void_brain_jar"),
                 new InfusionRecipe("WARDEDJARS", new ItemStack(TABlocks.VOID_BRAIN_JAR), 2,
                         new AspectList()
                                 .add(Aspect.MIND, 25)
@@ -72,7 +72,7 @@ public final class TARecipes {
                         new ItemStack(BlocksTC.jarVoid), ItemsTC.brain, Items.SPIDER_EYE,
                         Items.WATER_BUCKET, Items.SPIDER_EYE));
 
-        ResourceLocation rainbowId = ThaumaturgeAdditions.rl("rainbow_scribing_tools");
+        ResourceLocation rainbowId = ThaumaturgeAdditions.rl("infusion/rainbow_scribing_tools");
         ThaumcraftApi.addInfusionCraftingRecipe(rainbowId,
                 new InfusionRecipe("RAINBOWSCRIBINGTOOLS", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
                         new AspectList()

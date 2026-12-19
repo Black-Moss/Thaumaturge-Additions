@@ -31,8 +31,8 @@
         {
           "text": "research.thaumaturgeadditions.hungry_trapped_chest.stage_1",
           "recipes": [
-            "thaumaturgeadditions:hungry_trapped_chest_shaped",
-            "thaumaturgeadditions:hungry_trapped_chest_shapeless"
+            "thaumaturgeadditions:arcane_workbench/hungry_trapped_chest_shapd",
+            "thaumaturgeadditions:arcane_workbench/hungry_trapped_chest_shapeless"
           ]
         }
       ]
