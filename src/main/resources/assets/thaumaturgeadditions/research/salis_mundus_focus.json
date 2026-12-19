@@ -5,13 +5,13 @@
       "name": "research.thaumaturgeadditions.salis_mundus_focus.title",
       "category": "THAUMATURGEADDITIONS",
       "icons": [
-        "thaumcraft:salis_mundus"
+        "focus:focus.thaumaturgeadditions.salis_mundus"
       ],
       "parents": [
-        "FOCUSELEMENTAL"
+        "~FOCUSELEMENTAL"
       ],
       "location": [
-        -2,
+        2,
         2
       ],
       "meta": [

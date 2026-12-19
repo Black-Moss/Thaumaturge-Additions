@@ -1,100 +1,128 @@
-//package com.blackmoss.thaumaturgeadditions.spell;
-//
-//import com.blackmoss.thaumaturgeadditions.registry.TASpellBehaviors;
-//import com.leclowndu93150.thaumaturge.api.recipe.DustTrigger;
-//import com.leclowndu93150.thaumaturge.api.recipe.DustTriggerInput;
-//import com.leclowndu93150.thaumaturge.api.recipe.DustTriggerPlacement;
-//import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
-//import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
-//import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
-//import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-//import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSwapQueue;
-//import com.leclowndu93150.thaumaturge.registry.TTItems;
-//import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
-//import com.leclowndu93150.thaumaturge.registry.TTSounds;
-//import com.mojang.serialization.Codec;
-//import com.mojang.serialization.MapCodec;
-//import com.mojang.serialization.codecs.RecordCodecBuilder;
-//import net.minecraft.core.BlockPos;
-//import net.minecraft.server.level.ServerLevel;
-//import net.minecraft.sounds.SoundSource;
-//import net.minecraft.world.entity.player.Player;
-//import net.minecraft.world.item.BlockItem;
-//import net.minecraft.world.item.ItemStack;
-//import net.minecraft.world.item.crafting.RecipeHolder;
-//import net.minecraft.world.level.block.state.BlockState;
-//import net.minecraft.world.phys.Vec3;
-//
-//import java.util.Optional;
-//
-//public final class SalisMundusEffect extends AbstractEffectBehavior {
-//    public static final MapCodec<SalisMundusEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i
-//            .group(Codec.INT.optionalFieldOf("swap_delay", 50).forGetter(SalisMundusEffect::swapDelay))
-//            .apply(i, SalisMundusEffect::new));
-//    private static final float SOUND_VOLUME = 0.33F;
-//    private final int swapDelay;
-//
-//    public SalisMundusEffect(int swapDelay) {
-//        this.swapDelay = swapDelay;
-//    }
-//
-//    public int swapDelay() {
-//        return this.swapDelay;
-//    }
-//
-//    @Override
-//    public SpellBehaviorType<?> type() {
-//        return TASpellBehaviors.SALIS_MUNDUS.get();
-//    }
-//
-//    @Override
-//    protected boolean widens() {
-//        return false;
-//    }
-//
-//    @Override
-//    protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
-//        if (target.block().isEmpty() || !(ctx.caster() instanceof Player player)) {
-//            return;
-//        }
-//        ServerLevel level = ctx.level();
-//        BlockPos pos = target.blockPos();
-//        BlockState clicked = level.getBlockState(pos);
-//
-//        ItemStack dust = new ItemStack(TTItems.SALIS_MUNDUS.get());
-//        DustTriggerInput input = new DustTriggerInput(dust, level, pos, clicked);
-//        Optional<RecipeHolder<DustTrigger>> match = level.getRecipeManager().getRecipeFor(TTRecipeTypes.DUST_TRIGGER.get(), input, level);
-//        if (match.isEmpty()) {
-//            return;
-//        }
-//        DustTrigger trigger = match.get().value();
-//        if (!trigger.doesPassGate(player)) {
-//            return;
-//        }
-//        ItemStack result = trigger.assemble(input, level.registryAccess());
-//        if (result.isEmpty()) {
-//            return;
-//        }
-//
-//        ctx.fx().impact(ctx.part().fx(), Vec3.atCenterOf(pos), ctx.color());
-//
-//        if (trigger.isMultiblock()) {
-//            DustTriggerPlacement placement = trigger.findPlacement(input);
-//            if (placement == null) {
-//                return;
-//            }
-//            trigger.execute(input, player, placement, target.block().get().getDirection());
-//        } else if (result.getItem() instanceof BlockItem blockItem) {
-//            DustTriggerSwapQueue.enqueuePlace(level, pos, clicked, blockItem.getBlock().defaultBlockState(), this.swapDelay);
-//        } else {
-//            DustTriggerSwapQueue.enqueueDrop(level, pos, clicked, result, this.swapDelay);
-//        }
-//
-//        level.playSound(
-//                null, pos,
-//                TTSounds.DUST.get(),
-//                SoundSource.PLAYERS,
-//                SOUND_VOLUME,
-//                1.0F + (float) level.getRandom().nextGaussian() * 0.05F);
-//    }
-//}
+package com.blackmoss.thaumaturgeadditions.spell;
+
+import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.casters.FocusEffect;
+import thaumcraft.api.casters.FocusPackage;
+import thaumcraft.api.casters.NodeSetting;
+import thaumcraft.api.casters.Trajectory;
+import thaumcraft.api.crafting.IDustTrigger;
+import thaumcraft.client.fx.FXDispatcher;
+import thaumcraft.common.lib.SoundsTC;
+import thaumcraft.common.lib.network.PacketHandler;
+import thaumcraft.common.lib.network.fx.PacketFXFocusPartImpact;
+
+public class SalisMundusEffect extends FocusEffect {
+    public static final int ELEMENT_COLOR = 0x4A6E8A;
+    private static final float SOUND_VOLUME = 0.33F;
+    private static final int SPARKLE_COUNT = 24;
+
+    @Override
+    public String getKey() {
+        return "focus.%s.salis_mundus".formatted(ThaumaturgeAdditions.MODID);
+    }
+
+    @Override
+    public String getResearch() {
+        return "SALISMUNDUSFOCUS";
+    }
+
+    @Override
+    public Aspect getAspect() {
+        return Aspect.MAGIC;
+    }
+
+    @Override
+    public int getComplexity() {
+        return 3;
+    }
+
+    @Override
+    public NodeSetting[] createSettings() {
+        return new NodeSetting[0];
+    }
+
+    @Override
+    public boolean execute(RayTraceResult result, Trajectory trajectory, float power, int index) {
+        if (result == null
+                || result.typeOfHit != RayTraceResult.Type.BLOCK
+                || result.getBlockPos() == null
+                || result.sideHit == null) {
+            return false;
+        }
+        FocusPackage focusPackage = getPackage();
+        if (focusPackage == null || focusPackage.world == null) {
+            return false;
+        }
+        EntityLivingBase caster = focusPackage.getCaster();
+        if (!(caster instanceof EntityPlayer player)) {
+            return false;
+        }
+        World world = focusPackage.world;
+        BlockPos pos = result.getBlockPos();
+        EnumFacing facing = result.sideHit;
+
+        for (IDustTrigger trigger : IDustTrigger.triggers) {
+            IDustTrigger.Placement placement = trigger.getValidFace(world, player, pos, facing);
+            if (placement == null) {
+                continue;
+            }
+            PacketHandler.INSTANCE.sendToAllAround(new PacketFXFocusPartImpact(
+                            pos.getX() + 0.5D,
+                            pos.getY() + 0.5D,
+                            pos.getZ() + 0.5D,
+                            new String[]{getKey()}),
+                    new NetworkRegistry.TargetPoint(world.provider.getDimension(),
+                            result.hitVec.x,
+                            result.hitVec.y,
+                            result.hitVec.z,
+                            64.0D));
+            trigger.execute(world, player, pos, placement, facing);
+            world.playSound(
+                    pos.getX() + 0.5D,
+                    pos.getY() + 0.5D,
+                    pos.getZ() + 0.5D,
+                    SoundsTC.dust,
+                    SoundCategory.PLAYERS, SOUND_VOLUME,
+                    1.0F + (float) world.rand.nextGaussian() * 0.05F,
+                    false);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void renderParticleFX(
+            World world,
+            double posX, double posY, double posZ,
+            double velX, double velY, double velZ) {
+        for (int i = 0; i < SPARKLE_COUNT; i++) {
+            double x = posX + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            double y = posY + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            double z = posZ + (world.rand.nextDouble() - 0.5D) * 0.8D;
+            double vx = (world.rand.nextDouble() - 0.5D) * 0.04D;
+            double vy = world.rand.nextDouble() * 0.04D;
+            double vz = (world.rand.nextDouble() - 0.5D) * 0.04D;
+            float red = world.rand.nextFloat();
+            float green = (world.rand.nextInt(66) + 189) / 255.0F;
+            float blue = (world.rand.nextInt(192) + 64) / 255.0F;
+            FXDispatcher.INSTANCE.drawSimpleSparkle(world.rand,
+                    x, y, z,
+                    vx, vy, vz,
+                    0.5F,
+                    red, green, blue,
+                    world.rand.nextInt(5), 0.85F, 0.5F, 16);
+        }
+    }
+}
