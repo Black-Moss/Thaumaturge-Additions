@@ -1,0 +1,52 @@
+item.thaumaturgeadditions.void_traveller_boots.name=Пустотные сапоги путешественника
+item.thaumaturgeadditions.rainbow_scribing_tools.name=Радужные письменные принадлежности
+
+tile.thaumaturgeadditions.void_brain_jar.name=Пустотный мозг в банке
+tile.thaumaturgeadditions.hungry_trapped_chest.name=Голодный сундук-ловушка
+
+gui.thaumaturgeadditions.large_hungry_trapped_chest.title=Большой голодный сундук-ловушка
+gui.thaumaturgeadditions.large_hungry_chest.title=Большой голодный сундук
+
+focus.thaumaturgeadditions.salis_mundus.name=Salis Mundus
+focus.thaumaturgeadditions.salis_mundus.text=Фокусная версия магической пыли. Запускает трансмутацию определённых блоков, не расходуя Salis Mundus.
+
+item_group.thaumaturgeadditions=Тауматургические дополнения
+
+
+tc.research.void_traveller_boots.title=Пустотные сапоги путешественника
+tc.research.void_traveller_boots.meme=Прогулка по тонкой пустоте
+tc.research.void_traveller_boots.stage_0=Я уже довольно долго носил эти сапоги и порядком устал создавать их заново каждый раз, когда они ломаются. Раз пустотный металл способен самовосстанавливаться, почему бы не объединить их?
+tc.research.void_traveller_boots.stage_1=Эти сапоги питаются силой Пустоты и сделают ваши странствия ещё эффективнее.<BR>Они даруют те же блага, что и обычные сапоги путешественника, но вдвое сильнее! Они также самовосстанавливаются и вмещают гораздо больше вис — но делают носителя ещё более уязвимым к искажению...<BR>Кстати, эти сапоги можно окрасить!
+
+thaumaturgeadditions.configuration.void_traveller_boots_modifier=Параметры пустотных сапог путешественника
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.safe_fall_distance_bonus=Бонус к безопасной высоте падения
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.step_height_bonus=Бонус к высоте шага
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.jump_strength_bonus=Бонус к силе прыжка
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.ground_acceleration=Дополнительное ускорение на земле
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.water_acceleration=Дополнительное ускорение в воде
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.air_control_bonus=Бонус к контролю в воздухе
+
+thaumaturgeadditions.item.dyed=Окрашено
+thaumaturgeadditions.item.color=Цвет: %s
+
+tc.research_category.THAUMATURGEADDITIONS=Тауматургические дополнения
+
+research.thaumaturgeadditions.hungry_trapped_chest.meme=Вкуснятина!
+research.thaumaturgeadditions.hungry_trapped_chest.stage_0=Должен признать, что считывание содержимого воронки компаратором отнимает уйму места, а воронка не может собирать выпавшие предметы со всех сторон, как это делает голодный сундук. Объединить их кажется вполне разумным.
+research.thaumaturgeadditions.hungry_trapped_chest.stage_1=Голодный сундук-ловушка хватает выпавшие предметы так же, как обычный голодный сундук, и, подобно сундуку-ловушке, излучает сигнал редстоуна, пока открыт. Но лучше всего то, что в момент поглощения предмета он выдаёт сигнал, сила которого отражает долю предмета от полного стака, которую он только что забрал. Например:<BR>64 блока земли -> сигнал силой 15;<BR>32 железных слитка -> сигнал силой 7;<BR>16 жемчугов Края -> сигнал силой 15.<BR>И так далее...<LINE>Поставьте два голодных сундука-ловушки рядом, и сигнал будет общим для обеих половин.
+research.thaumaturgeadditions.hungry_trapped_chest.title=Голодный сундук-ловушка
+
+research.thaumaturgeadditions.rainbow_scribing_tools.meme=Великолепный чёрный
+research.thaumaturgeadditions.rainbow_scribing_tools.stage_0=Честно говоря, меня уже тошнит от ныряния за кальмарами. Эти чернила буквально пачкают мой исследовательский стол в чёрный цвет... Почему для письма обязательно нужен чёрный краситель? Нельзя ли сделать «Великолепный чёрный»?
+research.thaumaturgeadditions.rainbow_scribing_tools.stage_1=Какой бы краситель ни залили в этот пузырёк, он всё равно пишет чёрным — поистине «Великолепный чёрный».
+research.thaumaturgeadditions.rainbow_scribing_tools.title=Радужные письменные принадлежности
+
+research.thaumaturgeadditions.salis_mundus_focus.meme=Слишком солёно
+research.thaumaturgeadditions.salis_mundus_focus.stage_0=Хотя Salis Mundus дёшев, это всё же немало соли. Каждый раз, когда мне нужно что-то построить, её вечно не хватает.<BR>Нанести на неё немного магии — просто формальность. Почему бы её просто не переплавить?
+research.thaumaturgeadditions.salis_mundus_focus.stage_1=Фокусная версия магической пыли. Запускает трансмутацию определённых блоков, не расходуя Salis Mundus.<BR>Больше ничего особенного.
+research.thaumaturgeadditions.salis_mundus_focus.title=Эффект фокуса: Salis Mundus
+
+research.thaumaturgeadditions.void_traveller_boots.meme=Прогулка по тонкой пустоте
+research.thaumaturgeadditions.void_traveller_boots.stage_0=Я уже довольно долго носил эти сапоги и порядком устал создавать их заново каждый раз, когда они ломаются. Раз пустотный металл способен самовосстанавливаться, почему бы не объединить их?
+research.thaumaturgeadditions.void_traveller_boots.stage_1=Эти сапоги питаются силой Пустоты и сделают ваши странствия ещё эффективнее.<BR>Они даруют те же блага, что и обычные сапоги путешественника, но вдвое сильнее! Они также самовосстанавливаются и вмещают гораздо больше вис — но делают носителя ещё более уязвимым к искажению...<BR>Кстати, эти сапоги можно окрасить!
+research.thaumaturgeadditions.void_traveller_boots.title=Пустотные сапоги путешественника

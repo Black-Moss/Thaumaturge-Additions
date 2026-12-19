@@ -40,7 +40,7 @@ public final class TARecipes {
                         new AspectList().add(Aspect.ENTROPY, 1),
                         new ItemStack(TABlocks.VOID_BRAIN_JAR), new Object[]{new ItemStack(BlocksTC.jarBrain)}));
 
-        ResourceLocation hungryTrappedChestShapelessId = ThaumaturgeAdditions.rl("arcane_workbench/hungry_trapped_chest_shapless");
+        ResourceLocation hungryTrappedChestShapelessId = ThaumaturgeAdditions.rl("arcane_workbench/hungry_trapped_chest_shapeless");
         ThaumcraftApi.addArcaneCraftingRecipe(hungryTrappedChestShapelessId,
                 new ShapelessArcaneRecipe(hungryTrappedChestShapelessId,
                         "HUNGRYTRAPPEDCHEST",
@@ -94,8 +94,8 @@ public final class TARecipes {
         ThaumcraftApi.addInfusionCraftingRecipe(rainbowId,
                 new InfusionRecipe("RAINBOWSCRIBINGTOOLS", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
                         new AspectList()
-                                .add(Aspect.CRAFT, 16)
-                                .add(Aspect.SENSES, 16),
+                                .add(Aspect.CRAFT, 25)
+                                .add(Aspect.ORDER, 25),
                         new ItemStack(ItemsTC.scribingTools),
                         "dyeBlack",
                         "dyeRed",

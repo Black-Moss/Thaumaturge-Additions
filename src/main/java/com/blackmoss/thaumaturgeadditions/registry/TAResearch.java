@@ -3,6 +3,7 @@ package com.blackmoss.thaumaturgeadditions.registry;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import net.minecraft.util.ResourceLocation;
 import thaumcraft.api.ThaumcraftApi;
+import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.research.ResearchCategories;
 
@@ -30,7 +31,13 @@ public final class TAResearch {
             ResearchCategories.registerCategory(
                     CATEGORY,
                     "FIRSTSTEPS",
-                    new AspectList(),
+                    new AspectList()
+                            .add(Aspect.AIR, 1)
+                            .add(Aspect.EARTH, 1)
+                            .add(Aspect.FIRE, 1)
+                            .add(Aspect.WATER, 1)
+                            .add(Aspect.ORDER, 1)
+                            .add(Aspect.ENTROPY, 1),
                     ThaumaturgeAdditions.rl("textures/research/cat_thaumaturgeadditions.png"),
                     new ResourceLocation("thaumcraft", "textures/blocks/metal_alchemical.png"));
         }
