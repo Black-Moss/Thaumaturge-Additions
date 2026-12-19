@@ -49,7 +49,7 @@ public final class TARecipes {
 
         ResourceLocation rainbowId = ThaumaturgeAdditions.rl("rainbow_scribing_tools");
         ThaumcraftApi.addInfusionCraftingRecipe(rainbowId,
-                new InfusionRecipe("INFUSION", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
+                new InfusionRecipe("RAINBOWSCRIBINGTOOLS", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
                         new AspectList()
                                 .add(Aspect.CRAFT, 16)
                                 .add(Aspect.SENSES, 16),

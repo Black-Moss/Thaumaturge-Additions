@@ -1,0 +1,57 @@
+{
+  "entries": [
+    {
+      "key": "RAINBOWSCRIBINGTOOLS",
+      "name": "research.thaumaturgeadditions.rainbow_scribing_tools.title",
+      "category": "THAUMATURGEADDITIONS",
+      "icons": [
+        "thaumaturgeadditions:rainbow_scribing_tools"
+      ],
+      "parents": [
+        "FIRSTSTEPS",
+        "BASEINFUSION"
+      ],
+      "location": [
+        2,
+        0
+      ],
+      "meta": [
+        "ROUND"
+      ],
+      "stages": [
+        {
+          "text": "research.thaumaturgeadditions.rainbow_scribing_tools.stage_0",
+          "required_knowledge": [
+            "THEORY;INFUSION;1"
+          ],
+          "required_item": [
+            "thaumcraft:scribing_tools",
+            "oredict:dyeBlack",
+            "oredict:dyeRed",
+            "oredict:dyeGreen",
+            "oredict:dyeBrown",
+            "oredict:dyeBlue",
+            "oredict:dyePurple",
+            "oredict:dyeCyan",
+            "oredict:dyeLightGray",
+            "oredict:dyeGray",
+            "oredict:dyePink",
+            "oredict:dyeLime",
+            "oredict:dyeYellow",
+            "oredict:dyeLightBlue",
+            "oredict:dyeMagenta",
+            "oredict:dyeOrange",
+            "oredict:dyeWhite"
+          ]
+        },
+        {
+          "text": "research.thaumaturgeadditions.rainbow_scribing_tools.stage_1",
+          "recipes": [
+            "thaumaturgeadditions:rainbow_scribing_tools",
+            "thaumaturgeadditions:rainbow_scribing_tools_alt"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "entries": [
+    {
+      "key": "SOPHISTICATEDBACKPACKSARCANECHARGERUPGRADE",
+      "name": "research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.title",
+      "category": "THAUMATURGEADDITIONS",
+      "icons": [
+        "thaumcraft:arcane_workbench_charger"
+      ],
+      "parents": [
+        "SOPHISTICATEDBACKPACKSARCANEWORKBENCHUPGRADE",
+        "WORKBENCHCHARGER"
+      ],
+      "location": [
+        5,
+        -3
+      ],
+      "meta": [
+        "ROUND"
+      ],
+      "stages": [
+        {
+          "text": "research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.stage_0",
+          "required_knowledge": [
+            "THEORY;BASICS;1",
+            "THEORY;THAUMATURGEADDITIONS;1"
+          ],
+          "required_item": [
+            "thaumcraft:arcane_workbench_charger"
+          ]
+        },
+        {
+          "text": "research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.stage_1",
+          "recipes": [
+            "thaumaturgeadditions:arcane_workbench/sophisticatedbackpacks_arcane_charger_upgrade"
+          ]
+        }
+      ]
+    }
+  ]
+}

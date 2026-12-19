@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "key": "HUNGRYTRAPPEDCHEST",
+      "name": "research.thaumaturgeadditions.hungry_trapped_chest.title",
+      "category": "ARTIFICE",
+      "icons": [
+        "thaumcraft:hungry_chest"
+      ],
+      "parents": [
+        "HUNGRYCHEST"
+      ],
+      "location": [
+        3,
+        3
+      ],
+      "meta": [
+        "ROUND"
+      ],
+      "stages": [
+        {
+          "text": "research.thaumaturgeadditions.hungry_trapped_chest.stage_0",
+          "required_knowledge": [
+            "OBSERVATION;GOLEMANCY;1"
+          ],
+          "required_item": [
+            "oredict:chestTrapped",
+            "minecraft:tripwire_hook"
+          ]
+        },
+        {
+          "text": "research.thaumaturgeadditions.hungry_trapped_chest.stage_1",
+          "recipes": [
+            "thaumaturgeadditions:arcane_workbench/hungry_trapped_chest"
+          ]
+        }
+      ]
+    }
+  ]
+}
