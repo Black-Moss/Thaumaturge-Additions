@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "thaumaturge:block/empty"
+    "facing=north": {
+      "model": "thaumaturgeadditions:hungry_trapped_chest"
+    },
+    "facing=east": {
+      "model": "thaumaturgeadditions:hungry_trapped_chest"
+    },
+    "facing=south": {
+      "model": "thaumaturgeadditions:hungry_trapped_chest"
+    },
+    "facing=west": {
+      "model": "thaumaturgeadditions:hungry_trapped_chest"
     }
   }
 }

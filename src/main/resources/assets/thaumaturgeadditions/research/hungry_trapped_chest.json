@@ -5,7 +5,7 @@
       "name": "research.thaumaturgeadditions.hungry_trapped_chest.title",
       "category": "ARTIFICE",
       "icons": [
-        "thaumcraft:hungry_chest"
+        "thaumaturgeadditions:hungry_trapped_chest"
       ],
       "parents": [
         "HUNGRYCHEST"
@@ -31,7 +31,8 @@
         {
           "text": "research.thaumaturgeadditions.hungry_trapped_chest.stage_1",
           "recipes": [
-            "thaumaturgeadditions:arcane_workbench/hungry_trapped_chest"
+            "thaumaturgeadditions:hungry_trapped_chest_shaped",
+            "thaumaturgeadditions:hungry_trapped_chest_shapeless"
           ]
         }
       ]

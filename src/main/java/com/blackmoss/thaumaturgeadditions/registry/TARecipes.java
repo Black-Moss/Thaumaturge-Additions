@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.registry;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -14,6 +15,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.blocks.BlocksTC;
 import thaumcraft.api.crafting.InfusionRecipe;
+import thaumcraft.api.crafting.ShapedArcaneRecipe;
 import thaumcraft.api.crafting.ShapelessArcaneRecipe;
 import thaumcraft.api.items.ItemsTC;
 
@@ -37,6 +39,29 @@ public final class TARecipes {
                         50,
                         new AspectList().add(Aspect.ENTROPY, 1),
                         new ItemStack(TABlocks.VOID_BRAIN_JAR), new Object[]{new ItemStack(BlocksTC.jarBrain)}));
+
+        ResourceLocation hungryTrappedChestShapelessId = ThaumaturgeAdditions.rl("hungry_trapped_chest_shapeless");
+        ThaumcraftApi.addArcaneCraftingRecipe(hungryTrappedChestShapelessId,
+                new ShapelessArcaneRecipe(hungryTrappedChestShapelessId,
+                        "HUNGRYTRAPPEDCHEST",
+                        10,
+                        new AspectList(),
+                        new ItemStack(TABlocks.HUNGRY_TRAPPED_CHEST),
+                        new Object[]{new ItemStack(BlocksTC.hungryChest), new ItemStack(Blocks.TRIPWIRE_HOOK)}));
+
+        ResourceLocation hungryTrappedChestShapedId = ThaumaturgeAdditions.rl("hungry_trapped_chest_shaped");
+        ThaumcraftApi.addArcaneCraftingRecipe(hungryTrappedChestShapedId,
+                new ShapedArcaneRecipe(hungryTrappedChestShapedId,
+                        "HUNGRYTRAPPEDCHEST",
+                        25,
+                        new AspectList(),
+                        new ItemStack(TABlocks.HUNGRY_TRAPPED_CHEST),
+                        "PTP",
+                        "PHP",
+                        "PPP",
+                        'P', new ItemStack(BlocksTC.plankGreatwood),
+                        'T', "trapdoorWood",
+                        'H', new ItemStack(Blocks.TRIPWIRE_HOOK)));
 
         ThaumcraftApi.addInfusionCraftingRecipe(ThaumaturgeAdditions.rl("void_brain_jar_infusion"),
                 new InfusionRecipe("WARDEDJARS", new ItemStack(TABlocks.VOID_BRAIN_JAR), 2,
@@ -70,6 +95,5 @@ public final class TARecipes {
                         "dyeMagenta",
                         "dyeOrange",
                         "dyeWhite"));
-
     }
 }

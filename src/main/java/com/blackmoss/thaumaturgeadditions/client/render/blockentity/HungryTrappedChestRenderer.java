@@ -1,35 +1,152 @@
-//package com.blackmoss.thaumaturgeadditions.client.render.blockentity;
-//
-//import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
-//import com.blackmoss.thaumaturgeadditions.block.HungryTrappedChestBlockEntity;
-//import net.minecraft.client.renderer.Sheets;
-//import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-//import net.minecraft.client.renderer.blockentity.ChestRenderer;
-//import net.minecraft.client.resources.model.Material;
-//import net.minecraft.world.level.block.state.properties.ChestType;
-//import org.jspecify.annotations.NonNull;
-//
-//public final class HungryTrappedChestRenderer extends ChestRenderer<HungryTrappedChestBlockEntity> {
-//    private static final Material SINGLE = chestMaterial("hungry_trapped");
-//    private static final Material LEFT = chestMaterial("hungry_trapped_left");
-//    private static final Material RIGHT = chestMaterial("hungry_trapped_right");
-//
-//    public HungryTrappedChestRenderer(BlockEntityRendererProvider.Context context) {
-//        super(context);
-//    }
-//
-//    private static Material chestMaterial(String name) {
-//        return new Material(Sheets.CHEST_SHEET,
-//                ThaumaturgeAdditions.id("entity/chest/" + name));
-//    }
-//
-//    @Override
-//    protected @NonNull Material getMaterial(@NonNull HungryTrappedChestBlockEntity chest, ChestType chestType) {
-//        return switch (chestType) {
-//            case LEFT -> LEFT;
-//            case RIGHT -> RIGHT;
-//            default -> SINGLE;
-//        };
-//    }
-//}
-//
+package com.blackmoss.thaumaturgeadditions.client.render.blockentity;
+
+import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.block.HungryTrappedChestBlock;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ModelChest;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.tileentity.TileEntityChest;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ResourceLocation;
+
+public final class HungryTrappedChestRenderer extends TileEntitySpecialRenderer<TileEntityChest> {
+    private static final ResourceLocation TEXTURE_SINGLE =
+            ThaumaturgeAdditions.rl("textures/entity/chest/hungry_trapped.png");
+    private static final ResourceLocation TEXTURE_LEFT =
+            ThaumaturgeAdditions.rl("textures/entity/chest/hungry_trapped_left.png");
+    private static final ResourceLocation TEXTURE_RIGHT =
+            ThaumaturgeAdditions.rl("textures/entity/chest/hungry_trapped_right.png");
+
+    private final ModelChest simpleChest = new ModelChest();
+    private final HungryChestHalfModel leftChest = new HungryChestHalfModel(true);
+    private final HungryChestHalfModel rightChest = new HungryChestHalfModel(false);
+
+    @Override
+    public void render(
+            TileEntityChest chest, 
+            double x, double y, double z, 
+            float partialTicks,
+            int destroyStage, 
+            float alpha) {
+        if (chest == null) {
+            return;
+        }
+
+        GlStateManager.enableDepth();
+        GlStateManager.depthFunc(515);
+        GlStateManager.depthMask(true);
+
+        int rotation = 0;
+        if (chest.hasWorld()) {
+            IBlockState state = chest.getWorld().getBlockState(chest.getPos());
+            if (state.getBlock() instanceof HungryTrappedChestBlock) {
+                rotation = rotationFor(state.getValue(HungryTrappedChestBlock.FACING));
+            }
+            chest.checkForAdjacentChests();
+        }
+
+        if (chest.adjacentChestZNeg != null || chest.adjacentChestXNeg != null) {
+            return;
+        }
+
+        boolean doubleChest = chest.adjacentChestXPos != null || chest.adjacentChestZPos != null;
+
+        if (destroyStage >= 0) {
+            this.bindChestTexture(DESTROY_STAGES[destroyStage]);
+            GlStateManager.matrixMode(5890);
+            GlStateManager.pushMatrix();
+            GlStateManager.scale(8.0F, 4.0F, 1.0F);
+            GlStateManager.translate(0.0625F, 0.0625F, 0.0625F);
+            GlStateManager.matrixMode(5888);
+        } else if (!doubleChest) {
+            this.bindChestTexture(TEXTURE_SINGLE);
+        }
+
+        GlStateManager.pushMatrix();
+        GlStateManager.enableRescaleNormal();
+        if (destroyStage < 0) {
+            GlStateManager.color(1.0F, 1.0F, 1.0F, alpha);
+        }
+        GlStateManager.translate((float) x, (float) y + 1.0F, (float) z + 1.0F);
+        GlStateManager.scale(1.0F, -1.0F, -1.0F);
+        GlStateManager.translate(0.5F, 0.5F, 0.5F);
+
+        if (rotation == 180 && chest.adjacentChestXPos != null) {
+            GlStateManager.translate(1.0F, 0.0F, 0.0F);
+        }
+        if (rotation == -90 && chest.adjacentChestZPos != null) {
+            GlStateManager.translate(0.0F, 0.0F, -1.0F);
+        }
+
+        GlStateManager.rotate((float) rotation, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translate(-0.5F, -0.5F, -0.5F);
+
+        float lidAngle = getLidAngle(chest, partialTicks);
+
+        if (doubleChest) {
+            if (destroyStage < 0) {
+                this.bindChestTexture(TEXTURE_LEFT);
+            }
+            this.leftChest.chestLid.rotateAngleX = lidAngle;
+            this.leftChest.renderAll();
+
+            if (destroyStage < 0) {
+                this.bindChestTexture(TEXTURE_RIGHT);
+            }
+            this.rightChest.chestLid.rotateAngleX = lidAngle;
+            this.rightChest.renderAll();
+        } else {
+            this.simpleChest.chestLid.rotateAngleX = lidAngle;
+            this.simpleChest.renderAll();
+        }
+
+        GlStateManager.disableRescaleNormal();
+        GlStateManager.popMatrix();
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+
+        if (destroyStage >= 0) {
+            GlStateManager.matrixMode(5890);
+            GlStateManager.popMatrix();
+            GlStateManager.matrixMode(5888);
+        }
+    }
+
+    private static float getLidAngle(TileEntityChest chest, float partialTicks) {
+        float f = chest.prevLidAngle + (chest.lidAngle - chest.prevLidAngle) * partialTicks;
+        if (chest.adjacentChestZNeg != null) {
+            float f1 = chest.adjacentChestZNeg.prevLidAngle
+                    + (chest.adjacentChestZNeg.lidAngle - chest.adjacentChestZNeg.prevLidAngle) * partialTicks;
+            if (f1 > f) {
+                f = f1;
+            }
+        }
+        if (chest.adjacentChestXNeg != null) {
+            float f2 = chest.adjacentChestXNeg.prevLidAngle
+                    + (chest.adjacentChestXNeg.lidAngle - chest.adjacentChestXNeg.prevLidAngle) * partialTicks;
+            if (f2 > f) {
+                f = f2;
+            }
+        }
+        f = 1.0F - f;
+        f = 1.0F - f * f * f;
+        return -(f * ((float) Math.PI / 2.0F));
+    }
+
+    private static int rotationFor(EnumFacing facing) {
+        if (facing == null) {
+            return 0;
+        }
+        return switch (facing) {
+            case NORTH -> 180;
+            case WEST -> 90;
+            case EAST -> -90;
+            default -> 0;
+        };
+    }
+
+    private void bindChestTexture(ResourceLocation texture) {
+        Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
+    }
+}

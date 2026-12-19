@@ -1,8 +1,11 @@
 package com.blackmoss.thaumaturgeadditions.proxy;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.block.HungryTrappedChestBlockEntity;
 import com.blackmoss.thaumaturgeadditions.block.VoidBrainJarBlockEntity;
+import com.blackmoss.thaumaturgeadditions.client.render.blockentity.HungryTrappedChestRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.VoidBrainJarRenderer;
+import com.blackmoss.thaumaturgeadditions.client.render.item.HungryTrappedChestItemRenderer;
 import com.blackmoss.thaumaturgeadditions.client.tint.RainbowTintSource;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
@@ -19,6 +22,8 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         ClientRegistry.bindTileEntitySpecialRenderer(VoidBrainJarBlockEntity.class, new VoidBrainJarRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(HungryTrappedChestBlockEntity.class,
+                new HungryTrappedChestRenderer());
     }
 
     @Override
@@ -29,6 +34,10 @@ public class ClientProxy extends CommonProxy {
                 new ModelResourceLocation(ThaumaturgeAdditions.id("void_brain_jar"), "inventory"));
         ModelLoader.setCustomModelResourceLocation(TAItems.RAINBOW_SCRIBING_TOOLS, 0,
                 new ModelResourceLocation(ThaumaturgeAdditions.id("rainbow_scribing_tools"), "inventory"));
+        ModelLoader.setCustomModelResourceLocation(TAItems.HUNGRY_TRAPPED_CHEST, 0,
+                new ModelResourceLocation(ThaumaturgeAdditions.id("hungry_trapped_chest"), "inventory"));
+
+        TAItems.HUNGRY_TRAPPED_CHEST.setTileEntityItemStackRenderer(new HungryTrappedChestItemRenderer());
     }
 
     @Override
