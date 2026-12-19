@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.mixin;
 
 import com.blackmoss.thaumaturgeadditions.block.HungryChestDoubleHelper;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
@@ -22,11 +23,11 @@ import thaumcraft.common.blocks.devices.BlockHungryChest;
 @Mixin(BlockHungryChest.class)
 public abstract class BlockHungryChestMixin extends BlockMixin {
     @Override
-    protected void thaumaturgeadditions$canPlaceBlockAt(
+    protected boolean thaumaturgeadditions$canPlaceBlockAt(
             World worldIn,
             BlockPos pos,
-            CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(HungryChestDoubleHelper.canPlaceAt(worldIn, pos));
+            Operation<Boolean> original) {
+        return HungryChestDoubleHelper.canPlaceAt(worldIn, pos);
     }
 
     @Override
@@ -36,7 +37,7 @@ public abstract class BlockHungryChestMixin extends BlockMixin {
             BlockPos pos,
             Block blockIn,
             BlockPos fromPos,
-            CallbackInfo ci) {
+            Operation<Void> original) {
         HungryChestDoubleHelper.onNeighborChanged(worldIn, pos);
     }
 
