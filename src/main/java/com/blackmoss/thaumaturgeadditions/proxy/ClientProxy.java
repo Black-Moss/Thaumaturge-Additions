@@ -1,12 +1,15 @@
 package com.blackmoss.thaumaturgeadditions.proxy;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.block.VoidBrainJarBlockEntity;
+import com.blackmoss.thaumaturgeadditions.client.render.blockentity.VoidBrainJarRenderer;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
@@ -14,13 +17,20 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        Item boots = TAItems.VOID_TRAVELLER_BOOTS;
-        ModelLoader.setCustomModelResourceLocation(boots, 0,
+        ClientRegistry.bindTileEntitySpecialRenderer(VoidBrainJarBlockEntity.class, new VoidBrainJarRenderer());
+    }
+
+    @Override
+    public void onItemsRegistered() {
+        ModelLoader.setCustomModelResourceLocation(TAItems.VOID_TRAVELLER_BOOTS, 0,
                 new ModelResourceLocation(ThaumaturgeAdditions.id("void_traveller_boots"), "inventory"));
+        ModelLoader.setCustomModelResourceLocation(TAItems.VOID_BRAIN_JAR, 0,
+                new ModelResourceLocation(ThaumaturgeAdditions.id("void_brain_jar"), "inventory"));
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
+        super.init(event);
         Item boots = TAItems.VOID_TRAVELLER_BOOTS;
         Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack, tintIndex) -> {
             if (tintIndex == 1) {

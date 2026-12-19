@@ -1,205 +1,198 @@
-//package com.blackmoss.thaumaturgeadditions.block;
-//
-//import com.blackmoss.thaumaturgeadditions.registry.TABlockEntities;
-//import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
-//import com.leclowndu93150.thaumaturge.mixin.world.entity.ExperienceOrbAccessor;
-//import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
-//import com.leclowndu93150.thaumaturge.registry.TTSounds;
-//import net.minecraft.core.BlockPos;
-//import net.minecraft.core.HolderLookup;
-//import net.minecraft.core.component.DataComponentMap;
-//import net.minecraft.nbt.CompoundTag;
-//import net.minecraft.sounds.SoundEvents;
-//import net.minecraft.sounds.SoundSource;
-//import net.minecraft.util.Mth;
-//import net.minecraft.util.RandomSource;
-//import net.minecraft.world.entity.EntitySelector;
-//import net.minecraft.world.entity.ExperienceOrb;
-//import net.minecraft.world.entity.player.Player;
-//import net.minecraft.world.level.Level;
-//import net.minecraft.world.level.block.entity.BlockEntity;
-//import net.minecraft.world.level.block.state.BlockState;
-//import net.minecraft.world.phys.AABB;
-//import net.minecraft.world.phys.Vec3;
-//import org.jspecify.annotations.NonNull;
-//import org.jspecify.annotations.Nullable;
-//
-//public final class VoidBrainJarBlockEntity extends AbstractSyncedBlockEntity {
-//    public static final int XP_MAX = 2000;
-//    private static final String XP_KEY = "XP";
-//    private static final double PULL_RANGE = 8.0;
-//    private static final double PULL_FALLOFF_RANGE = 25.0;
-//    private static final double PULL_HORIZONTAL_STRENGTH = 0.3;
-//    private static final double PULL_VERTICAL_STRENGTH = 0.5;
-//    private static final double COLLECT_MARGIN = 0.1;
-//    private static final float EAT_VOLUME = 0.1F;
-//    private static final float EAT_BASE_PITCH = 1.0F;
-//    private static final float EAT_PITCH_SPREAD = 0.2F;
-//    private static final double PLAYER_RANGE = 6.0;
-//    private static final long SIGH_FIRST_DELAY = 30L;
-//    private static final long SIGH_MIN_DELAY = 100L;
-//    private static final int SIGH_DELAY_SPREAD = 500;
-//    private static final long UNSCHEDULED = -1L;
-//    private static final float SIGH_VOLUME = 0.15F;
-//    private static final float SIGH_BASE_PITCH = 0.8F;
-//    private static final float SIGH_PITCH_SPREAD = 0.4F;
-//    private static final float IDLE_SPIN = 0.01F;
-//    private static final float TURN_RATE = 0.04F;
-//    private static final float TWO_PI = (float) Math.PI * 2.0F;
-//
-//    public float rota;
-//    public float rotb;
-//    private int xp;
-//    private int eatDelay;
-//    private float targetYaw;
-//    private long nextSigh = UNSCHEDULED;
-//
-//    public VoidBrainJarBlockEntity(BlockPos pos, BlockState state) {
-//        super(TABlockEntities.VOID_BRAIN_JAR.get(), pos, state);
-//    }
-//
-//    public static void serverTick(
-//            Level level,
-//            BlockPos pos,
-//            BlockState state,
-//            VoidBrainJarBlockEntity brain) {
-//        if (brain.xp > XP_MAX) {
-//            brain.xp = XP_MAX;
-//        }
-//        if (brain.eatDelay > 0) {
-//            brain.eatDelay--;
-//        } else if (brain.xp < XP_MAX) {
-//            brain.attractOrbs(level);
-//            brain.collectOrbs(level);
-//        }
-//    }
-//
-//    public static void clientTick(
-//            Level level,
-//            BlockPos pos,
-//            BlockState state,
-//            VoidBrainJarBlockEntity brain) {
-//        brain.rotb = brain.rota;
-//        if (brain.eatDelay > 0) {
-//            brain.eatDelay--;
-//        }
-//        ExperienceOrb orb = brain.xp < XP_MAX && brain.eatDelay <= 0 ? brain.attractOrbs(level) : null;
-//        Vec3 center = Vec3.atCenterOf(pos);
-//        Player player = orb == null
-//                ? level.getNearestPlayer(center.x, center.y, center.z, PLAYER_RANGE, EntitySelector.NO_SPECTATORS)
-//                : null;
-//        if (player != null) {
-//            brain.sigh(level, center);
-//        }
-//        Vec3 focus = orb != null ? orb.position() : (player != null ? player.position() : null);
-//        if (focus == null) {
-//            brain.targetYaw += IDLE_SPIN;
-//        } else {
-//            brain.targetYaw = (float) Mth.atan2(focus.z - center.z, focus.x - center.x);
-//        }
-//        float difference = brain.targetYaw - brain.rota;
-//        difference -= TWO_PI * (float) Math.floor((difference + Math.PI) / TWO_PI);
-//        brain.rota += difference * TURN_RATE;
-//    }
-//
-//    public int xp() {
-//        return xp;
-//    }
-//
-//    public void setXp(int newXp) {
-//        xp = Mth.clamp(newXp, 0, XP_MAX);
-//        setChangedAndSync();
-//    }
-//
-//    public void setEatDelay(int ticks) {
-//        eatDelay = ticks;
-//    }
-//
-//    private @Nullable ExperienceOrb attractOrbs(Level level) {
-//        Vec3 center = Vec3.atCenterOf(getBlockPos());
-//        ExperienceOrb nearest = null;
-//        double nearestDistance = Double.MAX_VALUE;
-//        for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class,
-//                new AABB(getBlockPos()).inflate(PULL_RANGE))) {
-//            double distance = center.distanceTo(orb.position());
-//            if (distance < nearestDistance) {
-//                nearestDistance = distance;
-//                nearest = orb;
-//            }
-//        }
-//        if (nearest != null && nearestDistance > 0.0) {
-//            Vec3 direction = center.subtract(nearest.position()).scale(1.0 / nearestDistance);
-//            double falloff = 1.0 - nearestDistance / PULL_FALLOFF_RANGE;
-//            double scale = falloff * falloff;
-//            nearest.setDeltaMovement(nearest.getDeltaMovement().add(
-//                    direction.x * PULL_HORIZONTAL_STRENGTH * scale,
-//                    direction.y * PULL_VERTICAL_STRENGTH * scale,
-//                    direction.z * PULL_HORIZONTAL_STRENGTH * scale));
-//        }
-//        return nearest;
-//    }
-//
-//    private void collectOrbs(Level level) {
-//        boolean collected = false;
-//        RandomSource random = level.getRandom();
-//        for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class,
-//                new AABB(getBlockPos()).inflate(COLLECT_MARGIN))) {
-//            xp += orb.getValue() * ((ExperienceOrbAccessor) orb).thaumaturge$getCount();
-//            orb.playSound(SoundEvents.GENERIC_EAT, EAT_VOLUME,
-//                    EAT_BASE_PITCH + (random.nextFloat() - random.nextFloat()) * EAT_PITCH_SPREAD);
-//            orb.discard();
-//            collected = true;
-//        }
-//        if (collected) {
-//            setChangedAndSync();
-//        }
-//    }
-//
-//    private void sigh(Level level, Vec3 center) {
-//        long now = level.getGameTime();
-//        if (nextSigh == UNSCHEDULED) {
-//            nextSigh = now + SIGH_FIRST_DELAY;
-//        } else if (now >= nextSigh) {
-//            RandomSource random = level.getRandom();
-//            level.playLocalSound(center.x, center.y, center.z, TTSounds.BRAIN.get(),
-//                    SoundSource.AMBIENT, SIGH_VOLUME,
-//                    SIGH_BASE_PITCH + random.nextFloat() * SIGH_PITCH_SPREAD, false);
-//            nextSigh = now + SIGH_MIN_DELAY + random.nextInt(SIGH_DELAY_SPREAD);
-//        }
-//    }
-//
-//    @Override
-//    protected void loadAdditional(@NonNull CompoundTag tag, HolderLookup.@NonNull Provider registries) {
-//        super.loadAdditional(tag, registries);
-//        xp = tag.getInt(XP_KEY);
-//    }
-//
-//    @Override
-//    protected void saveAdditional(@NonNull CompoundTag tag, HolderLookup.@NonNull Provider registries) {
-//        super.saveAdditional(tag, registries);
-//        tag.putInt(XP_KEY, xp);
-//    }
-//
-//    @Override
-//    protected void writeClientData(@NonNull CompoundTag tag, HolderLookup.@NonNull Provider registries) {
-//        tag.putInt(XP_KEY, xp);
-//    }
-//
-//    @Override
-//    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder builder) {
-//        super.collectImplicitComponents(builder);
-//        if (xp > 0) {
-//            builder.set(TTDataComponents.STORED_XP.get(), xp);
-//        }
-//    }
-//
-//    @Override
-//    protected void applyImplicitComponents(BlockEntity.@NonNull DataComponentInput input) {
-//        super.applyImplicitComponents(input);
-//        Integer stored = input.get(TTDataComponents.STORED_XP.get());
-//        if (stored != null) {
-//            setXp(stored);
-//        }
-//    }
-//}
-//
+package com.blackmoss.thaumaturgeadditions.block;
+
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ITickable;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.AxisAlignedBB;
+import thaumcraft.common.lib.SoundsTC;
+
+import java.util.List;
+
+public final class VoidBrainJarBlockEntity extends TileEntity implements ITickable {
+    public static final int MAX_XP = 2000;
+
+    private static final double ATTRACT_RANGE = 25.0D;
+    private static final double COLLECT_RANGE = 8.0D;
+    private static final int RELEASE_DELAY = 40;
+    private static final int EAT_DELAY = 10;
+    private static final int BRAIN_SOUND_INTERVAL = 200;
+
+    private int xp;
+    private int pendingXp;
+    private int releaseDelay;
+    private int eatDelay;
+    private int soundDelay;
+
+    public float rotation;
+    public float rotationB;
+
+    public int getXp() {
+        return xp;
+    }
+
+    public void setXp(int xp) {
+        this.xp = Math.clamp(xp, 0, MAX_XP);
+        markDirty();
+        sync();
+    }
+
+    public void requestRelease(EntityPlayer player) {
+        if (releaseDelay > 0) {
+            releasePendingXp();
+            releaseDelay = 0;
+        } else if (xp > 0) {
+            pendingXp = xp;
+            xp = 0;
+            releaseDelay = RELEASE_DELAY;
+            markDirty();
+            sync();
+        } else {
+            return;
+        }
+        if (world != null && !world.isRemote) {
+            world.playSound(player, pos, SoundsTC.jar, SoundCategory.BLOCKS, 0.5F, 1.0F);
+        }
+    }
+
+    private void releasePendingXp() {
+        if (pendingXp <= 0) {
+            return;
+        }
+        int amount = pendingXp;
+        pendingXp = 0;
+        if (world == null || world.isRemote) {
+            return;
+        }
+        for (int i = 0; i < amount; i++) {
+            EntityXPOrb orb = new EntityXPOrb(world,
+                    pos.getX() + 0.5D, pos.getY() + 0.5D,
+                    pos.getZ() + 0.5D, 1);
+            world.spawnEntity(orb);
+        }
+        markDirty();
+        sync();
+    }
+
+    @Override
+    public void update() {
+        if (world == null) {
+            return;
+        }
+        if (world.isRemote) {
+            EntityPlayer player = world.getClosestPlayer(
+                    pos.getX() + 0.5D,
+                    pos.getY() + 0.5D,
+                    pos.getZ() + 0.5D,
+                    6.0D, false);
+            float target = rotationB;
+            if (player != null) {
+                target = (float) Math.atan2(
+                        player.posZ - (pos.getZ() + 0.5D),
+                        player.posX - (pos.getX() + 0.5D));
+            } else {
+                target += (world.rand.nextFloat() - 0.5F) * 0.04F;
+            }
+            float delta = target - rotationB;
+            while (delta >= (float) Math.PI) {
+                delta -= (float) (Math.PI * 2.0D);
+            }
+            while (delta < -(float) Math.PI) {
+                delta += (float) (Math.PI * 2.0D);
+            }
+            rotation = rotationB;
+            rotationB += delta * 0.04F;
+            return;
+        }
+
+        if (releaseDelay > 0 && --releaseDelay <= 0) {
+            releasePendingXp();
+        }
+        if (eatDelay > 0) {
+            eatDelay--;
+        }
+        if (xp < MAX_XP) {
+            collectClosestOrb();
+        }
+        if (++soundDelay >= BRAIN_SOUND_INTERVAL) {
+            soundDelay = 0;
+            if (world.rand.nextInt(3) == 0) {
+                world.playSound(null, pos, SoundsTC.brain, SoundCategory.BLOCKS, 0.1F,
+                        0.7F + world.rand.nextFloat() * 0.3F);
+            }
+        }
+    }
+
+    private void collectClosestOrb() {
+        List<EntityXPOrb> orbs = world.getEntitiesWithinAABB(EntityXPOrb.class,
+                new AxisAlignedBB(pos).grow(ATTRACT_RANGE, ATTRACT_RANGE, ATTRACT_RANGE));
+        EntityXPOrb closest = null;
+        double closestDistance = Double.MAX_VALUE;
+        for (EntityXPOrb orb : orbs) {
+            if (orb == null || orb.isDead) {
+                continue;
+            }
+            double distance = getDistanceSq(orb.posX, orb.posY, orb.posZ);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closest = orb;
+            }
+        }
+        if (closest == null) {
+            return;
+        }
+        if (closestDistance <= COLLECT_RANGE * COLLECT_RANGE) {
+            int value = closest.xpValue;
+            if (xp + value <= MAX_XP) {
+                xp += value;
+                closest.setDead();
+                eatDelay = EAT_DELAY;
+                markDirty();
+                sync();
+            }
+        } else if (closestDistance < ATTRACT_RANGE * ATTRACT_RANGE) {
+            double strength = (1.0D - closestDistance / (ATTRACT_RANGE * ATTRACT_RANGE)) * 0.05D;
+            closest.motionX += (pos.getX() + 0.5D - closest.posX) * strength;
+            closest.motionY += (pos.getY() + 0.5D - closest.posY) * strength;
+            closest.motionZ += (pos.getZ() + 0.5D - closest.posZ) * strength;
+        }
+    }
+
+    private void sync() {
+        if (world != null && !world.isRemote) {
+            IBlockState state = world.getBlockState(pos);
+            world.notifyBlockUpdate(pos, state, state, 3);
+        }
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound compound) {
+        super.readFromNBT(compound);
+        xp = compound.getInteger("xp");
+        pendingXp = compound.getInteger("pendingXp");
+        releaseDelay = compound.getInteger("releaseDelay");
+        rotation = compound.getFloat("rotation");
+        rotationB = compound.getFloat("rotationB");
+    }
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
+        super.writeToNBT(compound);
+        compound.setInteger("xp", xp);
+        compound.setInteger("pendingXp", pendingXp);
+        compound.setInteger("releaseDelay", releaseDelay);
+        compound.setFloat("rotation", rotation);
+        compound.setFloat("rotationB", rotationB);
+        return compound;
+    }
+
+    @Override
+    public NBTTagCompound getUpdateTag() {
+        NBTTagCompound compound = super.getUpdateTag();
+        compound.setInteger("xp", xp);
+        return compound;
+    }
+}

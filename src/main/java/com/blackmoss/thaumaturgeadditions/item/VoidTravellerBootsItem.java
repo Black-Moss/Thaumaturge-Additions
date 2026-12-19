@@ -210,8 +210,13 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
     }
 
     @Override
-    public EnumActionResult onItemUseFirst(EntityPlayer player, World world, BlockPos pos, EnumFacing side,
-                                           float hitX, float hitY, float hitZ, EnumHand hand) {
+    public EnumActionResult onItemUseFirst(
+            EntityPlayer player,
+            World world,
+            BlockPos pos,
+            EnumFacing side,
+            float hitX, float hitY, float hitZ,
+            EnumHand hand) {
         if (player == null || world == null || pos == null) {
             return EnumActionResult.PASS;
         }

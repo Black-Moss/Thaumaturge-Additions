@@ -7,4 +7,7 @@ public interface IProxy {
     void preInit(FMLPreInitializationEvent event);
 
     void init(FMLInitializationEvent event);
+
+    default void onItemsRegistered() {
+    }
 }

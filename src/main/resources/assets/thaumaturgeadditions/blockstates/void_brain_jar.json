@@ -1,7 +1,18 @@
 {
+  "forge_marker": 1,
+  "defaults": {
+    "transform": "forge:default-block"
+  },
   "variants": {
-    "": {
-      "model": "thaumaturgeadditions:block/void_brain_jar"
-    }
+    "normal": [
+      {
+        "model": "thaumaturgeadditions:void_brain_jar"
+      }
+    ],
+    "inventory": [
+      {
+        "model": "thaumaturgeadditions:void_brain_jar_item"
+      }
+    ]
   }
 }

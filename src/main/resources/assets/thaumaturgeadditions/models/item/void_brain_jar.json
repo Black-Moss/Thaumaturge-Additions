@@ -1,3 +1,6 @@
-﻿{
-  "parent": "thaumaturge:block/jar_void"
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "thaumcraft:items/jar_void"
+  }
 }

@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions;
 
 import com.blackmoss.thaumaturgeadditions.proxy.IProxy;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -34,19 +35,11 @@ public class ThaumaturgeAdditions {
         proxy.init(event);
     }
 
-//    public ThaumaturgeAdditions(IEventBus modEventBus, ModContainer modContainer) {
-//        TACreativeModeTabs.CREATIVE_MODE_TABS.register(modEventBus);
-//        TABlocks.BLOCKS.register(modEventBus);
-//        TABlockEntities.BLOCK_ENTITIES.register(modEventBus);
-//        TADataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
-//        TAItems.ITEMS.register(modEventBus);
-//        TASpellBehaviors.BEHAVIORS.register(modEventBus);
-//        TARecipes.RECIPE_SERIALIZERS.register(modEventBus);
-//
-//        modContainer.registerConfig(ModConfig.Type.SERVER, ThaumaturgeAdditionsServerConfig.SPEC);
-//    }
-
     public static String id(String path) {
         return "%s:%s".formatted(MODID, path);
+    }
+
+    public static ResourceLocation rl(String path) {
+        return new ResourceLocation(MODID, path);
     }
 }
