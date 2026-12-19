@@ -3,7 +3,12 @@ package com.blackmoss.thaumaturgeadditions.registry;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
@@ -12,7 +17,18 @@ import thaumcraft.api.crafting.InfusionRecipe;
 import thaumcraft.api.crafting.ShapelessArcaneRecipe;
 import thaumcraft.api.items.ItemsTC;
 
+@Mod.EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 public final class TARecipes {
+    @SubscribeEvent
+    public static void onRegisterRecipes(RegistryEvent.Register<IRecipe> event) {
+        ResourceLocation id = ThaumaturgeAdditions.rl("rainbow_scribing_tools_alt");
+        ShapelessOreRecipe recipe = new ShapelessOreRecipe(id,
+                new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS),
+                new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), "dye");
+        recipe.setRegistryName(id);
+        event.getRegistry().register(recipe);
+    }
+
     public static void register() {
         ResourceLocation arcaneId = ThaumaturgeAdditions.rl("void_brain_jar_arcane");
         ThaumcraftApi.addArcaneCraftingRecipe(arcaneId,
@@ -30,5 +46,30 @@ public final class TARecipes {
                                 .add(Aspect.UNDEAD, 25),
                         new ItemStack(BlocksTC.jarVoid), ItemsTC.brain, Items.SPIDER_EYE,
                         Items.WATER_BUCKET, Items.SPIDER_EYE));
+
+        ResourceLocation rainbowId = ThaumaturgeAdditions.rl("rainbow_scribing_tools");
+        ThaumcraftApi.addInfusionCraftingRecipe(rainbowId,
+                new InfusionRecipe("INFUSION", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
+                        new AspectList()
+                                .add(Aspect.CRAFT, 16)
+                                .add(Aspect.SENSES, 16),
+                        new ItemStack(ItemsTC.scribingTools),
+                        "dyeBlack",
+                        "dyeRed",
+                        "dyeGreen",
+                        "dyeBrown",
+                        "dyeBlue",
+                        "dyePurple",
+                        "dyeCyan",
+                        "dyeLightGray",
+                        "dyeGray",
+                        "dyePink",
+                        "dyeLime",
+                        "dyeYellow",
+                        "dyeLightBlue",
+                        "dyeMagenta",
+                        "dyeOrange",
+                        "dyeWhite"));
+
     }
 }

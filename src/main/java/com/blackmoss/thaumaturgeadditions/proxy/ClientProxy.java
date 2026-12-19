@@ -3,6 +3,7 @@ package com.blackmoss.thaumaturgeadditions.proxy;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.block.VoidBrainJarBlockEntity;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.VoidBrainJarRenderer;
+import com.blackmoss.thaumaturgeadditions.client.tint.RainbowTintSource;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import net.minecraft.client.Minecraft;
@@ -26,6 +27,8 @@ public class ClientProxy extends CommonProxy {
                 new ModelResourceLocation(ThaumaturgeAdditions.id("void_traveller_boots"), "inventory"));
         ModelLoader.setCustomModelResourceLocation(TAItems.VOID_BRAIN_JAR, 0,
                 new ModelResourceLocation(ThaumaturgeAdditions.id("void_brain_jar"), "inventory"));
+        ModelLoader.setCustomModelResourceLocation(TAItems.RAINBOW_SCRIBING_TOOLS, 0,
+                new ModelResourceLocation(ThaumaturgeAdditions.id("rainbow_scribing_tools"), "inventory"));
     }
 
     @Override
@@ -38,5 +41,8 @@ public class ClientProxy extends CommonProxy {
             }
             return -1;
         }, boots);
+        Minecraft.getMinecraft().getItemColors().registerItemColorHandler(
+                RainbowTintSource::getColor,
+                TAItems.RAINBOW_SCRIBING_TOOLS);
     }
 }

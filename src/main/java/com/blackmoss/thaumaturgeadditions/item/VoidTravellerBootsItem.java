@@ -45,11 +45,9 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
     private static final String EnergyTag = "energy";
     private static final Map<Integer, Float> OriginalStepHeight = new HashMap<>();
 
-    public VoidTravellerBootsItem(String id) {
+    public VoidTravellerBootsItem() {
         super(ThaumcraftMaterials.ARMORMAT_SPECIAL, 4, EntityEquipmentSlot.FEET);
         this.setMaxDamage(MaxCharge);
-        this.setRegistryName(id);
-        this.setTranslationKey("%s.%s".formatted(ThaumaturgeAdditions.MODID, id));
         this.setCreativeTab(CreativeTabs.COMBAT);
     }
 

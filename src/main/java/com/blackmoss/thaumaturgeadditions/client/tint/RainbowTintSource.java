@@ -1,17 +1,18 @@
-//package com.blackmoss.thaumaturgeadditions.client.tint;
-//
-//import net.minecraft.world.item.ItemStack;
-//
-//import java.awt.*;
-//
-//public final class RainbowTintSource {
-//    private static final long CYCLE_MS = 3333L;
-//
-//    public static int tint(ItemStack stack, int tintIndex) {
-//        if (tintIndex != 1) {
-//            return -1;
-//        }
-//        float hue = (System.currentTimeMillis() % CYCLE_MS) / (float) CYCLE_MS;
-//        return Color.HSBtoRGB(hue, 0.8F, 1.0F);
-//    }
-//}
+package com.blackmoss.thaumaturgeadditions.client.tint;
+
+import java.awt.Color;
+
+import net.minecraft.item.ItemStack;
+
+public final class RainbowTintSource {
+    private static final long CycleTicks = 8_000L;
+
+    public static int getColor(ItemStack stack, int tintIndex) {
+        if (tintIndex == 0 || stack == null || stack.isEmpty()) {
+            return -1;
+        }
+        long time = System.currentTimeMillis() + stack.getItem().hashCode() * 37L;
+        float hue = (float) (time % CycleTicks) / CycleTicks;
+        return Color.HSBtoRGB(hue, 1.0F, 1.0F);
+    }
+}
