@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.registry;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.item.RainbowScribingToolsItem;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -19,12 +20,7 @@ public final class TAItems {
 
     public static final VoidTravellerBootsItem VOID_TRAVELLER_BOOTS = new VoidTravellerBootsItem();
 
-    public static final Item RAINBOW_SCRIBING_TOOLS = new Item()
-            .setRegistryName(ThaumaturgeAdditions.MODID, "rainbow_scribing_tools")
-            .setTranslationKey(ThaumaturgeAdditions.MODID + ".rainbow_scribing_tools")
-            .setMaxStackSize(1)
-            .setMaxDamage(100)
-            .setCreativeTab(TACreativeModeTabs.THAUMATURGE_ADDITIONS);
+    public static final RainbowScribingToolsItem RAINBOW_SCRIBING_TOOLS = new RainbowScribingToolsItem();
 
     @SubscribeEvent
     public static void onRegisterItems(RegistryEvent.Register<Item> event) {
