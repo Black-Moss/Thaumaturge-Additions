@@ -25,6 +25,14 @@ public class ThaumaturgeAdditions {
             serverSide = "com.blackmoss.thaumaturgeadditions.proxy.CommonProxy")
     public static IProxy proxy;
 
+    public static String id(String path) {
+        return "%s:%s".formatted(MODID, path);
+    }
+
+    public static ResourceLocation rl(String path) {
+        return new ResourceLocation(MODID, path);
+    }
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
@@ -33,13 +41,5 @@ public class ThaumaturgeAdditions {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         proxy.init(event);
-    }
-
-    public static String id(String path) {
-        return "%s:%s".formatted(MODID, path);
-    }
-
-    public static ResourceLocation rl(String path) {
-        return new ResourceLocation(MODID, path);
     }
 }

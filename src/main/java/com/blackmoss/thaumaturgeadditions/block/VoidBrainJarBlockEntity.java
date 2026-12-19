@@ -20,15 +20,13 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
     private static final int RELEASE_DELAY = 40;
     private static final int EAT_DELAY = 10;
     private static final int BRAIN_SOUND_INTERVAL = 200;
-
+    public float rotation;
+    public float rotationB;
     private int xp;
     private int pendingXp;
     private int releaseDelay;
     private int eatDelay;
     private int soundDelay;
-
-    public float rotation;
-    public float rotationB;
 
     public int getXp() {
         return xp;

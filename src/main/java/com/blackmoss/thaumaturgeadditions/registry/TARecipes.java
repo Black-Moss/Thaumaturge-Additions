@@ -20,15 +20,15 @@ public final class TARecipes {
                         "WARDEDJARS",
                         50,
                         new AspectList().add(Aspect.ENTROPY, 1),
-                new ItemStack(TABlocks.VOID_BRAIN_JAR), new Object[]{new ItemStack(BlocksTC.jarBrain)}));
+                        new ItemStack(TABlocks.VOID_BRAIN_JAR), new Object[]{new ItemStack(BlocksTC.jarBrain)}));
 
         ThaumcraftApi.addInfusionCraftingRecipe(ThaumaturgeAdditions.rl("void_brain_jar_infusion"),
                 new InfusionRecipe("WARDEDJARS", new ItemStack(TABlocks.VOID_BRAIN_JAR), 2,
-                new AspectList()
-                        .add(Aspect.MIND, 25)
-                        .add(Aspect.SENSES, 25)
-                        .add(Aspect.UNDEAD, 25),
+                        new AspectList()
+                                .add(Aspect.MIND, 25)
+                                .add(Aspect.SENSES, 25)
+                                .add(Aspect.UNDEAD, 25),
                         new ItemStack(BlocksTC.jarVoid), ItemsTC.brain, Items.SPIDER_EYE,
-                Items.WATER_BUCKET, Items.SPIDER_EYE));
+                        Items.WATER_BUCKET, Items.SPIDER_EYE));
     }
 }
