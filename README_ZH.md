@@ -9,22 +9,13 @@
 
 [English Guide](README.md)
 
-# Thaumaturge Additions
+# 神秘附加 Cleanroom版
 
-[Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge)的内容扩展模组。
+[Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge)的内容扩展模组，但[TC6](https://www.curseforge.com/minecraft/mc-mods/thaumcraft)版！
 
-添加了会自我修复的虚空旅行者之靴、彩虹笔与墨、虚空缸中之脑、永燃之瓮、核心效果：世界盐、奥术工作台升级等。
+添加了会自我修复的虚空旅行者之靴、彩虹笔与墨、虚空缸中之脑、核心效果：世界盐等。
 
 ## 功能特性
-
-### 奥术工作台升级（旅行者背包 / 精妙背包）
-
-为两个背包模组各提供一对升级，操作方式完全一致：
-
-- **奥术工作台升级**：在背包里装下一整套奥术工作台。3x3 合成格、六系元始水晶槽（气 / 火 / 水 / 地 / 秩序 / 混沌）以及一个法杖槽，布局与原版奥术工作台差不多。消耗的是**你当前所在区块**的灵气。
-- **奥术充能板升级**：把灵气吸取范围从脚下的单个区块扩大到**周围 3x3 区块**，与原版奥术工作台充能器的行为一致。带开关，不想用的时候可以随时关掉，避免动到本地灵气。
-
-需要 **[旅行者背包](https://www.curseforge.com/minecraft/mc-mods/travelers-backpack)** 与/或 **[精妙背包](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks)**。两个背包模组都是各自独立的可选依赖——装其中一个，或者两个都装。
 
 ### 虚空旅行者之靴
 
@@ -43,10 +34,6 @@
 ### 虚空缸中之脑
 
 缸中之脑的虚空版，也就是说满了会清除多出来的部分。
-
-### 永燃之瓮
-
-无尽之瓮的同类装置，只不过产出的是熔岩而非水。可以用各种模组的管道抽取熔岩。注意它比水版本慢得多，且并不免费——每桶熔岩大约消耗 25 点灵气。为安全起见，它被禁用了自动填充附近容器的功能——总不能让滚烫的熔岩四处飞溅。
 
 ### 核心效果：世界盐
 
