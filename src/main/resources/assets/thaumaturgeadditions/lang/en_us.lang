@@ -6,5 +6,11 @@ tc.research.void_traveller_boots.stage_0=I've worn these boots for a while now, 
 tc.research.void_traveller_boots.stage_1=These boots are powered by the Void, and will make your travels even more efficient.<BR>They grant the same boons as a normal pair of Traveller's Boots, but twice as potent! They also repair themselves and hold far more Vis - yet they leave the wearer even more vulnerable to Warp...<BR>By the way, these boots can be dyed!
 
 thaumaturgeadditions.configuration.void_traveller_boots_modifier=Void Traveller Boots Modifier
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.safe_fall_distance_bonus=Safe Fall Distance Bonus
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.step_height_bonus=Step Height Bonus
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.jump_strength_bonus=Jump Strength Bonus
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.ground_acceleration=Ground Acceleration
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.water_acceleration=Water Acceleration
+thaumaturgeadditions.configuration.void_traveller_boots_modifier.air_control_bonus=Air Control Bonus
 thaumaturgeadditions.item.dyed=Dyed
 thaumaturgeadditions.item.color=Color: %s

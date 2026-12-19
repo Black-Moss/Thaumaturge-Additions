@@ -10,9 +10,10 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-public class ClientProxy implements IProxy {
+public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
         Item boots = TAItems.VOID_TRAVELLER_BOOTS;
         ModelLoader.setCustomModelResourceLocation(boots, 0,
                 new ModelResourceLocation(ThaumaturgeAdditions.id("void_traveller_boots"), "inventory"));

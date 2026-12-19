@@ -11,7 +11,8 @@ import org.apache.logging.log4j.Logger;
 @Mod(
         modid = ThaumaturgeAdditions.MODID,
         name = ThaumaturgeAdditions.MOD_NAME,
-        version = ThaumaturgeAdditions.VERSION)
+        version = ThaumaturgeAdditions.VERSION,
+        guiFactory = "com.blackmoss.thaumaturgeadditions.client.gui.ThaumaturgeAdditionsGuiFactory")
 public class ThaumaturgeAdditions {
     public static final String MODID = "thaumaturgeadditions";
     public static final String MOD_NAME = "Thaumaturge Additions";

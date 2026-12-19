@@ -2,6 +2,7 @@ package com.blackmoss.thaumaturgeadditions.item;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.api.item.IDyeableItem;
+import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfig;
 import net.minecraft.block.BlockCauldron;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.util.ITooltipFlag;
@@ -38,14 +39,9 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
     public static final int MaxCharge = 350;
     public static final int VisDiscount = 5;
     public static final float DefaultStepHeight = 0.6F;
-    public static final float StepHeightBonus = 0.8F;
-    public static final double JumpStrengthBonus = 0.42D;
-    public static final float SafeFallDistanceBonus = 6.0F;
     public static final int DefaultColor = 0xFF6A3880;
     private static final int TicksPerSecond = 20;
     private static final int SecondsPerCharge = 60;
-    private static final float GroundSpeed = 0.05F;
-    private static final float WaterSpeed = 0.025F;
     private static final String EnergyTag = "energy";
     private static final Map<Integer, Float> OriginalStepHeight = new HashMap<>();
 
@@ -74,7 +70,7 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
         if (!OriginalStepHeight.containsKey(entityId)) {
             OriginalStepHeight.put(entityId, player.stepHeight);
         }
-        player.stepHeight = DefaultStepHeight + StepHeightBonus;
+        player.stepHeight = DefaultStepHeight + (float) ThaumaturgeAdditionsServerConfig.getStepHeightBonus();
     }
 
     public static void clearStepHeight(EntityPlayer player) {
@@ -121,7 +117,14 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
         if (active) {
             applyStepHeight(player);
             if (player.moveForward > 0.0F) {
-                float speed = player.isInWater() ? WaterSpeed : GroundSpeed;
+                float speed;
+                if (player.isInWater()) {
+                    speed = (float) ThaumaturgeAdditionsServerConfig.getWaterAcceleration();
+                } else if (player.onGround) {
+                    speed = (float) ThaumaturgeAdditionsServerConfig.getGroundAcceleration();
+                } else {
+                    speed = (float) ThaumaturgeAdditionsServerConfig.getAirControlBonus();
+                }
                 player.moveRelative(0.0F, 0.0F, speed, 1.0F);
             }
         } else {

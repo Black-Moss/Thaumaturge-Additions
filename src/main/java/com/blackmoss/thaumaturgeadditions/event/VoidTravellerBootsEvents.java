@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.event;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfig;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -25,7 +26,7 @@ public final class VoidTravellerBootsEvents {
         }
         ItemStack boots = player.inventory.armorInventory.get(3);
         if (boots.getItem() instanceof VoidTravellerBootsItem && RechargeHelper.getCharge(boots) > 0) {
-            entity.motionY += VoidTravellerBootsItem.JumpStrengthBonus;
+            entity.motionY += ThaumaturgeAdditionsServerConfig.getJumpStrengthBonus();
         }
     }
 
@@ -40,7 +41,7 @@ public final class VoidTravellerBootsEvents {
             return;
         }
         float amount = event.getAmount();
-        float reduced = Math.max(0.0F, amount / 2.0F - 1.0F);
+        float reduced = Math.max(0.0F, amount - (float) ThaumaturgeAdditionsServerConfig.getSafeFallDistanceBonus());
         if (reduced < 1.0F) {
             event.setCanceled(true);
         } else {
