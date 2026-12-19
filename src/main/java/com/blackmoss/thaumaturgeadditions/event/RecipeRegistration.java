@@ -13,7 +13,7 @@ public final class RecipeRegistration {
     @SubscribeEvent
     public static void onRegisterRecipes(RegistryEvent.Register<IRecipe> event) {
         VoidTravellerBootsDyeRecipe.INSTANCE.setRegistryName(
-                new ResourceLocation(ThaumaturgeAdditions.MODID, "void_traveller_boots_dye"));
+                new ResourceLocation(ThaumaturgeAdditions.MODID, "void_traveller_boots_dyed"));
         event.getRegistry().register(VoidTravellerBootsDyeRecipe.INSTANCE);
     }
 }

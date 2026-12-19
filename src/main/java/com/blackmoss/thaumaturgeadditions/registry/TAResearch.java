@@ -32,8 +32,7 @@ public final class TAResearch {
                     "FIRSTSTEPS",
                     new AspectList(),
                     ThaumaturgeAdditions.rl("textures/research/cat_thaumaturgeadditions.png"),
-                    new ResourceLocation("thaumcraft", "textures/gui/gui_research_back_6.jpg"),
-                    new ResourceLocation("thaumcraft", "textures/gui/gui_research_back_over.png"));
+                    new ResourceLocation("thaumcraft", "textures/blocks/metal_alchemical.png"));
         }
         for (String file : findResearchFiles()) {
             ThaumcraftApi.registerResearchLocation(ThaumaturgeAdditions.rl(RESEARCH_DIR + file));

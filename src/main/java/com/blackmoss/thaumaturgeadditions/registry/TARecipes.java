@@ -72,6 +72,24 @@ public final class TARecipes {
                         new ItemStack(BlocksTC.jarVoid), ItemsTC.brain, Items.SPIDER_EYE,
                         Items.WATER_BUCKET, Items.SPIDER_EYE));
 
+        ThaumcraftApi.addInfusionCraftingRecipe(ThaumaturgeAdditions.rl("infusion/void_traveller_boots"),
+                new InfusionRecipe("VOIDTRAVELLERBOOTS", new ItemStack(TAItems.VOID_TRAVELLER_BOOTS), 6,
+                        new AspectList()
+                                .add(Aspect.METAL, 25)
+                                .add(Aspect.WATER, 25)
+                                .add(Aspect.VOID, 30)
+                                .add(Aspect.CRAFT, 25)
+                                .add(Aspect.ELDRITCH, 25)
+                                .add(Aspect.FLIGHT, 50)
+                                .add(Aspect.MOTION, 50),
+                        new ItemStack(ItemsTC.voidBoots),
+                        new ItemStack(ItemsTC.travellerBoots),
+                        "plateVoid",
+                        "plateVoid",
+                        new ItemStack(ItemsTC.salisMundus),
+                        new ItemStack(ItemsTC.fabric),
+                        "leather"));
+
         ResourceLocation rainbowId = ThaumaturgeAdditions.rl("infusion/rainbow_scribing_tools");
         ThaumcraftApi.addInfusionCraftingRecipe(rainbowId,
                 new InfusionRecipe("RAINBOWSCRIBINGTOOLS", new ItemStack(TAItems.RAINBOW_SCRIBING_TOOLS), 2,
