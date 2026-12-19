@@ -46,26 +46,6 @@ research.thaumaturgeadditions.salis_mundus_focus.stage_0=Although Salis Mundus i
 research.thaumaturgeadditions.salis_mundus_focus.stage_1=A focus version of the magical dust. Triggers transmutations on certain blocks without consuming Salis Mundus.<BR>Nothing more to it than that.
 research.thaumaturgeadditions.salis_mundus_focus.title=Focus Effect: Salis Mundus
 
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.meme=Sophisticated Craftsman Pro
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.stage_0=The aura in many places on the road is simply not enough, I should pack the charger in my backpack.
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.stage_1=This backpack upgrade allows Arcane Workbench Upgrade draw vis from the surrounding 3x3 chunks.
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.title=Sophisticated Backpack Arcane Charger Upgrade
-
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.meme=Sophisticated Craftsman
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.stage_0=Since you can already craft inside a backpack, who wouldn't want to craft with vis inside a backpack too?
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.stage_1=This backpack upgrade consumes the aura of the chunk to craft arcane recipes anytime, anywhere, just like an Arcane Workbench!
-research.thaumaturgeadditions.sophisticatedbackpacks_arcane_workbench_upgrade.title=Sophisticated Backpack Arcane Workbench Upgrade
-
-research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.meme=Traveler's Craftsman Pro
-research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.stage_0=The aura in many places on the road is simply not enough, I should pack the charger in my backpack.
-research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.stage_1=This backpack upgrade allows Arcane Workbench Upgrade draw vis from the surrounding 3x3 chunks.
-research.thaumaturgeadditions.travelersbackpack_arcane_charger_upgrade.title=Traveler's Backpack Arcane Charger Upgrade
-
-research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.meme=Traveler's Craftsman
-research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.stage_0=Since you can already craft inside a backpack, who wouldn't want to craft with vis inside a backpack too?
-research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.stage_1=This backpack upgrade consumes the aura of the chunk to craft arcane recipes anytime, anywhere, just like an Arcane Workbench!
-research.thaumaturgeadditions.travelersbackpack_arcane_workbench_upgrade.title=Traveler's Backpack Arcane Workbench Upgrade
-
 research.thaumaturgeadditions.void_traveller_boots.meme=Walking on thin void
 research.thaumaturgeadditions.void_traveller_boots.stage_0=I've worn these boots for a while now, and I'm really tired of having to re-craft them every time they break. Since the Void Metal can repair itself, why not combine the two?
 research.thaumaturgeadditions.void_traveller_boots.stage_1=These boots are powered by the Void, and will make your travels even more efficient.<BR>They grant the same boons as a normal pair of Traveller's Boots, but twice as potent! They also repair themselves and hold far more Vis - yet they leave the wearer even more vulnerable to Warp...<BR>By the way, these boots can be dyed!
