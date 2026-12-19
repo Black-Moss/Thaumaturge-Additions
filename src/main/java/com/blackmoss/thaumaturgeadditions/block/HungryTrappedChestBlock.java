@@ -29,7 +29,7 @@ import net.minecraft.world.ILockableContainer;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import thaumcraft.common.config.ConfigItems;
+import com.blackmoss.thaumaturgeadditions.registry.TACreativeModeTabs;
 
 public class HungryTrappedChestBlock extends BlockContainer {
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
@@ -40,7 +40,7 @@ public class HungryTrappedChestBlock extends BlockContainer {
         super(Material.WOOD);
         this.setRegistryName(ThaumaturgeAdditions.MODID, "hungry_trapped_chest");
         this.setTranslationKey(ThaumaturgeAdditions.MODID + ".hungry_trapped_chest");
-        this.setCreativeTab(ConfigItems.TABTC);
+        this.setCreativeTab(TACreativeModeTabs.THAUMATURGE_ADDITIONS);
         this.setSoundType(SoundType.WOOD);
         this.setHardness(2.5F);
         this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));

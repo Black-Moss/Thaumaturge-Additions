@@ -1,9 +1,16 @@
 item.thaumaturgeadditions.void_traveller_boots.name=Void Traveller's Boots
 item.thaumaturgeadditions.rainbow_scribing_tools.name=Rainbow Scribing Tools
+
 tile.thaumaturgeadditions.void_brain_jar.name=Void Brain in a Jar
 tile.thaumaturgeadditions.hungry_trapped_chest.name=Trapped Hungry Chest
+
 gui.thaumaturgeadditions.large_hungry_trapped_chest.title=Large Hungry Trapped Chest
 gui.thaumaturgeadditions.large_hungry_chest.title=Large Hungry Chest
+
+focus.thaumaturgeadditions.salis_mundus.name=Salis Mundus
+focus.thaumaturgeadditions.salis_mundus.text=A focus version of the magical dust. Triggers transmutations on certain blocks without consuming Salis Mundus.
+
+item_group.thaumaturgeadditions=Thaumaturge Additions
 
 
 tc.research.void_traveller_boots.title=Void Traveller's Boots
@@ -63,6 +70,3 @@ research.thaumaturgeadditions.void_traveller_boots.meme=Walking on thin void
 research.thaumaturgeadditions.void_traveller_boots.stage_0=I've worn these boots for a while now, and I'm really tired of having to re-craft them every time they break. Since the Void Metal can repair itself, why not combine the two?
 research.thaumaturgeadditions.void_traveller_boots.stage_1=These boots are powered by the Void, and will make your travels even more efficient.<BR>They grant the same boons as a normal pair of Traveller's Boots, but twice as potent! They also repair themselves and hold far more Vis - yet they leave the wearer even more vulnerable to Warp...<BR>By the way, these boots can be dyed!
 research.thaumaturgeadditions.void_traveller_boots.title=Void Traveller's Boots
-
-focus.thaumaturgeadditions.salis_mundus.name=Salis Mundus
-focus.thaumaturgeadditions.salis_mundus.text=A focus version of the magical dust. Triggers transmutations on certain blocks without consuming Salis Mundus.

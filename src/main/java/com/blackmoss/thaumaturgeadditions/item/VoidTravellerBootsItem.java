@@ -3,10 +3,10 @@ package com.blackmoss.thaumaturgeadditions.item;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.api.item.IDyeableItem;
 import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfig;
+import com.blackmoss.thaumaturgeadditions.registry.TACreativeModeTabs;
 import net.minecraft.block.BlockCauldron;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -48,7 +48,9 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
     public VoidTravellerBootsItem() {
         super(ThaumcraftMaterials.ARMORMAT_SPECIAL, 4, EntityEquipmentSlot.FEET);
         this.setMaxDamage(MaxCharge);
-        this.setCreativeTab(CreativeTabs.COMBAT);
+        this.setRegistryName("void_traveller_boots");
+        this.setTranslationKey(ThaumaturgeAdditions.MODID + ".void_traveller_boots");
+        this.setCreativeTab(TACreativeModeTabs.THAUMATURGE_ADDITIONS);
     }
 
     public static boolean isActive(EntityPlayer player, ItemStack stack) {

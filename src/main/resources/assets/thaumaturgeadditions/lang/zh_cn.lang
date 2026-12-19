@@ -1,9 +1,16 @@
 item.thaumaturgeadditions.void_traveller_boots.name=虚空旅行者之靴
 item.thaumaturgeadditions.rainbow_scribing_tools.name=彩虹笔与墨
+
 tile.thaumaturgeadditions.void_brain_jar.name=虚空缸中之脑
 tile.thaumaturgeadditions.hungry_trapped_chest.name=饕餮陷阱箱
+
 gui.thaumaturgeadditions.large_hungry_trapped_chest.title=大型饕餮陷阱箱
 gui.thaumaturgeadditions.large_hungry_chest.title=大型饕餮箱
+
+focus.thaumaturgeadditions.salis_mundus.name=世界盐
+focus.thaumaturgeadditions.salis_mundus.text=世界盐的核心版，施加于特定方块时可触发转化，且不消耗世界盐。
+
+item_group.thaumaturgeadditions=神秘附加
 
 
 tc.research.void_traveller_boots.title=虚空旅行者之靴
@@ -63,6 +70,3 @@ research.thaumaturgeadditions.void_traveller_boots.meme=如履薄冰
 research.thaumaturgeadditions.void_traveller_boots.stage_0=我脚上的这双旅行者之靴已经换了一遍又一遍，我实在是受够每次坏掉都要重新合成了！既然虚空金属可以自我修复，何不将二者合二为一？
 research.thaumaturgeadditions.void_traveller_boots.stage_1=这双富含虚空力量的靴子能让旅途变得更上一层楼，物理上的。<BR>属性较普通的旅行者之靴直接翻了一倍！而且还会自我修复，可储存的灵气也更多了，不过扭曲还是不可避免的…<BR>顺带一提，这款靴子支持染色！
 research.thaumaturgeadditions.void_traveller_boots.title=虚空旅行者之靴
-
-focus.thaumaturgeadditions.salis_mundus.name=世界盐
-focus.thaumaturgeadditions.salis_mundus.text=世界盐的核心版，施加于特定方块时可触发转化，且不消耗世界盐。

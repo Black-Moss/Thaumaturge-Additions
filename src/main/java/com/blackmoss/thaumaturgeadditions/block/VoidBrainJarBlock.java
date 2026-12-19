@@ -17,7 +17,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import thaumcraft.common.config.ConfigItems;
+import com.blackmoss.thaumaturgeadditions.registry.TACreativeModeTabs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +33,7 @@ public final class VoidBrainJarBlock extends BlockContainer {
         super(Material.GLASS);
         setRegistryName(ThaumaturgeAdditions.MODID, "void_brain_jar");
         setTranslationKey(ThaumaturgeAdditions.MODID + ".void_brain_jar");
-        setCreativeTab(ConfigItems.TABTC);
+        setCreativeTab(TACreativeModeTabs.THAUMATURGE_ADDITIONS);
         setSoundType(SoundType.GLASS);
         setHardness(0.5F);
         setLightLevel(0.5F);
