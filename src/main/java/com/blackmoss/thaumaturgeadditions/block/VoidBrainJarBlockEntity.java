@@ -20,6 +20,8 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
     private static final int RELEASE_DELAY = 40;
     private static final int EAT_DELAY = 10;
     private static final int BRAIN_SOUND_INTERVAL = 200;
+    private static final int MAX_RELEASE_ORBS = 20;
+    private static final int ORB_SCAN_INTERVAL = 4;
     public float rotation;
     public float rotationB;
     private int xp;
@@ -27,6 +29,10 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
     private int releaseDelay;
     private int eatDelay;
     private int soundDelay;
+    private int orbScanDelay;
+    private boolean nearbyOrb;
+    private boolean syncQueued;
+    private AxisAlignedBB collectBox;
 
     public int getXp() {
         return xp;
@@ -35,7 +41,7 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
     public void setXp(int xp) {
         this.xp = Math.clamp(xp, 0, MAX_XP);
         markDirty();
-        sync();
+        queueSync();
     }
 
     public void requestRelease(EntityPlayer player) {
@@ -47,7 +53,7 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
             xp = 0;
             releaseDelay = RELEASE_DELAY;
             markDirty();
-            sync();
+            queueSync();
         } else {
             return;
         }
@@ -65,14 +71,18 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
         if (world == null || world.isRemote) {
             return;
         }
-        for (int i = 0; i < amount; i++) {
+        int orbCount = Math.min(amount, MAX_RELEASE_ORBS);
+        int baseValue = amount / orbCount;
+        int extra = amount % orbCount;
+        for (int i = 0; i < orbCount; i++) {
+            int value = baseValue + (i < extra ? 1 : 0);
             EntityXPOrb orb = new EntityXPOrb(world,
                     pos.getX() + 0.5D, pos.getY() + 0.5D,
-                    pos.getZ() + 0.5D, 1);
+                    pos.getZ() + 0.5D, value);
             world.spawnEntity(orb);
         }
         markDirty();
-        sync();
+        queueSync();
     }
 
     @Override
@@ -112,8 +122,11 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
         if (eatDelay > 0) {
             eatDelay--;
         }
-        if (xp < MAX_XP) {
-            collectClosestOrb();
+        if (xp < MAX_XP && (nearbyOrb || --orbScanDelay <= 0)) {
+            nearbyOrb = collectClosestOrb();
+            if (!nearbyOrb) {
+                orbScanDelay = ORB_SCAN_INTERVAL;
+            }
         }
         if (++soundDelay >= BRAIN_SOUND_INTERVAL) {
             soundDelay = 0;
@@ -122,11 +135,14 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
                         0.7F + world.rand.nextFloat() * 0.3F);
             }
         }
+        flushSync();
     }
 
-    private void collectClosestOrb() {
-        List<EntityXPOrb> orbs = world.getEntitiesWithinAABB(EntityXPOrb.class,
-                new AxisAlignedBB(pos).grow(ATTRACT_RANGE, ATTRACT_RANGE, ATTRACT_RANGE));
+    private boolean collectClosestOrb() {
+        if (collectBox == null) {
+            collectBox = new AxisAlignedBB(pos).grow(ATTRACT_RANGE, ATTRACT_RANGE, ATTRACT_RANGE);
+        }
+        List<EntityXPOrb> orbs = world.getEntitiesWithinAABB(EntityXPOrb.class, collectBox);
         EntityXPOrb closest = null;
         double closestDistance = Double.MAX_VALUE;
         for (EntityXPOrb orb : orbs) {
@@ -140,7 +156,7 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
             }
         }
         if (closest == null) {
-            return;
+            return false;
         }
         if (closestDistance <= COLLECT_RANGE * COLLECT_RANGE) {
             int value = closest.xpValue;
@@ -149,7 +165,7 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
                 closest.setDead();
                 eatDelay = EAT_DELAY;
                 markDirty();
-                sync();
+                queueSync();
             }
         } else if (closestDistance < ATTRACT_RANGE * ATTRACT_RANGE) {
             double strength = (1.0D - closestDistance / (ATTRACT_RANGE * ATTRACT_RANGE)) * 0.05D;
@@ -157,9 +173,20 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
             closest.motionY += (pos.getY() + 0.5D - closest.posY) * strength;
             closest.motionZ += (pos.getZ() + 0.5D - closest.posZ) * strength;
         }
+        return true;
     }
 
-    private void sync() {
+    private void queueSync() {
+        if (world != null && !world.isRemote) {
+            syncQueued = true;
+        }
+    }
+
+    private void flushSync() {
+        if (!syncQueued) {
+            return;
+        }
+        syncQueued = false;
         if (world != null && !world.isRemote) {
             IBlockState state = world.getBlockState(pos);
             world.notifyBlockUpdate(pos, state, state, 3);
@@ -169,11 +196,15 @@ public final class VoidBrainJarBlockEntity extends TileEntity implements ITickab
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);
-        xp = compound.getInteger("xp");
-        pendingXp = compound.getInteger("pendingXp");
-        releaseDelay = compound.getInteger("releaseDelay");
-        rotation = compound.getFloat("rotation");
-        rotationB = compound.getFloat("rotationB");
+        xp = Math.clamp(compound.getInteger("xp"), 0, MAX_XP);
+        pendingXp = Math.clamp(compound.getInteger("pendingXp"), 0, MAX_XP);
+        releaseDelay = Math.clamp(compound.getInteger("releaseDelay"), 0, RELEASE_DELAY);
+        if (compound.hasKey("rotation")) {
+            rotation = compound.getFloat("rotation");
+        }
+        if (compound.hasKey("rotationB")) {
+            rotationB = compound.getFloat("rotationB");
+        }
     }
 
     @Override

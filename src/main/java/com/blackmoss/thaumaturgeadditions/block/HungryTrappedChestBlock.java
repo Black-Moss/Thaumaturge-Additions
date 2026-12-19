@@ -35,26 +35,6 @@ public class HungryTrappedChestBlock extends BlockContainer {
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
     public static final String CHEST_TITLE_KEY = "tile.thaumaturgeadditions.hungry_trapped_chest.name";
     public static final String LARGE_CHEST_TITLE_KEY = "gui.thaumaturgeadditions.large_hungry_trapped_chest.title";
-    protected static final AxisAlignedBB NORTH_CHEST_AABB = new AxisAlignedBB(
-            0.0625D, 0.0D,
-            0.0D, 0.9375D,
-            0.875D, 0.9375D);
-    protected static final AxisAlignedBB SOUTH_CHEST_AABB = new AxisAlignedBB(
-            0.0625D, 0.0D,
-            0.0625D, 0.9375D,
-            0.875D, 1.0D);
-    protected static final AxisAlignedBB WEST_CHEST_AABB = new AxisAlignedBB(
-            0.0D, 0.0D,
-            0.0625D, 0.9375D,
-            0.875D, 0.9375D);
-    protected static final AxisAlignedBB EAST_CHEST_AABB = new AxisAlignedBB(
-            0.0625D, 0.0D,
-            0.0625D, 1.0D,
-            0.875D, 0.9375D);
-    protected static final AxisAlignedBB NOT_CONNECTED_AABB = new AxisAlignedBB(
-            0.0625D, 0.0D,
-            0.0625D, 0.9375D,
-            0.875D, 0.9375D);
 
     public HungryTrappedChestBlock() {
         super(Material.WOOD);
@@ -89,15 +69,7 @@ public class HungryTrappedChestBlock extends BlockContainer {
 
     @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
-        if (source.getBlockState(pos.north()).getBlock() == this) {
-            return NORTH_CHEST_AABB;
-        } else if (source.getBlockState(pos.south()).getBlock() == this) {
-            return SOUTH_CHEST_AABB;
-        } else if (source.getBlockState(pos.west()).getBlock() == this) {
-            return WEST_CHEST_AABB;
-        } else {
-            return source.getBlockState(pos.east()).getBlock() == this ? EAST_CHEST_AABB : NOT_CONNECTED_AABB;
-        }
+        return HungryChestDoubleHelper.getBoundingBox(source, pos, block -> block == this);
     }
 
     @Override
@@ -232,82 +204,14 @@ public class HungryTrappedChestBlock extends BlockContainer {
         return state;
     }
 
-    public IBlockState correctFacing(World worldIn, BlockPos pos, IBlockState state) {
-        EnumFacing enumfacing = null;
-        for (EnumFacing enumfacing1 : EnumFacing.HORIZONTALS) {
-            IBlockState iblockstate = worldIn.getBlockState(pos.offset(enumfacing1));
-            if (iblockstate.getBlock() == this) {
-                return state;
-            }
-            if (iblockstate.isFullBlock()) {
-                if (enumfacing != null) {
-                    enumfacing = null;
-                    break;
-                }
-                enumfacing = enumfacing1;
-            }
-        }
-
-        if (enumfacing != null) {
-            return state.withProperty(FACING, enumfacing.getOpposite());
-        }
-        EnumFacing enumfacing2 = state.getValue(FACING);
-        if (worldIn.getBlockState(pos.offset(enumfacing2)).isFullBlock()) {
-            enumfacing2 = enumfacing2.getOpposite();
-        }
-        if (worldIn.getBlockState(pos.offset(enumfacing2)).isFullBlock()) {
-            enumfacing2 = enumfacing2.rotateY();
-        }
-        if (worldIn.getBlockState(pos.offset(enumfacing2)).isFullBlock()) {
-            enumfacing2 = enumfacing2.getOpposite();
-        }
-        return state.withProperty(FACING, enumfacing2);
-    }
-
     @Override
     public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
-        int i = 0;
-        BlockPos blockpos = pos.west();
-        BlockPos blockpos1 = pos.east();
-        BlockPos blockpos2 = pos.north();
-        BlockPos blockpos3 = pos.south();
-        if (worldIn.getBlockState(blockpos).getBlock() == this) {
-            if (this.isDoubleChest(worldIn, blockpos)) {
-                return false;
-            }
-            ++i;
-        }
-        if (worldIn.getBlockState(blockpos1).getBlock() == this) {
-            if (this.isDoubleChest(worldIn, blockpos1)) {
-                return false;
-            }
-            ++i;
-        }
-        if (worldIn.getBlockState(blockpos2).getBlock() == this) {
-            if (this.isDoubleChest(worldIn, blockpos2)) {
-                return false;
-            }
-            ++i;
-        }
-        if (worldIn.getBlockState(blockpos3).getBlock() == this) {
-            if (this.isDoubleChest(worldIn, blockpos3)) {
-                return false;
-            }
-            ++i;
-        }
-        return i <= 1;
+        return HungryChestDoubleHelper.canPlaceAt(worldIn, pos, block -> block == this);
     }
 
     private boolean isDoubleChest(World worldIn, BlockPos pos) {
-        if (worldIn.getBlockState(pos).getBlock() != this) {
-            return false;
-        }
-        for (EnumFacing enumfacing : EnumFacing.HORIZONTALS) {
-            if (worldIn.getBlockState(pos.offset(enumfacing)).getBlock() == this) {
-                return true;
-            }
-        }
-        return false;
+        return worldIn.getBlockState(pos).getBlock() == this
+                && HungryChestDoubleHelper.isDouble(worldIn, pos, block -> block == this);
     }
 
     @Override
@@ -371,12 +275,11 @@ public class HungryTrappedChestBlock extends BlockContainer {
                 TileEntity tileentity1 = worldIn.getTileEntity(blockpos);
                 if (tileentity1 instanceof TileEntityChest) {
                     if (enumfacing != EnumFacing.WEST && enumfacing != EnumFacing.NORTH) {
-                        container = new InventoryLargeChest(LARGE_CHEST_TITLE_KEY, container,
+                        return new InventoryLargeChest(LARGE_CHEST_TITLE_KEY, container,
                                 (TileEntityChest) tileentity1);
-                    } else {
-                        container = new InventoryLargeChest(LARGE_CHEST_TITLE_KEY, (TileEntityChest) tileentity1,
-                                container);
                     }
+                    return new InventoryLargeChest(LARGE_CHEST_TITLE_KEY, (TileEntityChest) tileentity1,
+                            container);
                 }
             }
         }

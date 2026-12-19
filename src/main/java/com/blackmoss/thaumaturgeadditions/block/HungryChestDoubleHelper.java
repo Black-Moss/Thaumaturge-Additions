@@ -21,6 +21,7 @@ import thaumcraft.common.tiles.devices.TileHungryChest;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public final class HungryChestDoubleHelper {
     public static final String LARGE_CHEST_TITLE_KEY = "gui.thaumaturgeadditions.large_hungry_chest.title";
@@ -52,16 +53,20 @@ public final class HungryChestDoubleHelper {
             0.875D, 0.9375D);
 
     public static boolean canPlaceAt(World worldIn, BlockPos pos) {
+        return canPlaceAt(worldIn, pos, block -> block instanceof BlockHungryChest);
+    }
+
+    public static boolean canPlaceAt(World worldIn, BlockPos pos, Predicate<Block> matches) {
         if (!worldIn.getBlockState(pos).getBlock().isReplaceable(worldIn, pos)) {
             return false;
         }
         int adjacent = 0;
         for (EnumFacing facing : HORIZONTALS) {
             BlockPos neighborPos = pos.offset(facing);
-            if (!(worldIn.getBlockState(neighborPos).getBlock() instanceof BlockHungryChest)) {
+            if (!matches.test(worldIn.getBlockState(neighborPos).getBlock())) {
                 continue;
             }
-            if (isDouble(worldIn, neighborPos)) {
+            if (isDouble(worldIn, neighborPos, matches)) {
                 return false;
             }
             adjacent++;
@@ -70,8 +75,12 @@ public final class HungryChestDoubleHelper {
     }
 
     public static boolean isDouble(IBlockAccess worldIn, BlockPos pos) {
+        return isDouble(worldIn, pos, block -> block instanceof BlockHungryChest);
+    }
+
+    public static boolean isDouble(IBlockAccess worldIn, BlockPos pos, Predicate<Block> matches) {
         for (EnumFacing facing : HORIZONTALS) {
-            if (worldIn.getBlockState(pos.offset(facing)).getBlock() instanceof BlockHungryChest) {
+            if (matches.test(worldIn.getBlockState(pos.offset(facing)).getBlock())) {
                 return true;
             }
         }
@@ -79,7 +88,11 @@ public final class HungryChestDoubleHelper {
     }
 
     public static void onBlockPlacedBy(
-            World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+            World worldIn,
+            BlockPos pos,
+            IBlockState state,
+            EntityLivingBase placer,
+            ItemStack stack) {
         EnumFacing placedFacing = placer != null ? placer.getHorizontalFacing().getOpposite() : EnumFacing.NORTH;
         List<BlockPos> neighbors = new ArrayList<>();
         for (EnumFacing facing : HORIZONTALS) {
@@ -103,7 +116,6 @@ public final class HungryChestDoubleHelper {
             neighborState = neighborState.withProperty(BlockHungryChest.FACING, pairedFacing);
             worldIn.setBlockState(neighborPos, neighborState, 3);
             worldIn.setBlockState(pos, state, 3);
-            resetChestCache(worldIn, neighborPos);
         } else {
             state = state.withProperty(BlockHungryChest.FACING, placedFacing);
             worldIn.setBlockState(pos, state, 3);
@@ -146,16 +158,20 @@ public final class HungryChestDoubleHelper {
     }
 
     public static AxisAlignedBB getBoundingBox(IBlockAccess worldIn, BlockPos pos) {
-        if (worldIn.getBlockState(pos.north()).getBlock() instanceof BlockHungryChest) {
+        return getBoundingBox(worldIn, pos, block -> block instanceof BlockHungryChest);
+    }
+
+    public static AxisAlignedBB getBoundingBox(IBlockAccess worldIn, BlockPos pos, Predicate<Block> matches) {
+        if (matches.test(worldIn.getBlockState(pos.north()).getBlock())) {
             return NORTH_CHEST_AABB;
         }
-        if (worldIn.getBlockState(pos.south()).getBlock() instanceof BlockHungryChest) {
+        if (matches.test(worldIn.getBlockState(pos.south()).getBlock())) {
             return SOUTH_CHEST_AABB;
         }
-        if (worldIn.getBlockState(pos.west()).getBlock() instanceof BlockHungryChest) {
+        if (matches.test(worldIn.getBlockState(pos.west()).getBlock())) {
             return WEST_CHEST_AABB;
         }
-        if (worldIn.getBlockState(pos.east()).getBlock() instanceof BlockHungryChest) {
+        if (matches.test(worldIn.getBlockState(pos.east()).getBlock())) {
             return EAST_CHEST_AABB;
         }
         return NOT_CONNECTED_AABB;

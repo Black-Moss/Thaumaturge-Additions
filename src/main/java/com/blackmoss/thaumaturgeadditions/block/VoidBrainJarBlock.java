@@ -67,11 +67,6 @@ public final class VoidBrainJarBlock extends BlockContainer {
     }
 
     @Override
-    public AxisAlignedBB getSelectedBoundingBox(IBlockState state, World world, BlockPos pos) {
-        return SHAPE;
-    }
-
-    @Override
     public TileEntity createNewTileEntity(World world, int meta) {
         return new VoidBrainJarBlockEntity();
     }

@@ -25,6 +25,7 @@ public class HungryTrappedChestBlockEntity extends TileEntityChest {
     public int pulseStrength;
     public int pulseTicks;
     public int lidCloseTimer;
+    private AxisAlignedBB swallowBox;
 
     public HungryTrappedChestBlockEntity() {
         super(BlockChest.Type.TRAP);
@@ -69,8 +70,10 @@ public class HungryTrappedChestBlockEntity extends TileEntityChest {
         }
         boolean swallowed = false;
         int pulse = 0;
-        AxisAlignedBB swallowBox = new AxisAlignedBB(pos.getX() - 0.1D, pos.getY(), pos.getZ() - 0.1D,
-                pos.getX() + 1.1D, pos.getY() + 1.3D, pos.getZ() + 1.1D);
+        if (swallowBox == null) {
+            swallowBox = new AxisAlignedBB(pos.getX() - 0.1D, pos.getY(), pos.getZ() - 0.1D,
+                    pos.getX() + 1.1D, pos.getY() + 1.3D, pos.getZ() + 1.1D);
+        }
         for (EntityItem item : this.world.getEntitiesWithinAABB(EntityItem.class, swallowBox)) {
             if (item.isDead || item.getItem().isEmpty()) {
                 continue;
@@ -123,7 +126,7 @@ public class HungryTrappedChestBlockEntity extends TileEntityChest {
             return 0;
         }
         float fraction = Math.min(1.0F, (float) accepted / (float) limit);
-        return MathHelper.clamp((int) Math.floor(fraction * 15.0F), 0, 15);
+        return MathHelper.clamp((int) Math.floor(fraction * 15.0F), 1, 15);
     }
 
     private void notifyRedstone(World world, BlockPos pos, Block block) {

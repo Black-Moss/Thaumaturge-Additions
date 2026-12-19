@@ -32,8 +32,8 @@ import thaumcraft.api.items.IRechargable;
 import thaumcraft.api.items.IVisDiscountGear;
 import thaumcraft.api.items.RechargeHelper;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, IVisDiscountGear, IDyeableItem {
     public static final int MaxCharge = 350;
@@ -43,7 +43,7 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
     private static final int TicksPerSecond = 20;
     private static final int SecondsPerCharge = 60;
     private static final String EnergyTag = "energy";
-    private static final Map<Integer, Float> OriginalStepHeight = new HashMap<>();
+    private static final Map<EntityPlayer, Float> OriginalStepHeight = new WeakHashMap<>();
 
     public VoidTravellerBootsItem() {
         super(ThaumcraftMaterials.ARMORMAT_SPECIAL, 4, EntityEquipmentSlot.FEET);
@@ -64,10 +64,7 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
         if (player == null) {
             return;
         }
-        int entityId = player.getEntityId();
-        if (!OriginalStepHeight.containsKey(entityId)) {
-            OriginalStepHeight.put(entityId, player.stepHeight);
-        }
+        OriginalStepHeight.putIfAbsent(player, player.stepHeight);
         player.stepHeight = DefaultStepHeight + (float) ThaumaturgeAdditionsServerConfig.getStepHeightBonus();
     }
 
@@ -75,7 +72,7 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
         if (player == null) {
             return;
         }
-        Float original = OriginalStepHeight.remove(player.getEntityId());
+        Float original = OriginalStepHeight.remove(player);
         if (original != null) {
             player.stepHeight = original;
         }
@@ -86,12 +83,11 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
         if (world == null || player == null || stack == null) {
             return;
         }
-        if (stack.getTagCompound() != null && (!stack.hasTagCompound() || !stack.getTagCompound().hasKey("tc.charge"))) {
-            NBTTagCompound tag = stack.getTagCompound();
-            if (tag == null) {
-                tag = new NBTTagCompound();
-                stack.setTagCompound(tag);
-            }
+        if (!stack.hasTagCompound()) {
+            stack.setTagCompound(new NBTTagCompound());
+        }
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag != null && !tag.hasKey("tc.charge")) {
             tag.setInteger("tc.charge", MaxCharge);
         }
         boolean charged = RechargeHelper.getCharge(stack) > 0;
@@ -175,17 +171,14 @@ public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, I
 
     @Override
     public int getDyedColor(ItemStack stack) {
-        if (stack == null) {
+        if (stack == null || !stack.hasTagCompound()) {
             return DefaultColor;
         }
-        if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new NBTTagCompound());
-        }
         NBTTagCompound tag = stack.getTagCompound();
-        if (tag != null && !tag.hasKey("color", NBT.TAG_INT)) {
-            tag.setInteger("color", DefaultColor);
+        if (tag != null && tag.hasKey("color", NBT.TAG_INT)) {
+            return tag.getInteger("color");
         }
-        return tag != null ? tag.getInteger("color") : DefaultColor;
+        return DefaultColor;
     }
 
     @Override

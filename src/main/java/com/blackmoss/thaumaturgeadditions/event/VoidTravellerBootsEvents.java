@@ -24,7 +24,7 @@ public final class VoidTravellerBootsEvents {
         if (!(entity instanceof EntityPlayer player)) {
             return;
         }
-        ItemStack boots = player.inventory.armorInventory.get(3);
+        ItemStack boots = player.getItemStackFromSlot(EntityEquipmentSlot.FEET);
         if (boots.getItem() instanceof VoidTravellerBootsItem && RechargeHelper.getCharge(boots) > 0) {
             entity.motionY += ThaumaturgeAdditionsServerConfig.getJumpStrengthBonus();
         }
@@ -36,7 +36,7 @@ public final class VoidTravellerBootsEvents {
         if (!(entity instanceof EntityPlayer player) || event.getSource() != DamageSource.FALL) {
             return;
         }
-        ItemStack boots = player.inventory.armorInventory.get(3);
+        ItemStack boots = player.getItemStackFromSlot(EntityEquipmentSlot.FEET);
         if (!(boots.getItem() instanceof VoidTravellerBootsItem)) {
             return;
         }

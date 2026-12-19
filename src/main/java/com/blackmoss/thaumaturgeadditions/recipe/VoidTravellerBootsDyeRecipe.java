@@ -2,6 +2,7 @@ package com.blackmoss.thaumaturgeadditions.recipe;
 
 import com.blackmoss.thaumaturgeadditions.api.item.IDyeableItem;
 import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.RecipesArmorDyes;
 import net.minecraft.world.World;
@@ -70,19 +71,23 @@ public final class VoidTravellerBootsDyeRecipe extends RecipesArmorDyes {
         };
         float max = Math.max(components[0], Math.max(components[1], components[2]));
         for (ItemStack dye : dyes) {
-            float[] dyeColor = DyeUtils.colorFromStack(dye).get().getColorComponentValues();
+            EnumDyeColor dyeColorEnum = DyeUtils.colorFromStack(dye).orElse(null);
+            if (dyeColorEnum == null) {
+                continue;
+            }
+            float[] dyeColor = dyeColorEnum.getColorComponentValues();
             components[0] += dyeColor[0];
             components[1] += dyeColor[1];
             components[2] += dyeColor[2];
             max += Math.max(dyeColor[0], Math.max(dyeColor[1], dyeColor[2]));
         }
         int divisor = dyes.size() + 1;
+        float avgMax = max / divisor;
         components[0] /= divisor;
         components[1] /= divisor;
         components[2] /= divisor;
-        max /= divisor;
-        float currentMax = max;
-        float gain = currentMax > 0.0F ? max / currentMax : 1.0F;
+        float currentMax = Math.max(components[0], Math.max(components[1], components[2]));
+        float gain = currentMax > 0.0F ? avgMax / currentMax : 1.0F;
         components[0] *= gain;
         components[1] *= gain;
         components[2] *= gain;
