@@ -1,0 +1,8 @@
+item.thaumaturgeadditions.void_traveller_boots.name=Void Traveller's Boots
+
+tc.research.void_traveller_boots.title=Void Traveller's Boots
+tc.research.void_traveller_boots.meme=Walking on thin void
+tc.research.void_traveller_boots.stage_0=I've worn these boots for a while now, and I'm really tired of having to re-craft them every time they break. Since the Void Metal can repair itself, why not combine the two?
+tc.research.void_traveller_boots.stage_1=These boots are powered by the Void, and will make your travels even more efficient.<BR>They grant the same boons as a normal pair of Traveller's Boots, but twice as potent! They also repair themselves and hold far more Vis - yet they leave the wearer even more vulnerable to Warp...<BR>By the way, these boots can be dyed!
+
+thaumaturgeadditions.configuration.void_traveller_boots_modifier=Void Traveller Boots Modifier

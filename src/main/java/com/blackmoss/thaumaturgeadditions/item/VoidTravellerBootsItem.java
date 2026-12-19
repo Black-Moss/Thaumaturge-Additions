@@ -1,180 +1,152 @@
-//package com.blackmoss.thaumaturgeadditions.item;
-//
-//import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
-//import com.blackmoss.thaumaturgeadditions.config.ThaumaturgeAdditionsServerConfig;
-//import com.blackmoss.thaumaturgeadditions.registry.TAMaterials;
-//import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
-//import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
-//import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
-//import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
-//import com.leclowndu93150.thaumaturge.content.equipment.VoidGearItem;
-//import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
-//import net.minecraft.core.Holder;
-//import net.minecraft.resources.ResourceLocation;
-//import net.minecraft.server.level.ServerPlayer;
-//import net.minecraft.world.entity.Entity;
-//import net.minecraft.world.entity.EquipmentSlot;
-//import net.minecraft.world.entity.EquipmentSlotGroup;
-//import net.minecraft.world.entity.LivingEntity;
-//import net.minecraft.world.entity.ai.attributes.Attribute;
-//import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-//import net.minecraft.world.entity.ai.attributes.Attributes;
-//import net.minecraft.world.entity.player.Player;
-//import net.minecraft.world.item.ArmorItem;
-//import net.minecraft.world.level.Level;
-//import net.minecraft.world.item.ArmorMaterial;
-//import net.minecraft.world.item.Item;
-//import net.minecraft.world.item.ItemStack;
-//import net.minecraft.world.item.component.DyedItemColor;
-//import net.minecraft.world.item.component.ItemAttributeModifiers;
-//import net.minecraft.world.phys.Vec3;
-//import net.neoforged.bus.api.SubscribeEvent;
-//import net.neoforged.fml.common.EventBusSubscriber;
-//import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-//import net.neoforged.neoforge.common.ModConfigSpec;
-//import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-//import org.jspecify.annotations.NonNull;
-//
-//import java.util.function.Consumer;
-//
-//@EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
-//@SuppressWarnings("removal")
-//public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
-//    private static final ResourceLocation SAFE_FALL_ID = ThaumaturgeAdditions.id("void_traveller_safe_fall");
-//    private static final ResourceLocation STEP_ID = ThaumaturgeAdditions.id("void_traveller_step");
-//    private static final ResourceLocation JUMP_ID = ThaumaturgeAdditions.id("void_traveller_jump");
-//    private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
-//    private static final double WATER_ACCELERATION_DIVISOR = 4.0;
-//    private static final int TICKS_PER_SECOND = 20;
-//    private static final int SECONDS_PER_CHARGE = 60;
-//
-//    public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
-//            SAFE_FALL_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
-//    private static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
-//            STEP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS, AttributeModifier.Operation.ADD_VALUE);
-//    private static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
-//            JUMP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS, AttributeModifier.Operation.ADD_VALUE);
-//
-//    public VoidTravellerBootsItem(Item.Properties properties) {
-//        super(TAMaterials.ARMOR_VOID_TRAVELLER_HOLDER, ArmorItem.Type.BOOTS,
-//                properties.component(TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(350, ChargeDisplay.ON_CHANGE)));
-//    }
-//
-//    @SubscribeEvent
-//    public static void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
-//        if (!(event.getItemStack().getItem() instanceof VoidTravellerBootsItem)) {
-//            return;
-//        }
-//        if (RechargeAccess.getCharge(event.getItemStack()) <= 0) {
-//            event.removeModifier(Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID);
-//            event.removeModifier(Attributes.STEP_HEIGHT, STEP_ID);
-//            event.removeModifier(Attributes.JUMP_STRENGTH, JUMP_ID);
-//            return;
-//        }
-//        replaceModifier(event, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID,
-//                ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS,
-//                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_SAFE_FALL_DISTANCE_BONUS);
-//        replaceModifier(event, Attributes.STEP_HEIGHT, STEP_ID,
-//                ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS,
-//                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_STEP_HEIGHT_BONUS);
-//        replaceModifier(event, Attributes.JUMP_STRENGTH, JUMP_ID,
-//                ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS,
-//                ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_JUMP_STRENGTH_BONUS);
-//    }
-//
-//    private static void replaceModifier(
-//            ItemAttributeModifierEvent event,
-//            Holder<Attribute> attribute,
-//            ResourceLocation id,
-//            double defaultValue,
-//            ModConfigSpec.DoubleValue configured) {
-//        double amount = ThaumaturgeAdditionsServerConfig.getOrDefault(configured, defaultValue);
-//        if (amount == defaultValue) {
-//            return;
-//        }
-//        if (amount <= 0.0) {
-//            event.removeModifier(attribute, id);
-//            return;
-//        }
-//        event.replaceModifier(attribute, new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
-//    }
-//
-//    public static void clientMovementTick(Player player, ItemStack boots) {
-//        if (player.getAbilities().flying || player.isPassenger() || RechargeAccess.getCharge(boots) <= 0) {
-//            return;
-//        }
-//        if (player.onGround()) {
-//            if (player.zza > 0.0F) {
-//                double ground = ThaumaturgeAdditionsServerConfig.getOrDefault(
-//                        ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_GROUND_ACCELERATION,
-//                        ThaumaturgeAdditionsServerConfig.DEFAULT_GROUND_ACCELERATION);
-//                player.moveRelative((float) (player.isInWater() ? ground / WATER_ACCELERATION_DIVISOR : ground), FORWARD);
-//            }
-//        } else if (player.isInWater()) {
-//            if (player.zza > 0.0F) {
-//                player.moveRelative((float) ThaumaturgeAdditionsServerConfig.getOrDefault(
-//                        ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_WATER_ACCELERATION,
-//                        ThaumaturgeAdditionsServerConfig.DEFAULT_WATER_ACCELERATION), FORWARD);
-//            }
-//        } else if (player.xxa != 0.0F || player.zza != 0.0F) {
-//            player.moveRelative((float) ThaumaturgeAdditionsServerConfig.getOrDefault(
-//                            ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_AIR_CONTROL_BONUS,
-//                            ThaumaturgeAdditionsServerConfig.DEFAULT_AIR_CONTROL_BONUS),
-//                    new Vec3(player.xxa, 0.0, player.zza));
-//        }
-//    }
-//
-//    @Override
-//    public void inventoryTick(
-//            @NonNull ItemStack stack,
-//            @NonNull Level level,
-//            @NonNull Entity entity,
-//            int slotId,
-//            boolean isSelected) {
-//        super.inventoryTick(stack, level, entity, slotId, isSelected);
-//        if (!(entity instanceof ServerPlayer player) || player.getItemBySlot(EquipmentSlot.FEET) != stack) {
-//            return;
-//        }
-//        if (player.tickCount % TICKS_PER_SECOND == 0) {
-//            upkeepEnergy(stack, player);
-//        }
-//    }
-//
-//    private static void upkeepEnergy(ItemStack stack, ServerPlayer player) {
-//        int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
-//        if (energy > 0) {
-//            stack.set(TTDataComponents.ENERGY.get(), energy - 1);
-//        } else if (RechargeAccess.consumeCharge(stack, player, 1)) {
-//            stack.set(TTDataComponents.ENERGY.get(), SECONDS_PER_CHARGE);
-//        }
-//    }
-//
-//    @Override
-//    public @NonNull ItemAttributeModifiers getDefaultAttributeModifiers() {
-//        return super.getDefaultAttributeModifiers()
-//                .withModifierAdded(Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_MODIFIER, EquipmentSlotGroup.FEET)
-//                .withModifierAdded(Attributes.STEP_HEIGHT, STEP_MODIFIER, EquipmentSlotGroup.FEET)
-//                .withModifierAdded(Attributes.JUMP_STRENGTH, JUMP_MODIFIER, EquipmentSlotGroup.FEET);
-//    }
-//
-//    @Override
-//    public int getVisDiscount(ItemStack stack) {
-//        return 5;
-//    }
-//
-//    @Override
-//    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-//        consumer.accept(new IClientItemExtensions() {
-//            @Override
-//            public int getArmorLayerTintColor(
-//                    @NonNull ItemStack stack,
-//                    @NonNull LivingEntity entity,
-//                    ArmorMaterial.@NonNull Layer layer,
-//                    int layerIdx,
-//                    int fallbackColor) {
-//                return layer.dyeable() ? DyedItemColor.getOrDefault(stack, 0xFF6A3880) : -1;
-//            }
-//        });
-//    }
-//}
-//
+package com.blackmoss.thaumaturgeadditions.item;
+
+import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+import thaumcraft.api.ThaumcraftMaterials;
+import thaumcraft.api.items.IRechargable;
+import thaumcraft.api.items.IVisDiscountGear;
+import thaumcraft.api.items.RechargeHelper;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class VoidTravellerBootsItem extends ItemArmor implements IRechargable, IVisDiscountGear {
+    public static final int MaxCharge = 350;
+    public static final int VisDiscount = 5;
+    public static final float DefaultStepHeight = 0.6F;
+    public static final float StepHeightBonus = 0.8F;
+    public static final double JumpStrengthBonus = 0.42D;
+    public static final float SafeFallDistanceBonus = 6.0F;
+    public static final int DefaultColor = 0xFF6A3880;
+    private static final int TicksPerSecond = 20;
+    private static final int SecondsPerCharge = 60;
+    private static final float GroundSpeed = 0.05F;
+    private static final float WaterSpeed = 0.025F;
+    private static final String EnergyTag = "energy";
+    private static final Map<Integer, Float> OriginalStepHeight = new HashMap<>();
+
+    public VoidTravellerBootsItem(String id) {
+        super(ThaumcraftMaterials.ARMORMAT_SPECIAL, 4, EntityEquipmentSlot.FEET);
+        this.setMaxDamage(MaxCharge);
+        this.setRegistryName(id);
+        this.setTranslationKey("%s.%s".formatted(ThaumaturgeAdditions.MODID, id));
+        this.setCreativeTab(CreativeTabs.COMBAT);
+    }
+
+    public static boolean isActive(EntityPlayer player, ItemStack stack) {
+        if (player == null || stack == null || !(stack.getItem() instanceof VoidTravellerBootsItem)) {
+            return false;
+        }
+        return RechargeHelper.getCharge(stack) > 0
+                && !player.capabilities.isFlying
+                && player.moveForward > 0.0F;
+    }
+
+    public static void applyStepHeight(EntityPlayer player) {
+        if (player == null) {
+            return;
+        }
+        int entityId = player.getEntityId();
+        if (!OriginalStepHeight.containsKey(entityId)) {
+            OriginalStepHeight.put(entityId, player.stepHeight);
+        }
+        player.stepHeight = DefaultStepHeight + StepHeightBonus;
+    }
+
+    public static void clearStepHeight(EntityPlayer player) {
+        if (player == null) {
+            return;
+        }
+        Float original = OriginalStepHeight.remove(player.getEntityId());
+        if (original != null) {
+            player.stepHeight = original;
+        }
+    }
+
+    @Override
+    public void onArmorTick(World world, EntityPlayer player, ItemStack stack) {
+        if (world == null || player == null || stack == null) {
+            return;
+        }
+        if (stack.getTagCompound() != null && (!stack.hasTagCompound() || !stack.getTagCompound().hasKey("tc.charge"))) {
+            NBTTagCompound tag = stack.getTagCompound();
+            if (tag == null) {
+                tag = new NBTTagCompound();
+                stack.setTagCompound(tag);
+            }
+            tag.setInteger("tc.charge", MaxCharge);
+        }
+        boolean charged = RechargeHelper.getCharge(stack) > 0;
+        if (!world.isRemote && player.ticksExisted % TicksPerSecond == 0) {
+            if (stack.isItemDamaged()) {
+                stack.setItemDamage(stack.getItemDamage() - 1);
+            }
+            int energy = 0;
+            if (stack.getTagCompound() != null) {
+                energy = stack.getTagCompound().getInteger(EnergyTag);
+            }
+            if (energy > 0) {
+                stack.getTagCompound().setInteger(EnergyTag, energy - 1);
+            } else if (RechargeHelper.consumeCharge(stack, player, 1)) {
+                if (stack.getTagCompound() != null) {
+                    stack.getTagCompound().setInteger(EnergyTag, SecondsPerCharge);
+                }
+            }
+        }
+        boolean active = charged && !player.capabilities.isFlying;
+        if (active) {
+            applyStepHeight(player);
+            if (player.moveForward > 0.0F) {
+                float speed = player.isInWater() ? WaterSpeed : GroundSpeed;
+                player.moveRelative(0.0F, 0.0F, speed, 1.0F);
+            }
+        } else {
+            clearStepHeight(player);
+        }
+    }
+
+    @Override
+    public int getMaxCharge(ItemStack stack, EntityLivingBase entity) {
+        return MaxCharge;
+    }
+
+    @Override
+    public EnumChargeDisplay showInHud(ItemStack stack, EntityLivingBase entity) {
+        return EnumChargeDisplay.NORMAL;
+    }
+
+    @Override
+    public int getVisDiscount(ItemStack stack, EntityPlayer player) {
+        return VisDiscount;
+    }
+
+    @Override
+    public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot, String type) {
+        if ("overlay".equals(type)) {
+            return ThaumaturgeAdditions.id("textures/models/armor/void_traveller_layer_1_over.png");
+        }
+        return ThaumaturgeAdditions.id("textures/models/armor/void_traveller_layer_1.png");
+    }
+
+    @Override
+    public boolean hasColor(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getColor(ItemStack stack) {
+        if (stack == null || !stack.hasTagCompound() || stack.getTagCompound() == null) {
+            return DefaultColor;
+        }
+        NBTTagCompound display = stack.getTagCompound().getCompoundTag("display");
+        return display.hasKey("color", 3) ? display.getInteger("color") : DefaultColor;
+    }
+}
