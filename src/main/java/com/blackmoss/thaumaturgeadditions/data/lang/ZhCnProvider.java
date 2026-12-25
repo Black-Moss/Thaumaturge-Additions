@@ -24,6 +24,7 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE, "旅行者背包 奥术工作台升级");
         addItem(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE, "精妙背包 奥术充能板升级");
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE, "旅行者背包 奥术充能板升级");
+        addItem(TAItems.ASPECT_BANNER_PATTERN, "%s 要素旗帜图案");
 
         addBlock(TABlocks.VOID_BRAIN_JAR, "虚空缸中之脑");
         addBlock(TABlocks.EVERBURNING_URN, "永燃之瓮");
@@ -112,6 +113,11 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
                 "普通的方式炼矿还是太慢了，试试压缩一下吧",
                 "我研发出一种可以一次性把一堆粗矿炼成矿簇的方式。");
         addResearchMeme("compression_purification", "太太太！");
+
+        addResearch("aspect_banner_pattern", "要素旗帜图案",
+                "我罐子上的哪些标签看起来真是赏心悦目，不过有点太小了，我看印到旗子上就很不错。",
+                "我现在可以在奥术工作台上将纸与源质水晶碎片制作成要素旗帜图案，这可以将要素的形状拓印到旗帜上（注意不包括颜色）。");
+        addResearchMeme("aspect_banner_pattern", "形形色色");
     }
 
     private void configuration() {

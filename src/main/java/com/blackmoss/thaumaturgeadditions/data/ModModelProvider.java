@@ -6,6 +6,7 @@ import com.blackmoss.thaumaturgeadditions.client.tint.RainbowTintSource;
 import com.blackmoss.thaumaturgeadditions.registry.TABlocks;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.client.color.CrystalAspectTint;
 import com.leclowndu93150.thaumaturge.client.model.JarBrainItemSpecialRenderer;
 import net.minecraft.client.color.item.Constant;
 import net.minecraft.client.color.item.Dye;
@@ -24,6 +25,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.Item;
 
 import java.util.List;
 import java.util.Optional;
@@ -76,12 +78,22 @@ public class ModModelProvider extends LazyCatModelProvider {
                 new ChestSpecialRenderer.Unbaked(ThaumaturgeAdditions.id("hungry_trapped"))));
     }
 
+    private void aspectItem(Item item) {
+        Identifier modelId = getItemModelId(item);
+        Material base = new Material(modelId);
+        Material overlay = new Material(ThaumaturgeAdditions.id("item/aspect_banner_pattern_overlay"));
+        ModelTemplates.TWO_LAYERED_ITEM.create(modelId, TextureMapping.layered(base, overlay), itemModels.modelOutput);
+        itemModels.itemModelOutput.accept(item,
+                ItemModelUtils.tintedModel(modelId, new Constant(0xFFFFFF), new CrystalAspectTint(16777215)));
+    }
+
     @Override
     protected void addModels() {
         itemFlat(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE.get());
         itemFlat(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE.get());
         itemFlat(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE.get());
         itemFlat(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE.get());
+        aspectItem(TAItems.ASPECT_BANNER_PATTERN.get());
 
         voidJar();
         voidTravellerBoots();

@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -79,7 +80,7 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .component(Items.NETHER_BRICK)
                 .component(Items.NETHER_BRICK)
                 .component(Items.LAVA_BUCKET)
-                .component(crystal(TTAspects.IGNIS))
+                .component(ThaumaturgeUtils.crystal(registries, TTAspects.IGNIS))
                 .component(Items.OBSIDIAN)
                 .component(Items.LAVA_BUCKET)
                 .aspect(TTAspects.IGNIS, 40)
@@ -109,6 +110,20 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .define('H', Items.TRIPWIRE_HOOK)
                 .gate(taGate("hungry_trapped_chest"))
                 .save("hungry_trapped_chest_shapd");
+
+        // 要素旗帜图案
+        for (Holder<IAspect> aspect : registries.lookupOrThrow(IAspect.REGISTRY_KEY).listElements().toList()) {
+            ResourceKey<IAspect> key = aspect.getKey();
+            if (key != null) {
+                new ArcaneShapelessBuilder(context,
+                        ThaumaturgeUtils.aspectItem(aspect, TAItems.ASPECT_BANNER_PATTERN),
+                        10)
+                        .requires(Items.PAPER)
+                        .requires(ThaumaturgeUtils.crystal(registries, key))
+                        .gate(taGate("aspect_banner_pattern"))
+                        .save("aspect_banner_pattern/" + key.identifier().getPath());
+            }
+        }
     }
 
     // 彩虹笔与墨
@@ -312,10 +327,6 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
                 .ifTagNotEmpty(LazyIdentifier.getCommonItemTag("storage_blocks/raw_cinnabar"))
                 .gate(taGate("compression_purification"))
                 .save("thaumaturgeadditions:crucible/raw_cinnabar_block_to_cluster");
-    }
-
-    private Ingredient crystal(ResourceKey<IAspect> aspect) {
-        return ThaumaturgeUtils.crystal(registries, aspect);
     }
 
     public static final class Runner extends RecipeProvider.Runner {

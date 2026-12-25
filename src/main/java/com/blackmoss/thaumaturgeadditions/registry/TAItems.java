@@ -1,9 +1,13 @@
 package com.blackmoss.thaumaturgeadditions.registry;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.banner.AspectBannerPatterns;
 import com.blackmoss.thaumaturgeadditions.compat.sophisticatedbackpacks.SophisticatedBackpacksCompat;
 import com.blackmoss.thaumaturgeadditions.compat.travelersbackpack.TravelersBackpackCompat;
+import com.blackmoss.thaumaturgeadditions.item.AspectBannerPatternItem;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
@@ -49,4 +53,10 @@ public final class TAItems {
     public static final DeferredItem<Item> TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE = ITEMS.registerItem(
             "travelersbackpack_arcane_charger_upgrade", TravelersBackpackCompat::createArcaneChargerUpgradeItem, props -> props
                     .stacksTo(16));
+
+    public static final DeferredItem<AspectBannerPatternItem> ASPECT_BANNER_PATTERN = ITEMS.registerItem(
+            "aspect_banner_pattern", AspectBannerPatternItem::new, props -> props
+                    .stacksTo(1)
+                    .component(DataComponents.PROVIDES_BANNER_PATTERNS,
+                            HolderSet.direct(AspectBannerPatterns.patternForAspect("aer"))));
 }

@@ -9,9 +9,6 @@ public final class ThaumaturgeAdditionsServerConfig {
     public static final double DEFAULT_GROUND_ACCELERATION = 0.10;
     public static final double DEFAULT_WATER_ACCELERATION = 0.05;
     public static final double DEFAULT_AIR_CONTROL_BONUS = 0.06;
-
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-
     public static final ModConfigSpec.BooleanValue EVERBURNING_URN_AUTO_FILL;
     public static final ModConfigSpec.DoubleValue VOID_TRAVELLER_BOOTS_SAFE_FALL_DISTANCE_BONUS;
     public static final ModConfigSpec.DoubleValue VOID_TRAVELLER_BOOTS_STEP_HEIGHT_BONUS;
@@ -20,6 +17,7 @@ public final class ThaumaturgeAdditionsServerConfig {
     public static final ModConfigSpec.DoubleValue VOID_TRAVELLER_BOOTS_WATER_ACCELERATION;
     public static final ModConfigSpec.DoubleValue VOID_TRAVELLER_BOOTS_AIR_CONTROL_BONUS;
     public static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     static {
         EVERBURNING_URN_AUTO_FILL = BUILDER

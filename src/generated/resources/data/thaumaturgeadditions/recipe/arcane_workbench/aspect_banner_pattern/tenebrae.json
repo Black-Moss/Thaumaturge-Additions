@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [],
+  "ingredients": [
+    "minecraft:paper",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:tenebrae"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    }
+  ],
+  "research": {
+    "entry": "thaumaturgeadditions:aspect_banner_pattern"
+  },
+  "result": {
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:tenebrae"
+      }
+    },
+    "id": "thaumaturgeadditions:aspect_banner_pattern"
+  },
+  "vis": 10
+}

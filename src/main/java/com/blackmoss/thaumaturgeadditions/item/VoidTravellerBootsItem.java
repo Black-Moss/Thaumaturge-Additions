@@ -31,19 +31,18 @@ import org.jspecify.annotations.Nullable;
 @EventBusSubscriber(modid = ThaumaturgeAdditions.MODID)
 public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscountGear {
     private static final Identifier SAFE_FALL_ID = ThaumaturgeAdditions.id("void_traveller_safe_fall");
+    public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
+            SAFE_FALL_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
     private static final Identifier STEP_ID = ThaumaturgeAdditions.id("void_traveller_step");
+    public static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
+            STEP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS, AttributeModifier.Operation.ADD_VALUE);
     private static final Identifier JUMP_ID = ThaumaturgeAdditions.id("void_traveller_jump");
+    public static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
+            JUMP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS, AttributeModifier.Operation.ADD_VALUE);
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
     private static final double WATER_ACCELERATION_DIVISOR = 4.0;
     private static final int TICKS_PER_SECOND = 20;
     private static final int SECONDS_PER_CHARGE = 60;
-
-    public static final AttributeModifier SAFE_FALL_MODIFIER = new AttributeModifier(
-            SAFE_FALL_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_SAFE_FALL_DISTANCE_BONUS, AttributeModifier.Operation.ADD_VALUE);
-    public static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
-            STEP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_STEP_HEIGHT_BONUS, AttributeModifier.Operation.ADD_VALUE);
-    public static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
-            JUMP_ID, ThaumaturgeAdditionsServerConfig.DEFAULT_JUMP_STRENGTH_BONUS, AttributeModifier.Operation.ADD_VALUE);
 
     public VoidTravellerBootsItem(Item.Properties properties) {
         super(properties.component(TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(350, ChargeDisplay.ON_CHANGE)));
@@ -88,17 +87,6 @@ public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscount
         event.replaceModifier(attribute, new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET);
     }
 
-    @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
-        super.inventoryTick(stack, level, owner, slot);
-        if (slot != EquipmentSlot.FEET || !(owner instanceof ServerPlayer player)) {
-            return;
-        }
-        if (player.tickCount % TICKS_PER_SECOND == 0) {
-            upkeepEnergy(stack, player);
-        }
-    }
-
     private static void upkeepEnergy(ItemStack stack, ServerPlayer player) {
         int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
         if (energy > 0) {
@@ -130,6 +118,17 @@ public class VoidTravellerBootsItem extends VoidGearItem implements IVisDiscount
                             ThaumaturgeAdditionsServerConfig.VOID_TRAVELLER_BOOTS_AIR_CONTROL_BONUS,
                             ThaumaturgeAdditionsServerConfig.DEFAULT_AIR_CONTROL_BONUS),
                     new Vec3(player.xxa, 0.0, player.zza));
+        }
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
+        super.inventoryTick(stack, level, owner, slot);
+        if (slot != EquipmentSlot.FEET || !(owner instanceof ServerPlayer player)) {
+            return;
+        }
+        if (player.tickCount % TICKS_PER_SECOND == 0) {
+            upkeepEnergy(stack, player);
         }
     }
 

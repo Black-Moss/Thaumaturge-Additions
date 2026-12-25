@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchIcon;
 import com.leclowndu93150.thaumaturge.api.research.TTResearchCategories;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 
@@ -184,6 +185,26 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
                 .noteAspect(TTAspects.PERDITIO, 12)
                 .noteAspect(TTAspects.ALKIMIA, 9)
                 .complexity(3)
+                .save();
+
+
+        // 要素旗帜图案
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "aspect_banner_pattern")
+                .position(2, 2)
+                .icon(TAItems.ASPECT_BANNER_PATTERN)
+                .parent(TTIds.rl("warded_jars"))
+
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(ItemTags.LOOM_PATTERNS)
+                .end()
+
+                .stage()
+                .recipe("thaumaturgeadditions:arcane_workbench/aspect_banner_pattern/aer")
+                .end()
+                .noteAspect(TTAspects.AER)
+                .noteAspect(TTAspects.TERRA)
+                .complexity(1)
                 .save();
     }
 

@@ -24,6 +24,7 @@ public class EnUsProvider extends LazyCatLanguageProvider {
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_WORKBENCH_UPGRADE, "Traveler's Backpack Arcane Workbench Upgrade");
         addItem(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE, "Sophisticated Backpack Arcane Charger Upgrade");
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE, "Traveler's Backpack Arcane Charger Upgrade");
+        addItem(TAItems.ASPECT_BANNER_PATTERN, "%s Aspect Banner Pattern");
 
         addBlock(TABlocks.VOID_BRAIN_JAR, "Void Brain in a Jar");
         addBlock(TABlocks.EVERBURNING_URN, "Everburning Urn");
@@ -112,6 +113,11 @@ public class EnUsProvider extends LazyCatLanguageProvider {
                 "The ordinary way of refining ore is still too slow. Try compressing it",
                 "I have developed a way to refine a pile of coarse ore into clusters at once.");
         addResearchMeme("compression_purification", "Tight, tight, tight! Yeah!");
+
+        addResearch("aspect_banner_pattern", "Aspect Banner Pattern",
+                "Those labels on my jars are a right sight to behold, really, but they're a bit on the small side. I reckon they'd look ever so much better printed onto a banner.",
+                "I can now combine paper and essentia crystal shards on the Arcane Workbench to craft an Aspect Banner Pattern, which lets me imprint the shape of an aspect onto a banner (mind you, not its colour).");
+        addResearchMeme("aspect_banner_pattern", "All Shapes and Sizes!");
     }
 
     private void configuration() {
