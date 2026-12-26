@@ -6,6 +6,9 @@
     "ChestBlockMenuProviderMixin",
     "LoomMenuMixin"
   ],
+  "client": [
+    "BannerPatternLayersLayerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

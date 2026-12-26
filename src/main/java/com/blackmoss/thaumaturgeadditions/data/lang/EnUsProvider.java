@@ -5,6 +5,7 @@ import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.registry.TABlocks;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.DyeColor;
 
 public class EnUsProvider extends LazyCatLanguageProvider {
     public EnUsProvider(PackOutput output) {
@@ -24,6 +25,7 @@ public class EnUsProvider extends LazyCatLanguageProvider {
         addItem(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE, "Sophisticated Backpack Arcane Charger Upgrade");
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE, "Traveler's Backpack Arcane Charger Upgrade");
         addItem(TAItems.ASPECT_BANNER_PATTERN, "%s Aspect Banner Pattern");
+        aspectBannerPatterns();
 
         addBlock(TABlocks.VOID_BRAIN_JAR, "Void Brain in a Jar");
         addBlock(TABlocks.EVERBURNING_URN, "Everburning Urn");
@@ -41,6 +43,32 @@ public class EnUsProvider extends LazyCatLanguageProvider {
         add("item.travelersbackpack.arcane_workbench_upgrade_tooltip", "Consume the aura of the chunk to craft the arcane recipes anytime, anywhere, just like an Arcane Workbench!");
         add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "Let Arcane Workbench Upgrade draw vis from the surrounding 3x3 chunks.");
         add("item.travelersbackpack.arcane_charger_upgrade_tooltip", "Let Arcane Workbench Upgrade draw vis from the surrounding 3x3 chunks.");
+    }
+
+    private void aspectBannerPatterns() {
+        String[] colors = {
+                "White",
+                "Orange",
+                "Magenta",
+                "Light Blue",
+                "Yellow",
+                "Lime",
+                "Pink",
+                "Gray",
+                "Light Gray",
+                "Cyan",
+                "Purple",
+                "Blue",
+                "Brown",
+                "Green",
+                "Red",
+                "Black"
+        };
+        DyeColor[] dyes = DyeColor.values();
+        for (int i = 0; i < dyes.length; i++) {
+            add("block.minecraft.banner.aspect." + dyes[i].getName(), colors[i] + " %s Aspect Sigil");
+        }
+        add("item.thaumaturgeadditions.aspect_banner_pattern.desc", "Aspect Sigil");
     }
 
     private void research() {

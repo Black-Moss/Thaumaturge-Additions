@@ -20,7 +20,7 @@ import java.util.List;
 public final class AspectBannerPatterns {
     public static final String ASPECT_PREFIX = "aspect/";
     private static final String SPRITE_PREFIX = "entity/banner/aspect/";
-    private static final String TRANSLATION_KEY = "block.minecraft.banner.field_masoned";
+    private static final String TRANSLATION_KEY = "block.minecraft.banner.aspect";
 
     public static Holder<BannerPattern> patternForAspect(String tag) {
         if (tag == null || tag.isEmpty()) {
