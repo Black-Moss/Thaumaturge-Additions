@@ -1,4 +1,4 @@
-﻿package com.blackmoss.thaumaturgeadditions.registry;
+package com.blackmoss.thaumaturgeadditions.registry;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;

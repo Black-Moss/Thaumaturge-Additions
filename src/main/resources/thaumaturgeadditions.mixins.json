@@ -9,6 +9,7 @@
     "LoomMenuMixin"
   ],
   "client": [
+    "client.BannerPatternLayersLayerMixin",
     "client.BannerRendererMixin",
     "client.SheetsMixin"
   ],

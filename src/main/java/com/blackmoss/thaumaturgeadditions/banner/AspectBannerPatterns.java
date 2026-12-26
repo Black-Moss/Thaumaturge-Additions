@@ -20,7 +20,11 @@ import java.util.List;
 public final class AspectBannerPatterns {
     public static final String ASPECT_PREFIX = "aspect/";
     public static final Identifier ASPECT_ATLAS = ThaumaturgeAdditions.id("banner_aspect");
-    private static final String TRANSLATION_KEY = "block.minecraft.banner.field_masoned";
+    private static final String TRANSLATION_KEY = "block.minecraft.banner.aspect";
+
+    public static Identifier shieldSpriteId(Identifier texture) {
+        return Identifier.fromNamespaceAndPath(texture.getNamespace(), "shield/" + texture.getPath());
+    }
 
     public static Holder<BannerPattern> patternForAspect(String tag) {
         if (tag == null || tag.isEmpty()) {

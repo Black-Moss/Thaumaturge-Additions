@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +22,7 @@ public class SheetsMixin {
     private static void thaumaturgeadditions$onGetBannerSprite(
             Holder<BannerPattern> pattern,
             CallbackInfoReturnable<SpriteId> cir) {
-        SpriteId sprite = thaumaturgeadditions$aspectSprite(pattern);
+        SpriteId sprite = thaumaturgeadditions$aspectSprite(pattern, false);
         if (sprite != null) {
             cir.setReturnValue(sprite);
         }
@@ -31,7 +32,7 @@ public class SheetsMixin {
     private static void thaumaturgeadditions$onGetShieldSprite(
             Holder<BannerPattern> pattern,
             CallbackInfoReturnable<SpriteId> cir) {
-        SpriteId sprite = thaumaturgeadditions$aspectSprite(pattern);
+        SpriteId sprite = thaumaturgeadditions$aspectSprite(pattern, true);
         if (sprite != null) {
             cir.setReturnValue(sprite);
         }
@@ -39,7 +40,7 @@ public class SheetsMixin {
 
     @Unique
     @Nullable
-    private static SpriteId thaumaturgeadditions$aspectSprite(Holder<BannerPattern> pattern) {
+    private static SpriteId thaumaturgeadditions$aspectSprite(Holder<BannerPattern> pattern, boolean shield) {
         String tag = AspectBannerPatterns.aspectTag(pattern);
         if (tag == null) {
             return null;
@@ -52,6 +53,9 @@ public class SheetsMixin {
         if (aspect == null || !aspect.isBound() || aspect.value().texture() == null) {
             return null;
         }
-        return new SpriteId(AspectBannerPatterns.ASPECT_ATLAS, aspect.value().texture());
+        Identifier texture = shield
+                ? AspectBannerPatterns.shieldSpriteId(aspect.value().texture())
+                : aspect.value().texture();
+        return new SpriteId(AspectBannerPatterns.ASPECT_ATLAS, texture);
     }
 }

@@ -6,6 +6,7 @@ import com.blackmoss.thaumaturgeadditions.registry.TABlocks;
 import com.blackmoss.thaumaturgeadditions.registry.TACreativeModeTabs;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.DyeColor;
 
 public class ZhCnProvider extends LazyCatLanguageProvider {
     public ZhCnProvider(PackOutput output) {
@@ -25,6 +26,7 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
         addItem(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE, "精妙背包 奥术充能板升级");
         addItem(TAItems.TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE, "旅行者背包 奥术充能板升级");
         addItem(TAItems.ASPECT_BANNER_PATTERN, "%s 要素旗帜图案");
+        aspectBannerPatterns();
 
         addBlock(TABlocks.VOID_BRAIN_JAR, "虚空缸中之脑");
         addBlock(TABlocks.EVERBURNING_URN, "永燃之瓮");
@@ -42,6 +44,32 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
         add("item.travelersbackpack.arcane_workbench_upgrade_tooltip", "消耗所在区块的灵气随时随地合成奥术配方，就像奥术工作台一样！");
         add("item.thaumaturgeadditions.sophisticatedbackpacks_arcane_charger_upgrade.tooltip", "让奥术工作台升级从周围 3x3 区块吸取灵气。");
         add("item.travelersbackpack.arcane_charger_upgrade_tooltip", "让奥术工作台升级从周围 3x3 区块吸取灵气。");
+    }
+
+    private void aspectBannerPatterns() {
+        String[] colors = {
+                "白色",
+                "橙色",
+                "品红色",
+                "浅蓝色",
+                "黄色",
+                "黄绿色",
+                "粉红色",
+                "灰色",
+                "浅灰色",
+                "青色",
+                "紫色",
+                "蓝色",
+                "棕色",
+                "绿色",
+                "红色",
+                "黑色"
+        };
+        DyeColor[] dyes = DyeColor.values();
+        for (int i = 0; i < dyes.length; i++) {
+            add("block.minecraft.banner.aspect." + dyes[i].getName(), colors[i] + "%s要素符号");
+        }
+        add("item.thaumaturgeadditions.aspect_banner_pattern.desc", "要素符号");
     }
 
     private void research() {
