@@ -20,6 +20,7 @@ import java.util.List;
 public final class AspectBannerPatterns {
     public static final String ASPECT_PREFIX = "aspect/";
     private static final String SPRITE_PREFIX = "entity/banner/aspect/";
+    private static final String SHIELD_SPRITE_PREFIX = "entity/shield/aspect/";
     private static final String TRANSLATION_KEY = "block.minecraft.banner.aspect";
 
     public static Holder<BannerPattern> patternForAspect(String tag) {
@@ -34,6 +35,13 @@ public final class AspectBannerPatterns {
             throw new IllegalArgumentException("aspect tag must not be empty");
         }
         return ThaumaturgeAdditions.id(SPRITE_PREFIX + tag);
+    }
+
+    public static ResourceLocation shieldSpriteId(String tag) {
+        if (tag == null || tag.isEmpty()) {
+            throw new IllegalArgumentException("aspect tag must not be empty");
+        }
+        return ThaumaturgeAdditions.id(SHIELD_SPRITE_PREFIX + tag);
     }
 
     @Nullable

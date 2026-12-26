@@ -26,6 +26,7 @@ public record AspectSpriteSource() implements SpriteSource {
     private static final FileToIdConverter CONVERTER = new FileToIdConverter("textures/aspects", ".png");
     private static final int CANVAS = 64;
     private static final int ICON = 16;
+    private static final int SHIELD_ICON = 8;
 
     @Override
     public void run(@NonNull ResourceManager manager, @NonNull Output output) {
@@ -38,29 +39,45 @@ public record AspectSpriteSource() implements SpriteSource {
                 continue;
             }
             Resource original = entry.getValue();
-            byte[] png;
+            byte[] bannerPng;
+            byte[] shieldPng;
             try (InputStream in = original.open()) {
                 BufferedImage src = ImageIO.read(in);
                 if (src == null) {
                     output.add(AspectBannerPatterns.spriteId(tag), original);
+                    output.add(AspectBannerPatterns.shieldSpriteId(tag), original);
                     continue;
                 }
-                BufferedImage canvas = new BufferedImage(CANVAS, CANVAS, BufferedImage.TYPE_INT_ARGB);
-                Graphics2D g = canvas.createGraphics();
-                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-                g.drawImage(src, (22 - ICON) / 2, (40 - ICON) / 2, ICON, ICON, null);
-                g.drawImage(src, 22 + (20 - ICON) / 2, (40 - ICON) / 2, ICON, ICON, null);
-                g.dispose();
-                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                ImageIO.write(canvas, "png", baos);
-                png = baos.toByteArray();
+                bannerPng = buildCanvas(src, new int[][]{
+                        {(22 - ICON) / 2, (40 - ICON) / 2, ICON, ICON},
+                        {22 + (20 - ICON) / 2, (40 - ICON) / 2, ICON, ICON}
+                });
+                shieldPng = buildCanvas(src, new int[][]{
+                        {3, 8, SHIELD_ICON, SHIELD_ICON}
+                });
             } catch (IOException e) {
                 throw new RuntimeException("Failed to scale aspect texture " + id, e);
             }
-            byte[] bytes = png;
+            byte[] banner = bannerPng;
+            byte[] shield = shieldPng;
             output.add(AspectBannerPatterns.spriteId(tag),
-                    new Resource(original.source(), () -> new ByteArrayInputStream(bytes)));
+                    new Resource(original.source(), () -> new ByteArrayInputStream(banner)));
+            output.add(AspectBannerPatterns.shieldSpriteId(tag),
+                    new Resource(original.source(), () -> new ByteArrayInputStream(shield)));
         }
+    }
+
+    private static byte[] buildCanvas(BufferedImage src, int[][] draws) throws IOException {
+        BufferedImage canvas = new BufferedImage(CANVAS, CANVAS, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = canvas.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+        for (int[] d : draws) {
+            g.drawImage(src, d[0], d[1], d[2], d[3], null);
+        }
+        g.dispose();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ImageIO.write(canvas, "png", baos);
+        return baos.toByteArray();
     }
 
     @Override
