@@ -3,7 +3,8 @@
   "package": "com.blackmoss.thaumaturgeadditions.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ChestBlockMenuProviderMixin"
+    "ChestBlockMenuProviderMixin",
+    "LoomMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

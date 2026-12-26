@@ -63,6 +63,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModItems.BACKPACK_UPGRADE_TAG)
                 .add(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_WORKBENCH_UPGRADE.get())
                 .add(TAItems.SOPHISTICATED_BACKPACKS_ARCANE_CHARGER_UPGRADE.get());
+
+        tag(Tags.Items.LOOM_PATTERNS)
+                .add(TAItems.ASPECT_BANNER_PATTERN.get());
     }
 
     @Override

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumaturgeadditions:item/aspect_banner_pattern",
+    "layer1": "thaumaturgeadditions:item/aspect_banner_pattern_overlay"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturgeadditions:thaumaturgeadditions",
+  "column": 2,
+  "icons": [
+    "thaumaturgeadditions:aspect_banner_pattern"
+  ],
+  "name": "research.thaumaturgeadditions.aspect_banner_pattern.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:terra"
+    }
+  ],
+  "parents": [
+    "thaumaturge:warded_jars"
+  ],
+  "row": 2,
+  "stages": [
+    {
+      "obtain": [
+        {
+          "amount": 1,
+          "items": [
+            "minecraft:paper"
+          ]
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "thaumaturgeadditions:thaumaturgeadditions"
+        }
+      ],
+      "text": "research.thaumaturgeadditions.aspect_banner_pattern.stage_0"
+    },
+    {
+      "recipes": [
+        "thaumaturgeadditions:arcane_workbench/aspect_banner_pattern/aer"
+      ],
+      "text": "research.thaumaturgeadditions.aspect_banner_pattern.stage_1"
+    }
+  ]
+}

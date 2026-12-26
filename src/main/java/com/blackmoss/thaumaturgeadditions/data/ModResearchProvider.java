@@ -23,6 +23,25 @@ public final class ModResearchProvider extends LazyCatResearchProvider {
     protected void addResearch() {
         backpackUpgrades();
 
+        // 要素旗帜图案
+        context.entry(TAResearchCategories.THAUMATURGE_ADDITIONS, "aspect_banner_pattern")
+                .position(2, 2)
+                .icon(TAItems.ASPECT_BANNER_PATTERN)
+                .parent(TTIds.rl("warded_jars"))
+
+                .stage()
+                .requiredKnowledge(KnowledgeType.THEORY, TAResearchCategories.THAUMATURGE_ADDITIONS)
+                .obtain(Items.PAPER)
+                .end()
+
+                .stage()
+                .recipe("thaumaturgeadditions:arcane_workbench/aspect_banner_pattern/aer")
+                .end()
+                .noteAspect(TTAspects.AER)
+                .noteAspect(TTAspects.TERRA)
+                .complexity(1)
+                .save();
+
         context.category(ThaumaturgeAdditions.MODID)
                 .background("thaumaturge:textures/block/alchemical_construct.png")
                 .index(8)

@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -57,6 +58,18 @@ public final class ModRecipeProvider extends LazyCatRecipeProvider {
         rainbowScribingTools();
         backpackUpgrades();
         block2Cluster();
+        for (Holder<IAspect> aspect : registries.lookupOrThrow(IAspect.REGISTRY_KEY).listElements().toList()) {
+            ResourceKey<IAspect> key = aspect.getKey();
+            if (key != null) {
+                new ArcaneShapelessBuilder(context,
+                        ThaumaturgeUtils.aspectItem(aspect, TAItems.ASPECT_BANNER_PATTERN),
+                        10)
+                        .requires(Items.PAPER)
+                        .requires(crystal(key))
+                        .gate(taGate("aspect_banner_pattern"))
+                        .save("aspect_banner_pattern/" + key.location().getPath());
+            }
+        }
 
         // 虚空缸中之脑
         new ArcaneShapelessBuilder(context,

@@ -1,6 +1,7 @@
 package com.blackmoss.thaumaturgeadditions.client;
 
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
+import com.blackmoss.thaumaturgeadditions.banner.AspectSpriteSource;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.HungryChestDoubleRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.HungryTrappedChestRenderer;
 import com.blackmoss.thaumaturgeadditions.client.render.blockentity.VoidBrainJarRenderer;
@@ -8,6 +9,7 @@ import com.blackmoss.thaumaturgeadditions.client.tint.RainbowTintSource;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import com.blackmoss.thaumaturgeadditions.registry.TABlockEntities;
 import com.blackmoss.thaumaturgeadditions.registry.TAItems;
+import com.leclowndu93150.thaumaturge.client.color.CrystalAspectTint;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,6 +25,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -42,6 +45,14 @@ public final class ThaumaturgeAdditionsClient {
         event.getItemColors().register(
                 (stack, tintIndex) -> tintIndex == 1 ? DyedItemColor.getOrDefault(stack, 0xFF6A3880) : -1,
                 TAItems.VOID_TRAVELLER_BOOTS.get());
+        CrystalAspectTint tint = new CrystalAspectTint();
+        event.getItemColors().register((stack, tintIndex) -> tintIndex == 1 ? tint.getColor(stack, tintIndex) : -1,
+                TAItems.ASPECT_BANNER_PATTERN.get());
+    }
+
+    @SubscribeEvent
+    public static void onRegisterSpriteSourceTypes(RegisterSpriteSourceTypesEvent event) {
+        event.register(AspectSpriteSource.ID, AspectSpriteSource.TYPE);
     }
 
     @SubscribeEvent

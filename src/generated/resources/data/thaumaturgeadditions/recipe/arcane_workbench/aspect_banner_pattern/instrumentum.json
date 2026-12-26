@@ -1,0 +1,31 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [],
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:instrumentum"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    }
+  ],
+  "research": {
+    "entry": "thaumaturgeadditions:aspect_banner_pattern"
+  },
+  "result": {
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:instrumentum"
+      }
+    },
+    "count": 1,
+    "id": "thaumaturgeadditions:aspect_banner_pattern"
+  },
+  "vis": 10
+}

@@ -3,6 +3,7 @@ package com.blackmoss.thaumaturgeadditions.registry;
 import com.blackmoss.thaumaturgeadditions.ThaumaturgeAdditions;
 import com.blackmoss.thaumaturgeadditions.compat.sophisticatedbackpacks.SophisticatedBackpacksCompat;
 import com.blackmoss.thaumaturgeadditions.compat.travelersbackpack.TravelersBackpackCompat;
+import com.blackmoss.thaumaturgeadditions.item.AspectBannerPatternItem;
 import com.blackmoss.thaumaturgeadditions.item.VoidTravellerBootsItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -42,4 +43,8 @@ public final class TAItems {
     public static final DeferredItem<Item> TRAVELERS_BACKPACK_ARCANE_CHARGER_UPGRADE = ITEMS.registerItem(
             "travelersbackpack_arcane_charger_upgrade", TravelersBackpackCompat::createArcaneChargerUpgradeItem, new Item.Properties()
                     .stacksTo(16));
+
+    public static final DeferredItem<AspectBannerPatternItem> ASPECT_BANNER_PATTERN = ITEMS.registerItem(
+            "aspect_banner_pattern", AspectBannerPatternItem::new, new Item.Properties()
+                    .stacksTo(1));
 }
